@@ -150,3 +150,6 @@
 - Removed from the published files: a local path in `reports/P1/p1_model_audit_output.json`, folder locations and disk use in the P0 audit, and a fixed Godot folder in the viewer tests. The path was also removed from the earlier history, so the commits of 0.1.0 have new identifiers. Nothing else in them changed.
 - GitHub's checks found two faults that the development computer hid. The new tests failed instead of skipping without the model. The model fingerprint differed between computers in the last bit of a few values, so the viewer would have hidden the uncertainty bands of runs recorded elsewhere. The fingerprint now rounds to 9 significant digits; the stored ones were relabelled after rebuilding each model, and no result changed.
 - The two old D1 pinches (2 ms steps) depend on the processor: GitHub's computers gave 0.74 N and 0.46 N, against 0.80 N and 0.40 N in the evidence. The verdicts are the same.
+
+## 2026-12-28 — D6 closed
+- The owner keeps the closing time of 0.5 s for `pinch`, as published in 0.2.0. The task, its bands and its recordings are unchanged.

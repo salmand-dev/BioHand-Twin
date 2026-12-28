@@ -1,5 +1,7 @@
 # D6 — A Closing Time of 0.75 s for the Pinch
 
+> **Decision, 2026-12-28:** the owner keeps 0.5 s and closes the question. The options in section 6 are left as they were written.
+
 - **Date:** 2026-12-28. Asked for by the project owner: fix 0.75 s, test it on 400 runs, and adopt it only if it does better.
 - **Rules:** `data/experiments/pinch_start_v2.yaml`, written before the first run of 0.75 s on draws 100 to 399 and not changed since.
 - **Evidence:** `reports/D6/pinch_time.json`.

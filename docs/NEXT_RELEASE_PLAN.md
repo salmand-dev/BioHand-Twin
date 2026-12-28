@@ -120,7 +120,7 @@ All three points of D2 are answered: the cause is known, the task `pinch` has a 
 
 - 0.75 s passes 398 of 400 varied runs, 0.5 s passes 383.
 - On the 300 new draws it repaired 6 runs and lost 1. The rule fixed in advance asked for a clearer result, so the pinch keeps 0.5 s.
-- Open, for the owner: a test on new draws, or a choice of 0.75 s for another reason than this test.
+- Closed by the owner on 2026-12-28: 0.5 s stays. No test on new draws is planned.
 
 ## N4 — Tracking measured motion (Colab)
 
