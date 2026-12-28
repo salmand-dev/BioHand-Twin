@@ -1,0 +1,75 @@
+# N3 study: how far do the joint curves move when published parameter spreads are applied?
+# Every rule below was written on 2026-12-25, before the first run of the study. A later change needs a new version.
+study_id: uncertainty_v1
+seed: 20261225
+runs: 400
+percentiles: [5, 50, 95]     # the band is the 5th to 95th percentile at each time, over all runs
+rule_for_inclusion: a parameter varies only if a cited source gives its spread. Everything else is listed in "fixed".
+
+distribution:
+  shape: log-normal, with the mean equal to the model's value and the published SD / mean as relative spread
+  reason: stiffness and force cannot be negative. The sources give only mean and SD, not the shape
+  shape_check: {tasks: [wrist_flexion_extension, rest_neutral], alternative: normal, floor_factor: 0.05}
+
+parameters:
+  joint_stiffness:           # target total stiffness of one joint; the spring follows as in passive_stiffness_v1
+    source_file: data/sources/passive_joint_stiffness.yaml
+    joints: [flexion_r, deviation_r, pro_sup_r, mcp2_flexion_r]
+    spread:
+      two_directions: "SD = mean of the two published SDs (the directions are taken to vary together: the widest case)"
+      four_subjects: "SD = sample SD of the four published subjects"
+  forearm_muscle_force:      # peak force of each muscle; its parts in the model share one factor
+    source_file: data/sources/holzbaur2007_muscle_pcsa.yaml
+    actuators:
+      PT: [PT_r]
+      PQ: [PQ_r]
+      ECRB: [ECRB_r]
+      ECRL: [ECRL_r]
+      ECU: [ECU_r]
+      FCR: [FCR_r]
+      FCU: [FCU_r]
+      PL: [PL_r]
+      EDC: [EDC2_r, EDC3_r, EDC4_r, EDC5_r]
+      EDM: [EDM_r]
+      EIP: [EIP_r]
+      EPL: [EPL_r]
+      EPB: [EPB_r]
+      FDS: [FDS2_r, FDS3_r, FDS4_r, FDS5_r]
+      FDP: [FDP2_r, FDP3_r, FDP4_r, FDP5_r]
+      FPL: [FPL_r]
+      APL: [APL_r]
+    spread: "relative SD of the published PCSA, applied to the model's own peak force (MoBL-ARMS)"
+    correlation: "one body-size factor shared by all muscles, plus one factor per muscle. The per-muscle part is the
+      relative SD of the published PCSA fraction; the shared part is what remains of the PCSA's own spread"
+    assumption: peak force is proportional to PCSA, with the same specific tension in every subject
+  added_muscle_force:        # the muscles this project added: force = PCSA x specific tension
+    source_file: data/sources/mirakhorlo2016_thumb.yaml
+    actuators: [APB_r, FPBs_r, FPBd_r, ADPo_r, ADPt_r, FDM_r]
+    spread: "published SD of specific tension (0.55 +/- 0.11 N/mm2), one factor for all six"
+    limitation: measured on the quadriceps
+
+independence: stiffness, body size, the per-muscle factors and specific tension are drawn independently. No source relates them.
+
+fixed:                       # not varied, with the reason
+  - {parameter: "muscle paths and moment arms", reason: "wrist moment arms have a published spread, but the model has no moment-arm parameter: they follow from path geometry, which no source gives a spread for"}
+  - {parameter: "peak force of the source model's hand muscles (OP, RI, LU, UI)", reason: "no range available in the retrieved sources"}
+  - {parameter: "PCSA of the added muscles", reason: "one specimen; no spread"}
+  - {parameter: "stiffness of MCP 3-5", reason: "estimated from the index finger; no measurement, so no spread of their own"}
+  - {parameter: "stiffness of the thumb joints", reason: "assumed in a published model; no measurement"}
+  - {parameter: "stiffness of MCP abduction, PIP and DIP", reason: "no value available; zero in the model"}
+  - {parameter: "difference of wrist stiffness between directions", reason: "published, but the model's spring is linear and uses the mean"}
+  - {parameter: "muscle curves, optimal lengths and activation time constants", reason: "generic; no range available in the retrieved sources"}
+  - {parameter: "joint damping", reason: "inherited; no source"}
+  - {parameter: "segment masses and inertia", reason: "inherited numerical floors; no source"}
+  - {parameter: "joint limits", reason: "source-model values without a spread"}
+  - {parameter: "contact, joint-limit and solver settings", reason: "numerical settings, not properties of a hand"}
+  - {parameter: "muscle excitation of each task", reason: "a chosen input, not a measured quantity"}
+
+checks:                      # limits fixed in advance
+  convergence: "the 5th and 95th percentile from the first half of the runs and from all runs differ, at the worst time, by
+    at most 1 degree or 10 % of the band's largest width, whichever is larger"
+  convergence_limit_deg: 1.0
+  convergence_limit_share_of_width: 0.10
+  failed_runs: "a run that is not finite or raises a MuJoCo warning is counted and left out; above 1 % no band is shown"
+  failed_share_limit: 0.01
+  nominal: "with every factor equal to one the study reproduces the recorded task exactly"

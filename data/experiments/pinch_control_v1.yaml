@@ -1,0 +1,34 @@
+# Pinch controller for the finger dynamics of D2: rules fixed on 2026-12-26, before the first run of it with contact.
+id: pinch_control_v1
+why: >-
+  With measured finger dynamics the controller of the task pinch is unstable: the index finger beats between its joint
+  limits at up to 445 rad/s, also without any contact. Its gains (20 N m/rad, 0.4 N m s/rad) were set on a finger with
+  a numerical floor as inertia. This was found after the first recorded pinch run with the new values had failed
+changes:
+  gains: >-
+    both gains times one factor. Rule: the largest of 1, 0.3, 0.1, 0.03, 0.01, 0.003, 0.001 with which every joint is
+    slower than 1 rad/s in the last 0.5 s WITHOUT contact pairs. No pinch force was computed for this choice
+  compensation: the springs only, not the damping (cancelling damping with a delay of one control step feeds the oscillation)
+  pinch_force: >-
+    a soft controller holds a posture and does not press, so the wanted force is an explicit input: 1 N along the line
+    between the two fingertips, twice the threshold of the task. Not varied, not tuned
+policy:
+  type: pose_tracking_static_opt
+  kp_Nm_per_rad: 0.06
+  kd_Nms_per_rad: 0.0012
+  compensate: spring
+  pinch_force_N: 1.0
+  pinch_force_from_s: 0.5      # after the posture is reached; full force 0.5 s later, before the measured window (1.5 to 2 s)
+  pinch_force_ramp_s: 0.5
+  # as in data/experiments/tasks/pinch.yaml
+  hold_weight: 0.2
+  lambda: 0.001
+  control_dt_s: 0.01
+  target_angles_rad: same as the task pinch
+outcome: >-
+  the 400 pinch runs of N3, same draws, with the patch finger_dynamics_v2 and the measured pulp contact; criteria of the
+  task unchanged. Run once. If it fails, that is the result
+also_reported: [force and posture error of the recorded run, the recorded run at 0.5 ms, the same controller with the old values]
+not_a_claim: >-
+  the controller is a tool that holds a posture and presses with a given force. It is not a model of how people control
+  a pinch, and a mean force near 1 N shows that it works, not that people press with 1 N

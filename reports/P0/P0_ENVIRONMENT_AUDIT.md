@@ -9,13 +9,12 @@
 | Item | Result | How verified |
 |---|---|---|
 | OS | Windows 10 Pro 10.0.19045 (build 3086), x86_64 | `platform`, `ver` |
-| Python (system) | 3.11.4 at `%LOCALAPPDATA%\Programs\Python\Python311` | `python --version` |
+| Python (system) | 3.11.4 | `python --version` |
 | `python` on PATH | **Resolves to the Microsoft Store stub, not 3.11** — use `py -3.11` or the venv | `which -a python` |
 | Project venv | `.venv` (Python 3.11.4), created fresh this session | `sys.prefix != sys.base_prefix` |
 | MuJoCo (Python bindings) | 3.17.0 (package and `mj_versionString()` agree) | import in venv |
-| MuJoCo (standalone, user-supplied) | 3.17.0, `Downloads\mujoco-3.17.0-windows-x86_64`, Apache-2.0 | `mujoco.dll` FileVersion |
+| MuJoCo (standalone, user-supplied) | 3.17.0, Apache-2.0 | `mujoco.dll` FileVersion |
 | Godot | 4.7.2.stable.official.ed1daf0bf | `--version` (console exe) |
-| Godot executable path | `Downloads\Godot_v4.7.2-stable_win64.exe\` is a **folder** containing `Godot_v4.7.2-stable_win64.exe` and `..._console.exe` | `ls` |
 | Blender | 3.6.23 (build 2025-06-17) | `blender --version` |
 | Git | 2.56.0.windows.2 | `git --version` |
 | NumPy / SciPy / PyYAML | 2.4.6 / 1.17.1 / 6.0.3 | `pip freeze` |
@@ -30,7 +29,6 @@ Full pinned environment: `requirements-lock.txt` (24 packages, `pip freeze --exc
 | CPU | Intel Core i7-4610M @ 3.00 GHz, 4 logical processors |
 | RAM | 8.5 GB (8 524 095 488 bytes) |
 | GPU | Intel HD Graphics 4600 (driver 20.19.15.4835) + AMD Radeon HD 8690M (driver 15.201.1101.0) |
-| Disk C: | 536 GB total, ~90 GB free |
 
 Implication: the Godot project already uses `gl_compatibility`. Keep it — Forward+/Mobile need Vulkan, and Vulkan support on this 2013-era GPU pair is not verified. P7 performance budgets must be set on this hardware.
 

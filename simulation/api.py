@@ -8,7 +8,7 @@ Typical use::
     s = BioHandSession()
     s.reset({"mcp2_flexion_r": 0.5})
     s.set_controls({"FDP2_r": 0.4})
-    s.step(250)
+    s.step(1000)                 # 0.5 s
     frame = s.frame()            # dict valid against schemas/telemetry_frame.schema.json
 """
 
@@ -27,7 +27,7 @@ from typing import Any
 import mujoco
 import numpy as np
 
-from biomechanics.frames import mujoco_to_godot_pos, mujoco_to_godot_quat
+from biomechanics.frames import mujoco_to_godot_points, mujoco_to_godot_quats
 from simulation.kinematics import FINGERTIP_SITES, qpos_from_angles
 from simulation.muscles import muscle_state
 from simulation.myosim_source import MYOSIM_PINNED_COMMIT, build_myohand
@@ -39,7 +39,7 @@ from simulation.patches import (
     outside_muscle_validity,
 )
 from simulation.segments import rigid_segments
-from simulation.tasks import contact_normal_forces, load_config, run_task
+from simulation.tasks import config_sha256, contact_normal_forces, load_config, run_task
 
 #: 1.1.0 (P7): adds optional muscle_paths_godot (additive, backward compatible).
 SCHEMA_VERSION = "1.1.0"
@@ -52,29 +52,69 @@ UNITS = {"time": "s", "angle": "rad", "angular_velocity": "rad/s", "length": "m"
          "activation": "dimensionless 0..1", "position": "m", "quaternion_godot": "x,y,z,w"}
 _INTEGRATORS = {0: "Euler", 1: "RK4", 2: "implicit", 3: "implicitfast"}
 _SOLVERS = {0: "PGS", 1: "CG", 2: "Newton"}
-#: Compiled-model arrays that define geometry, kinematics, actuation and solver behaviour.
-_FINGERPRINT_FIELDS = (
+#: Compiled-model arrays that define geometry, kinematics, actuation and solver behaviour. Until 2026-12-26 only these.
+_FINGERPRINT_FIELDS_V1 = (
     "body_pos", "body_quat", "body_mass", "body_inertia", "body_ipos", "body_iquat", "jnt_type", "jnt_axis",
     "jnt_pos", "jnt_range", "jnt_solref", "jnt_solimp", "dof_damping", "dof_armature", "dof_frictionloss",
     "geom_type", "geom_size", "geom_pos", "geom_quat", "site_pos", "tendon_adr", "tendon_num", "wrap_type",
     "wrap_objid", "actuator_gainprm", "actuator_biasprm", "actuator_dynprm", "actuator_lengthrange",
     "actuator_gear", "actuator_ctrlrange", "mesh_vert", "eq_data", "pair_geom1", "pair_geom2")
+#: Added with reference model v2: springs, braces, contact and friction, which version 1 did not see.
+_FINGERPRINT_FIELDS = (
+    *_FINGERPRINT_FIELDS_V1, "jnt_stiffness", "qpos_spring", "eq_solref", "eq_solimp", "geom_friction", "geom_solref",
+    "geom_solimp", "pair_friction", "pair_solref", "pair_solimp")
+
+
+#: Time between recorded frames when the caller gives none (the task runner's record_dt_s).
+FRAME_DT_S = 0.02
 
 
 class ControlError(ValueError):
     """Raised for invalid control commands."""
 
 
-def model_fingerprint(model: mujoco.MjModel) -> str:
-    """SHA-256 over the compiled arrays that determine the simulation (plus the timestep)."""
+#: Digits of a value that count in the fingerprint. Computers differ in the 16th digit of some compiled values.
+FINGERPRINT_DIGITS = 9
+#: Smaller values are rounding residue of a zero. The smallest real value of the reference model is about 1e-8.
+_ZERO_BELOW = 1e-12
+
+
+def _rounded(values: np.ndarray) -> bytes:
+    x = np.where(np.abs(values) < _ZERO_BELOW, 0.0, values.astype(np.float64))
+    return "|".join(map(f"%.{FINGERPRINT_DIGITS - 1}e".__mod__, x.ravel().tolist())).encode()
+
+
+def _hash(model: mujoco.MjModel, fields: tuple[str, ...], options: tuple[float, ...], portable: bool = False) -> str:
     h = hashlib.sha256()
-    for name in _FINGERPRINT_FIELDS:
+    for name in fields:
         arr = np.ascontiguousarray(getattr(model, name))
         h.update(name.encode())
         h.update(str(arr.dtype).encode() + str(arr.shape).encode())
-        h.update(arr.tobytes())
-    h.update(np.float64(model.opt.timestep).tobytes())
+        h.update(_rounded(arr) if portable and arr.dtype.kind == "f" else arr.tobytes())
+    for value in options:
+        h.update(_rounded(np.array([value])) if portable else np.float64(value).tobytes())
     return h.hexdigest()
+
+
+def model_fingerprint(model: mujoco.MjModel) -> str:
+    """SHA-256 over the compiled arrays that determine the simulation, the timestep, the integrator and the friction options.
+
+    Values are rounded to 9 significant digits, so every computer gives the same model the same fingerprint. The viewer
+    needs this to match a run with its uncertainty band. ``model_fingerprint_exact`` sees every bit.
+    """
+    o = model.opt
+    return _hash(model, _FINGERPRINT_FIELDS, (o.timestep, o.integrator, o.cone, o.impratio), portable=True)
+
+
+def model_fingerprint_exact(model: mujoco.MjModel) -> str:
+    """As ``model_fingerprint``, over every bit: for one computer only (stored raw runs, "nothing changed" checks)."""
+    o = model.opt
+    return _hash(model, _FINGERPRINT_FIELDS, (o.timestep, o.integrator, o.cone, o.impratio))
+
+
+def model_fingerprint_v1(model: mujoco.MjModel) -> str:
+    """The fingerprint used until 2026-12-26, kept for the studies whose evidence stores it."""
+    return _hash(model, _FINGERPRINT_FIELDS_V1, (model.opt.timestep,))
 
 
 def _package_version() -> str:
@@ -87,10 +127,17 @@ def _package_version() -> str:
 class BioHandSession:
     """A single simulation session on the BioHand reference model (optionally with a task scenario)."""
 
-    def __init__(self, patches: tuple[str, ...] = DEFAULT_PATCHES, task_id: str | None = None) -> None:
+    def __init__(self, patches: tuple[str, ...] = DEFAULT_PATCHES, task_id: str | None = None,
+                 model: mujoco.MjModel | None = None) -> None:
+        """``model``: an already-built model of the same reference (e.g. a braced scenario); ``patches``
+        must then name the patches it was built with."""
         self.task_cfg = load_config(task_id) if task_id else None
         self._task_meta: dict[str, Any] | None
-        if self.task_cfg is not None:
+        if model is not None:
+            if self.task_cfg is not None:
+                raise ValueError("give either task_id or model, not both")
+            self.model, self.patches, self._task_meta = model, tuple(patches), None
+        elif self.task_cfg is not None:
             from simulation.tasks import build_task_model
             self.model, self._task_meta = build_task_model(self.task_cfg)
             self.patches = tuple(self._task_meta["patches"])
@@ -183,7 +230,7 @@ class BioHandSession:
                            "solver": _SOLVERS.get(int(m.opt.solver), str(m.opt.solver)),
                            "iterations": int(m.opt.iterations),
                            "task": None if self.task_cfg is None or self._task_meta is None else {
-                               "id": self.task_cfg["id"], "fixtures": self._task_meta["fixtures"]}},
+                               "id": self.task_cfg["id"], "sha256": config_sha256(self.task_cfg), "fixtures": self._task_meta["fixtures"]}},
             "units": UNITS, "disclaimer": DISCLAIMER,
         }
 
@@ -218,33 +265,32 @@ class BioHandSession:
                       "finite": bool(np.isfinite(d.qpos).all() and np.isfinite(d.qvel).all())},
         }
         if include_paths:
-            pts = d.wrap_xpos.reshape(-1, 3)
+            used = int(d.ten_wrapadr[-1] + d.ten_wrapnum[-1])
+            pts = mujoco_to_godot_points(d.wrap_xpos.reshape(-1, 3)[:used]).tolist()
             f["muscle_paths_godot"] = {}
             for a, name in enumerate(self._act_names):
                 t = int(m.actuator_trnid[a, 0])
-                seg = pts[d.ten_wrapadr[t]:d.ten_wrapadr[t] + d.ten_wrapnum[t]]
-                f["muscle_paths_godot"][name] = [mujoco_to_godot_pos(p).tolist() for p in seg]
+                f["muscle_paths_godot"][name] = pts[d.ten_wrapadr[t]:d.ten_wrapadr[t] + d.ten_wrapnum[t]]
         if include_bodies:
-            f["bodies_godot"] = {
-                n: {"pos": mujoco_to_godot_pos(d.xpos[b]).tolist(),
-                    "quat_xyzw": mujoco_to_godot_quat(d.xquat[b]).tolist()}
-                for b, n in enumerate(self._body_names) if b > 0}
+            pos, quat = mujoco_to_godot_points(d.xpos).tolist(), mujoco_to_godot_quats(d.xquat).tolist()
+            f["bodies_godot"] = {n: {"pos": pos[b], "quat_xyzw": quat[b]} for b, n in enumerate(self._body_names) if b > 0}
         return f
 
     # ---------------- recording / export ----------------
-    def record(self, duration_s: float, every_n_steps: int = 10, controller: Any = None,
+    def record(self, duration_s: float, every_n_steps: int | None = None, controller: Any = None,
                include_bodies: bool = False, include_paths: bool = False) -> list[dict[str, Any]]:
-        """Step for ``duration_s`` and return frames every ``every_n_steps`` (frame 0 = current state).
+        """Step for ``duration_s`` and return frames every ``every_n_steps`` (default: every 20 ms; frame 0 = current state).
 
         ``controller(session) -> None`` may set controls before each step.
         """
         frames = [self.frame(include_bodies, include_paths)]
         n = round(duration_s / self.model.opt.timestep)
+        every = every_n_steps or max(1, round(FRAME_DT_S / self.model.opt.timestep))
         for k in range(n):
             if controller is not None:
                 controller(self)
             self.step()
-            if (k + 1) % every_n_steps == 0:
+            if (k + 1) % every == 0:
                 frames.append(self.frame(include_bodies, include_paths))
         return frames
 
@@ -295,7 +341,7 @@ def load_schema(name: str) -> dict[str, Any]:
     return json.loads((SCHEMA_DIR / f"{name}.schema.json").read_text(encoding="utf-8"))
 
 
-def simulate_task(task_id: str, every_n_steps: int = 10, include_bodies: bool = True,
+def simulate_task(task_id: str, every_n_steps: int | None = None, include_bodies: bool = True,
                   include_paths: bool = False) -> tuple[BioHandSession, list[dict[str, Any]]]:
     """Run a configured task through the API (same control policy as the P5 runner) and return frames."""
     import yaml

@@ -1,0 +1,212 @@
+{
+ "rules": "data/experiments/pinch_start_v1.yaml",
+ "decision": "project owner, 2026-12-28: D4 is approved; let the target move gradually, then repeat only the pinch and its bands",
+ "rules_sha256": "9777342aca0d2fdb6135b92bcade3592f198c3c30c8c3f5c0b1b3dafec3c5d20",
+ "pinch_of_d4": {
+  "target_reached_at_s": 0.0,
+  "passed": true,
+  "healthy": true,
+  "identical_repeat": true,
+  "mean_force_N": 1.11,
+  "lowest_force_N": 1.1,
+  "posture_error_deg": 8.5,
+  "course_error_deg": 53.0,
+  "course_error_joint": "pm2_flexion_r",
+  "course_error_at_s": 0.0,
+  "index_joints_beyond_target_deg": {
+   "mcp2_flexion_r": 45.2,
+   "pm2_flexion_r": 37.2,
+   "md2_flexion_r": 43.7
+  },
+  "index_highest_speed_deg_per_s": 1940,
+  "max_kinetic_energy_J": 0.036715,
+  "beyond_joint_limit_deg": 3.33,
+  "first_contact_s": 0.7,
+  "fine_step_same_verdict": true,
+  "fine_step_change_before_contact_deg": 74.561,
+  "fine_step_change_deg": 74.56,
+  "rules": {
+   "1_task": true,
+   "2_course": false,
+   "3_step": false,
+   "4_varied": true
+  },
+  "varied": {
+   "runs": 100,
+   "met": 88,
+   "course_kept": 0,
+   "course_error_deg_median_95th_max": [
+    53.0,
+    53.0,
+    54.5
+   ],
+   "mean_force_N_min_median_max": [
+    0.89,
+    1.11,
+    1.15
+   ]
+  }
+ },
+ "candidates": [
+  {
+   "target_reached_at_s": 0.5,
+   "passed": true,
+   "healthy": true,
+   "identical_repeat": true,
+   "mean_force_N": 1.11,
+   "lowest_force_N": 1.09,
+   "posture_error_deg": 8.5,
+   "course_error_deg": 19.2,
+   "course_error_joint": "mcp2_flexion_r",
+   "course_error_at_s": 0.28,
+   "index_joints_beyond_target_deg": {
+    "mcp2_flexion_r": 13.8,
+    "pm2_flexion_r": 9.3,
+    "md2_flexion_r": 4.3
+   },
+   "index_highest_speed_deg_per_s": 281,
+   "max_kinetic_energy_J": 0.000675,
+   "beyond_joint_limit_deg": 0.01,
+   "first_contact_s": 0.76,
+   "fine_step_same_verdict": true,
+   "fine_step_change_before_contact_deg": 0.099,
+   "fine_step_change_deg": 0.1,
+   "rules": {
+    "1_task": true,
+    "2_course": true,
+    "3_step": true,
+    "4_varied": true
+   },
+   "varied": {
+    "runs": 100,
+    "met": 90,
+    "course_kept": 74,
+    "course_error_deg_median_95th_max": [
+     19.4,
+     53.0,
+     53.5
+    ],
+    "mean_force_N_min_median_max": [
+     0.92,
+     1.11,
+     1.14
+    ]
+   }
+  },
+  {
+   "target_reached_at_s": 0.75,
+   "passed": true,
+   "healthy": true,
+   "identical_repeat": true,
+   "mean_force_N": 1.11,
+   "lowest_force_N": 1.09,
+   "posture_error_deg": 8.5,
+   "course_error_deg": 17.1,
+   "course_error_joint": "mp_flexion_r",
+   "course_error_at_s": 0.6,
+   "index_joints_beyond_target_deg": {
+    "mcp2_flexion_r": 0.7,
+    "pm2_flexion_r": -1.9,
+    "md2_flexion_r": 0.8
+   },
+   "index_highest_speed_deg_per_s": 201,
+   "max_kinetic_energy_J": 0.000358,
+   "beyond_joint_limit_deg": 0.01,
+   "first_contact_s": 0.76,
+   "fine_step_same_verdict": true,
+   "fine_step_change_before_contact_deg": 0.064,
+   "fine_step_change_deg": 0.06,
+   "rules": {
+    "1_task": true,
+    "2_course": true,
+    "3_step": true,
+    "4_varied": true
+   },
+   "varied": {
+    "runs": 100,
+    "met": 100,
+    "course_kept": 99,
+    "course_error_deg_median_95th_max": [
+     17.1,
+     17.5,
+     34.6
+    ],
+    "mean_force_N_min_median_max": [
+     1.08,
+     1.11,
+     1.12
+    ]
+   }
+  },
+  {
+   "target_reached_at_s": 1.0,
+   "passed": true,
+   "healthy": true,
+   "identical_repeat": true,
+   "mean_force_N": 1.1,
+   "lowest_force_N": 1.08,
+   "posture_error_deg": 8.6,
+   "course_error_deg": 18.7,
+   "course_error_joint": "mcp2_abduction_r",
+   "course_error_at_s": 0.76,
+   "index_joints_beyond_target_deg": {
+    "mcp2_flexion_r": -3.1,
+    "pm2_flexion_r": -3.7,
+    "md2_flexion_r": -0.1
+   },
+   "index_highest_speed_deg_per_s": 150,
+   "max_kinetic_energy_J": 0.000245,
+   "beyond_joint_limit_deg": 0.01,
+   "first_contact_s": 0.76,
+   "fine_step_same_verdict": true,
+   "fine_step_change_before_contact_deg": 0.064,
+   "fine_step_change_deg": 0.06,
+   "rules": {
+    "1_task": true,
+    "2_course": true,
+    "3_step": true,
+    "4_varied": true
+   },
+   "varied": {
+    "runs": 100,
+    "met": 99,
+    "course_kept": 84,
+    "course_error_deg_median_95th_max": [
+     19.1,
+     20.2,
+     47.0
+    ],
+    "mean_force_N_min_median_max": [
+     0.85,
+     1.1,
+     1.11
+    ]
+   }
+  }
+ ],
+ "chosen_s": 0.5,
+ "all_draws": {
+  "pinch_of_d4": {
+   "runs": 400,
+   "met": 368,
+   "met_and_course_kept": 0,
+   "an_index_joint_beyond_88_deg": 284,
+   "median_largest_angle_of_index_mcp_pip_dip_deg": [
+    90.0,
+    89.8,
+    76.2
+   ]
+  },
+  "adopted": {
+   "runs": 400,
+   "met": 383,
+   "met_and_course_kept": 283,
+   "an_index_joint_beyond_88_deg": 2,
+   "median_largest_angle_of_index_mcp_pip_dip_deg": [
+    57.5,
+    61.4,
+    50.5
+   ]
+  }
+ }
+}

@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: "BioHand Twin"
 message: "Research and education software. Using it with the MyoHand model is non-commercial only. Cite this software and the references below."
 type: software
-version: 0.1.0
+version: 0.2.0
 license: MIT
 repository-code: "https://github.com/salmand-dev/BioHand-Twin"
 abstract: "A musculoskeletal hand, wrist and forearm simulation and visualization platform built on MuJoCo. MIT covers BioHand's own code only; the model data it uses are non-commercial (MoBL-ARMS)."

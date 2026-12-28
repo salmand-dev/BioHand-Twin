@@ -1,0 +1,27 @@
+# Stiffness of active muscle against small fast stretches. Used only to test an explanation (scripts/d3_finger_collapse.py).
+sources:
+  cui2008:
+    citation: "Cui L, Perreault EJ, Maas H, Sandercock T (2008). Modeling short-range stiffness of feline lower hindlimb muscles.
+      J Biomech 41(9):1945-1952."
+    doi: 10.1016/j.jbiomech.2008.03.024
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC2488157
+    date_retrieved: 2026-12-26 (first part of the page, by an automated reader)
+    what: "fibre stiffness = gamma x force / optimal fibre length; gamma 23.4 fitted to 8 muscles of cats, jackknife 24.1 +- 2.4"
+    licence: numeric facts cited; article text not stored
+  hu2011:
+    citation: "Hu X, Murray WM, Perreault EJ (2011). Muscle short-range stiffness can be used to estimate the endpoint stiffness of
+      the human arm. J Neurophysiol 105(4):1633-1641."
+    doi: 10.1152/jn.00537.2010
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3075303
+    date_retrieved: 2026-12-26 (first part of the page, by an automated reader)
+    what: same formula and gamma, used for the arms of 5 people
+    licence: numeric facts cited; article text not stored
+gamma: 23.4
+fibre_length_m:
+  # optimal fibre lengths of the model's own source, MoBL-ARMS (data/reference_osim_inventory.json)
+  mobl_arms: {FDS2_r: FDSI_r, FDP2_r: FDPI_r, EDC2_r: EDCI_r, EIP_r: EIP_r, FPL_r: FPL_r, EPL_r: EPL_r, EPB_r: EPB_r, APL_r: APL_r}
+  # fibre lengths of one specimen (data/sources/mirakhorlo2016_thumb.yaml)
+  mirakhorlo2016: [APB_r, FPBs_r, FPBd_r, ADPo_r, ADPt_r]
+left_out: >-
+  RI2, LU_RB2 and UI_UB2 (index intrinsics): their fibre lengths in the source model are placeholders. The tendon is taken as
+  rigid, as everywhere in this model; a stretching tendon makes the stiffness smaller, so half the value is tested too

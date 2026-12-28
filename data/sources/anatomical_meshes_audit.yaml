@@ -1,0 +1,109 @@
+# N2: licence and content audit of anatomical mesh sources (step 1), and what step 2 took from them.
+# Step 1 downloaded and imported no mesh.
+# Checked 2026-11-17. Only text files (licences, parts lists, repository listings) were read.
+checked: 2026-11-17
+owner_decisions_2026_11_17:
+  - "start step 2 with BodyParts3D muscles"
+  - "include nerves now, check licences later (source used: Z-Anatomy, whose licence is verified; Open 3D Model unreachable)"
+  - "adopt the more permissive BodyParts3D statement: CC BY 4.0"
+licence: "this audit file is BioHand's own record; the sources' licences are listed per candidate"
+colab_run_1:   # 2026-11-17, bundle sha256 23cf1076..., results zip sha256 beba4e2b... (reports/N2/N2_STEP2_REPORT.md)
+  bodyparts3d_files_md5: {isa_BP3D_4.0_obj_99.zip: 7ddd6612bc14266c6bc856e9a5852aa2,
+                          isa_element_parts.txt: 5dd933b2e599cf437145704f153ba5ad,
+                          isa_parts_list_e.txt: 987c691cde341a0b4b3f93bb607c1297}
+  z_anatomy_zip_md5: 3eef9e6bf91c640421663334d55031da   # contains Z-Anatomy/Startup.blend
+  extracted: "27 muscles and 14 bones, none missing"
+  issue_flexor_pollicis_brevis: "element FJ1469M, listed for FMA37388 (right), lies on the left side; left out at first, mirrored and used since 2026-12-25"
+  nerves: "not exported: Blender could not open the script (relative path); fixed for run 2"
+colab_run_2:   # 2026-11-17, bundle sha256 44f35b95..., results zip sha256 613016fe... (reports/N2/N2_STEP2_REPORT.md)
+  bodyparts3d: "same files (same md5) and the same 41 structures as run 1"
+  z_anatomy: "same zip md5 as run 1; opened with Blender 4.2.0; 228 objects exported, 104 of them nerves"
+  nerves_used: "22 objects mapped in data/mappings/zanatomy_nerves_to_catalog.yaml; 21 have faces along the modelled limb"
+  bones_used: "14 forearm and hand bones for the registration, and the first metacarpal (missing from BodyParts3D's extract)"
+modifications:   # what the locally built, gitignored files change
+  muscles: "simplified on a 2 mm grid; bellies resurfaced at the same volume; tendons replaced by tubes of the measured area; registered; bent along paths"
+  flexor_pollicis_brevis: "FJ1469M lies on the left side: mirrored in the median plane (x = 0) and used"
+  nerves: "cut at the elbow; registered; carried by the bones. The file is a derivative of Z-Anatomy: CC BY-SA 4.0"
+
+candidates:
+  bodyparts3d:
+    name: "BodyParts3D, The Database Center for Life Science (DBCLS)"
+    url: https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/README_e.html
+    data_version: "4.0 (data dated 2013-06-19)"
+    licence: CC BY 4.0
+    licence_evidence: >-
+      The current README names "Creative Commons Attribution 4.0 International" (license page updated 2025-02-25/27)
+      with the credit line "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0
+      International". The same page still links a CC BY-SA 2.1 Japan summary, and Z-Anatomy credits BodyParts3D as
+      CC BY-SA 2.1 Japan (the older licence). The page contradicts itself; confirm with DBCLS before redistributing.
+    body: "one adult human male; source data not stated on the page"
+    format: "Wavefront OBJ per element; isa_BP3D_4.0_obj_99.zip 136 MB, partof_BP3D_4.0_obj_99.zip 62 MB"
+    ids: "FMA concept ids; meshes exist only for elements, compound organs are sums of elements"
+    parts_lists_read: {isa_parts_list_e.txt: {bytes: 128086, md5: 987c691cde341a0b4b3f93bb607c1297},
+                       partof_parts_list_e.txt: {bytes: 59351, md5: 0af15379977a53a0e2afc71ceba62f5d}}
+    content_forearm_hand:
+      muscles: "all catalog muscles except palmaris brevis; lumbricals and interossei only as one set per hand"
+      tendons: "not listed as separate parts; whether muscle meshes include their tendons is unknown until the meshes are inspected"
+      nerves: "none for the upper limb (only cranial nerves are listed)"
+      retinaculum: "flexor retinaculum of right wrist, FMA40120"
+
+  z_anatomy:
+    name: "Z-Anatomy, the libre 3D atlas of anatomy (Blender)"
+    url: https://github.com/Z-Anatomy/Models-of-human-anatomy
+    version: "repository head 5868429deb71, 2026-11-16"
+    licence: CC BY-SA 4.0
+    licence_evidence: "License.txt in the repository (md5 a16f54b44b52bfe7f9c2ee511dd5309b): all code and content CC BY-SA 4.0; derivative works under the same licence"
+    derived_from: "BodyParts3D (credited as CC BY-SA 2.1 Japan); adapted parts include inner ear (CC BY-NC-SA 4.0) and kidney (CC BY-NC 4.0), outside the hand and forearm"
+    format: "Blender template, Z-Anatomy.zip 86.7 MB"
+    content_forearm_hand: "seen in run 2 on Colab: median, ulnar and radial nerves with their branches, and the bones; muscles were not looked for"
+
+  open3dmodel_anatomytool:
+    name: "Open 3D Model project, AnatomyTOOL.org"
+    url: https://anatomytool.org/node/63904
+    licence: "CC BY-SA (per search results)"
+    licence_evidence: "NOT VERIFIED: the site's TLS certificate had expired on 2026-11-17; the warning was not bypassed"
+    content_forearm_hand: "per search results: upper-limb models with muscles, and a median nerve model 'from its origin in the brachial plexus, with its branches' (version July 2025); .blend, .obj, .glb. Not verified"
+
+  nih3d_hand_template:
+    name: "3D Model of An Anatomical Template of Healthy Adult Human Hand (NIH 3D, 3DPX-017237)"
+    url: https://3d.nih.gov/entries/17237
+    licence: CC BY 4.0
+    content_forearm_hand: "an MRI-based registration template of the whole hand (27 hands, 21 subjects); no muscles, tendons or nerves listed"
+    verdict: "not suitable: no muscle or nerve structures"
+
+  voxel_man_upper_limb:
+    name: "VOXEL-MAN 3D-Navigator: Upper Limb"
+    url: https://voxel-man.com/archive/3d-arm-and-hand-atlas-published-under-cc-license/
+    licence: CC BY-NC-ND (per search results)
+    verdict: "excluded: no-derivatives forbids fitting the meshes to the model skeleton"
+
+# Catalog muscle -> BodyParts3D right-side concept id (from isa_parts_list_e.txt). A list means separate heads.
+bodyparts3d_right_side:
+  pronator_teres: [FMA38560, FMA38562]
+  flexor_carpi_radialis: [FMA38460]
+  palmaris_longus: [FMA38463]
+  flexor_carpi_ulnaris: [FMA38617, FMA38619]
+  flexor_digitorum_superficialis: [FMA38470]
+  flexor_digitorum_profundus: [FMA38479]
+  flexor_pollicis_longus: [FMA38482]
+  pronator_quadratus: [FMA38454]
+  extensor_carpi_radialis_longus: [FMA38495]
+  extensor_carpi_radialis_brevis: [FMA38498]
+  extensor_digitorum: [FMA38501]
+  extensor_digiti_minimi: [FMA38504]
+  extensor_carpi_ulnaris: [FMA38507]
+  abductor_pollicis_longus: [FMA38516]
+  extensor_pollicis_brevis: [FMA38519]
+  extensor_pollicis_longus: [FMA38522]
+  extensor_indicis: [FMA38525]
+  abductor_pollicis_brevis: [FMA37386]
+  opponens_pollicis: [FMA37390]
+  flexor_pollicis_brevis: [FMA37388]
+  adductor_pollicis: [FMA46121, FMA46123]
+  abductor_digiti_minimi: [FMA37396]
+  flexor_digiti_minimi_brevis: [FMA37398]
+  opponens_digiti_minimi: [FMA37400]
+  lumbricals: [FMA42398]          # one set for the whole hand
+  dorsal_interossei: [FMA42404]   # one set
+  palmar_interossei: [FMA42402]   # one set
+  palmaris_brevis: []             # not in BodyParts3D (and not simulated)

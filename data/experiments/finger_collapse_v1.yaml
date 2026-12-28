@@ -1,0 +1,57 @@
+# D3: why the index finger collapses in pinch, a posture criterion, and a step of 0.5 ms.
+# Written on 2026-12-26 after exploratory traces of the recorded run, and before any of the 400-draw runs below.
+id: finger_collapse_v1
+known_before: >-
+  the recorded pinch was traced and changed one part at a time (scripts/d3_finger_collapse.py repeats this). So the cause was
+  found by exploration, on one run. The runs over the draws of N3 are the test of whether it holds in general
+posture_criterion:
+  where: data/experiments/tasks/pinch.yaml
+  metric: largest distance of any target joint from its target angle in the last 0.5 s
+  limit_rad: 0.35     # 20 deg
+  why: >-
+    a task definition, not physiology. The index finger joints aim at 45 to 53 deg, so 20 deg is less than half of the
+    posture. The recorded runs were known: the reference run is 40 deg off, collapsed runs 53 deg, and runs that hold their
+    posture 9 to 14 deg. Any limit from 15 to 39 deg gives the same verdicts for them
+  older_studies: P8, N3, D1, D2 and the fixes report counted force only. Their numbers keep that meaning
+timestep:
+  patch: finger_timestep_v1 (0.5 ms), used after finger_dynamics_v2
+  why: D2 found 1 ms too coarse for hand_closing. In D2, 0.5 ms differed from 0.25 ms by at most 0.5 deg in six tasks
+  check: every task without contact at 0.5 ms and 0.25 ms, limit 2 deg (rule 2 of finger_dynamics_v2)
+pinch_runs:
+  draws: the 400 of N3, same seed
+  outcome: share of runs that meet force and posture together; force alone and posture alone are reported next to it
+  variants:
+    reference: {runs: 400, what: reference model and controller of the task, 2 ms}
+    new: {runs: 400, what: "finger_dynamics_v2, finger_timestep_v1, measured pulp, controller pinch_control_v1"}
+    less_creep_pyramidal_100: {runs: 100, what: "as new, impratio 100"}
+    less_creep_elliptic_10: {runs: 100, what: "as new, elliptic friction cone, impratio 10"}
+    less_creep_elliptic_100: {runs: 100, what: "as new, elliptic friction cone, impratio 100"}
+    less_creep_elliptic_1000: {runs: 100, what: "as new, elliptic friction cone, impratio 1000"}
+  no_choice: >-
+    in the recorded run two of the four less_creep settings hold the posture and two do not. All four are reported and none is
+    picked as the answer
+result_rule: >-
+  pinch counts as solved only if one variant meets force and posture in at least 90 % of its runs AND the neighbouring settings
+  agree within 10 percentage points. Otherwise it is reported as not solved. No patch is switched on by this study
+added_after_the_first_results:   # 2026-12-26
+  first_try: >-
+    the variants above gave 0 % (new) and 47 to 91 % (less_creep). In the recorded run, less creep together with a controller
+    that updates every 2 ms instead of 10 ms held the posture within 3 deg. 100 runs of this were planned for every friction
+    setting and stopped after the first 9 draws: 3 of 9 held (impratio 1000), no more than with 10 ms. One good run had misled
+  third_cause: >-
+    in the failing draws the muscles could give the wanted torques, but the optimizer did not ask for them: its weight on effort
+    (lambda 0.001) cut the small torques of PIP and DIP by several mNm. With lambda 0.0001, 6 of the first 9 draws held; with
+    2 ms as well, 8 of 9. lambda 0.0001 was the only other value tried on these draws. With the old friction none of 9 held
+  prediction: >-
+    written before the runs below: with all three changed, the posture holds in every setting with less creep; with the friction
+    of new it does not
+  variants:   # same draws; fast = control_dt_s 0.002 and lambda 0.0001
+    less_creep_pyramidal_100_fast: {runs: 100, what: "as less_creep_pyramidal_100, fast controller"}
+    less_creep_elliptic_10_fast: {runs: 100, what: "as less_creep_elliptic_10, fast controller"}
+    less_creep_elliptic_100_fast: {runs: 100, what: "as less_creep_elliptic_100, fast controller"}
+    less_creep_elliptic_1000_fast: {runs: 100, what: "as less_creep_elliptic_1000, fast controller"}
+    new_fast: {runs: 30, what: "as new, fast controller; fewer runs, because 0 of 9 held"}
+    less_creep_elliptic_1000_2ms: {runs: 9, what: "only control_dt_s 0.002; the first try"}
+    less_creep_elliptic_1000_effort: {runs: 9, what: "only lambda 0.0001"}
+  result_rule: >-
+    as above. The first 9 draws served to find the third cause, so the share without them is reported too

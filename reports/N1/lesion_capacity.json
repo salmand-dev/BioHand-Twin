@@ -1,0 +1,1897 @@
+{
+ "description": "N1: joint-torque capacity after each nerve or branch lesion, at the neutral posture of the reference model.",
+ "fixed_before_running": "* Targets: every nerve and branch that a Gray 1918 link names (data/anatomy/innervation.yaml).\n* Both settings for muscles supplied by two nerves: shared \"keep\" and shared \"remove\" (bounds, not an answer).\n* Measure: active isometric torque capacity per joint and direction (simulation/lesions.py), as a fraction of\n  the intact capacity, at qpos0. A joint direction counts as \"lost\" below 10 % and as \"weakened\" below 50 %.",
+ "posture": "qpos0 (neutral)",
+ "intact_capacity_Nm": {
+  "pro_sup_r": {
+   "positive_Nm": 12.6875,
+   "negative_Nm": -2.23698
+  },
+  "deviation_r": {
+   "positive_Nm": 31.09301,
+   "negative_Nm": -11.66738
+  },
+  "flexion_r": {
+   "positive_Nm": 39.3735,
+   "negative_Nm": -14.80911
+  },
+  "cmc_flexion_r": {
+   "positive_Nm": 1.09194,
+   "negative_Nm": -5.46332
+  },
+  "cmc_abduction_r": {
+   "positive_Nm": 0.72276,
+   "negative_Nm": -1.72422
+  },
+  "mp_flexion_r": {
+   "positive_Nm": 1.11601,
+   "negative_Nm": -2.54948
+  },
+  "ip_flexion_r": {
+   "positive_Nm": 0.4085,
+   "negative_Nm": -1.75691
+  },
+  "mcp2_flexion_r": {
+   "positive_Nm": 3.87746,
+   "negative_Nm": -0.69171
+  },
+  "mcp2_abduction_r": {
+   "positive_Nm": 1.05451,
+   "negative_Nm": -0.38244
+  },
+  "pm2_flexion_r": {
+   "positive_Nm": 2.11614,
+   "negative_Nm": -0.79881
+  },
+  "md2_flexion_r": {
+   "positive_Nm": 0.85373,
+   "negative_Nm": -0.24296
+  },
+  "mcp3_flexion_r": {
+   "positive_Nm": 5.13885,
+   "negative_Nm": -0.71556
+  },
+  "mcp3_abduction_r": {
+   "positive_Nm": 1.3369,
+   "negative_Nm": -0.75975
+  },
+  "pm3_flexion_r": {
+   "positive_Nm": 3.4022,
+   "negative_Nm": -0.65207
+  },
+  "md3_flexion_r": {
+   "positive_Nm": 0.56583,
+   "negative_Nm": -0.23403
+  },
+  "mcp4_flexion_r": {
+   "positive_Nm": 2.95414,
+   "negative_Nm": -0.71283
+  },
+  "mcp4_abduction_r": {
+   "positive_Nm": 1.35605,
+   "negative_Nm": -0.95768
+  },
+  "pm4_flexion_r": {
+   "positive_Nm": 1.75945,
+   "negative_Nm": -0.59003
+  },
+  "md4_flexion_r": {
+   "positive_Nm": 0.39684,
+   "negative_Nm": -0.49586
+  },
+  "mcp5_flexion_r": {
+   "positive_Nm": 2.54781,
+   "negative_Nm": -0.52868
+  },
+  "mcp5_abduction_r": {
+   "positive_Nm": 0.60856,
+   "negative_Nm": -1.31278
+  },
+  "pm5_flexion_r": {
+   "positive_Nm": 1.43774,
+   "negative_Nm": -0.64314
+  },
+  "md5_flexion_r": {
+   "positive_Nm": 0.67175,
+   "negative_Nm": -0.23295
+  }
+ },
+ "lesions": {
+  "median|keep": {
+   "target": "median",
+   "kind": "nerve",
+   "shared": "keep",
+   "removed": [
+    "APB_r",
+    "FCR_r",
+    "FDS2_r",
+    "FDS3_r",
+    "FDS4_r",
+    "FDS5_r",
+    "FPBs_r",
+    "FPL_r",
+    "LU_RB2_r",
+    "LU_RB3_r",
+    "OP_r",
+    "PL_r",
+    "PQ_r",
+    "PT_r"
+   ],
+   "shared_parts": [
+    "fdp_index",
+    "fdp_little",
+    "fdp_middle",
+    "fdp_ring"
+   ],
+   "lost_below_10pct": [
+    "ip_flexion_r negative"
+   ],
+   "weakened_below_50pct": [
+    "cmc_abduction_r positive",
+    "cmc_flexion_r negative",
+    "flexion_r positive",
+    "mcp3_abduction_r positive",
+    "mcp3_flexion_r positive",
+    "mp_flexion_r negative",
+    "pm3_flexion_r positive",
+    "pro_sup_r positive"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 0.1806,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 0.6822,
+     "negative": 0.9974
+    },
+    "flexion_r": {
+     "positive": 0.4697,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3109
+    },
+    "cmc_abduction_r": {
+     "positive": 0.4133,
+     "negative": 0.9885
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4081
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.5958,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.5087,
+     "negative": 1.0
+    },
+    "pm2_flexion_r": {
+     "positive": 0.6389,
+     "negative": 0.7345
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.4706,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.3967,
+     "negative": 0.6053
+    },
+    "pm3_flexion_r": {
+     "positive": 0.471,
+     "negative": 0.8162
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 0.6117,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.8473
+    },
+    "pm4_flexion_r": {
+     "positive": 0.6989,
+     "negative": 1.0
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 0.8091,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.7703
+    },
+    "pm5_flexion_r": {
+     "positive": 0.7965,
+     "negative": 1.0
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "median|remove": {
+   "target": "median",
+   "kind": "nerve",
+   "shared": "remove",
+   "removed": [
+    "APB_r",
+    "FCR_r",
+    "FDP2_r",
+    "FDP3_r",
+    "FDP4_r",
+    "FDP5_r",
+    "FDS2_r",
+    "FDS3_r",
+    "FDS4_r",
+    "FDS5_r",
+    "FPBs_r",
+    "FPL_r",
+    "LU_RB2_r",
+    "LU_RB3_r",
+    "OP_r",
+    "PL_r",
+    "PQ_r",
+    "PT_r"
+   ],
+   "shared_parts": [
+    "fdp_index",
+    "fdp_little",
+    "fdp_middle",
+    "fdp_ring"
+   ],
+   "lost_below_10pct": [
+    "ip_flexion_r negative",
+    "md2_flexion_r positive",
+    "md3_flexion_r positive",
+    "md4_flexion_r positive",
+    "md5_flexion_r positive",
+    "pm2_flexion_r positive",
+    "pm3_flexion_r positive",
+    "pm4_flexion_r positive",
+    "pm5_flexion_r positive",
+    "pro_sup_r positive"
+   ],
+   "weakened_below_50pct": [
+    "cmc_abduction_r positive",
+    "cmc_flexion_r negative",
+    "flexion_r positive",
+    "mcp2_abduction_r positive",
+    "mcp2_flexion_r positive",
+    "mcp3_abduction_r negative",
+    "mcp3_abduction_r positive",
+    "mcp3_flexion_r positive",
+    "mcp4_abduction_r negative",
+    "mcp4_flexion_r positive",
+    "mcp5_abduction_r negative",
+    "mcp5_flexion_r positive",
+    "mp_flexion_r negative"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 0.038,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 0.5634,
+     "negative": 0.9974
+    },
+    "flexion_r": {
+     "positive": 0.2271,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3109
+    },
+    "cmc_abduction_r": {
+     "positive": 0.4133,
+     "negative": 0.9885
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4081
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.1088,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.3777,
+     "negative": 1.0
+    },
+    "pm2_flexion_r": {
+     "positive": 0.0,
+     "negative": 0.7345
+    },
+    "md2_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.1211,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.3967,
+     "negative": 0.4858
+    },
+    "pm3_flexion_r": {
+     "positive": 0.0,
+     "negative": 0.8162
+    },
+    "md3_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 0.2281,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.2994
+    },
+    "pm4_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "md4_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 0.2632,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.3089
+    },
+    "pm5_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "md5_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "ulnar|keep": {
+   "target": "ulnar",
+   "kind": "nerve",
+   "shared": "keep",
+   "removed": [
+    "ADPo_r",
+    "ADPt_r",
+    "FCU_r",
+    "FDM_r",
+    "FPBd_r",
+    "LU_RB4_r",
+    "LU_RB5_r",
+    "RI2_r",
+    "RI3_r",
+    "RI4_r",
+    "RI5_r",
+    "UI_UB2_r",
+    "UI_UB3_r",
+    "UI_UB4_r",
+    "UI_UB5_r"
+   ],
+   "shared_parts": [
+    "fdp_index",
+    "fdp_little",
+    "fdp_middle",
+    "fdp_ring"
+   ],
+   "lost_below_10pct": [
+    "mcp2_abduction_r negative"
+   ],
+   "weakened_below_50pct": [
+    "cmc_abduction_r negative",
+    "mcp4_abduction_r positive",
+    "mcp5_abduction_r positive"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 0.962,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 1.0,
+     "negative": 0.5978
+    },
+    "flexion_r": {
+     "positive": 0.7921,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.6891
+    },
+    "cmc_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.4466
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.5919
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.8912,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.6745,
+     "negative": 0.0444
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8292
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.8789,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.6573,
+     "negative": 0.5142
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8218
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 0.7719,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 0.2913,
+     "negative": 0.7006
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.6086
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 0.7368,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 0.1692,
+     "negative": 0.7274
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.5358
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "ulnar|remove": {
+   "target": "ulnar",
+   "kind": "nerve",
+   "shared": "remove",
+   "removed": [
+    "ADPo_r",
+    "ADPt_r",
+    "FCU_r",
+    "FDM_r",
+    "FDP2_r",
+    "FDP3_r",
+    "FDP4_r",
+    "FDP5_r",
+    "FPBd_r",
+    "LU_RB4_r",
+    "LU_RB5_r",
+    "RI2_r",
+    "RI3_r",
+    "RI4_r",
+    "RI5_r",
+    "UI_UB2_r",
+    "UI_UB3_r",
+    "UI_UB4_r",
+    "UI_UB5_r"
+   ],
+   "shared_parts": [
+    "fdp_index",
+    "fdp_little",
+    "fdp_middle",
+    "fdp_ring"
+   ],
+   "lost_below_10pct": [
+    "mcp2_abduction_r negative",
+    "md2_flexion_r positive",
+    "md3_flexion_r positive",
+    "md4_flexion_r positive",
+    "md5_flexion_r positive"
+   ],
+   "weakened_below_50pct": [
+    "cmc_abduction_r negative",
+    "mcp2_flexion_r positive",
+    "mcp3_abduction_r negative",
+    "mcp4_abduction_r negative",
+    "mcp4_abduction_r positive",
+    "mcp4_flexion_r positive",
+    "mcp5_abduction_r negative",
+    "mcp5_abduction_r positive",
+    "mcp5_flexion_r positive",
+    "pm2_flexion_r positive",
+    "pm4_flexion_r positive",
+    "pm5_flexion_r positive"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 0.8194,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 0.8812,
+     "negative": 0.5978
+    },
+    "flexion_r": {
+     "positive": 0.5496,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.6891
+    },
+    "cmc_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.4466
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.5919
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.4042,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.5434,
+     "negative": 0.0444
+    },
+    "pm2_flexion_r": {
+     "positive": 0.3611,
+     "negative": 0.8292
+    },
+    "md2_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.5294,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.6573,
+     "negative": 0.3947
+    },
+    "pm3_flexion_r": {
+     "positive": 0.529,
+     "negative": 0.8218
+    },
+    "md3_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 0.3883,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 0.2913,
+     "negative": 0.1527
+    },
+    "pm4_flexion_r": {
+     "positive": 0.3011,
+     "negative": 0.6086
+    },
+    "md4_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 0.1909,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 0.1692,
+     "negative": 0.2661
+    },
+    "pm5_flexion_r": {
+     "positive": 0.2035,
+     "negative": 0.5358
+    },
+    "md5_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "median_anterior_interosseous|keep": {
+   "target": "median_anterior_interosseous",
+   "kind": "branch",
+   "shared": "keep",
+   "removed": [
+    "FPL_r",
+    "PQ_r"
+   ],
+   "shared_parts": [
+    "fdp_index",
+    "fdp_little",
+    "fdp_middle",
+    "fdp_ring"
+   ],
+   "lost_below_10pct": [
+    "ip_flexion_r negative"
+   ],
+   "weakened_below_50pct": [
+    "mp_flexion_r negative"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 0.8493,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 0.8665,
+     "negative": 1.0
+    },
+    "flexion_r": {
+     "positive": 0.9432,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8593
+    },
+    "cmc_abduction_r": {
+     "positive": 0.5884,
+     "negative": 1.0
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4433
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "median_anterior_interosseous|remove": {
+   "target": "median_anterior_interosseous",
+   "kind": "branch",
+   "shared": "remove",
+   "removed": [
+    "FDP2_r",
+    "FDP3_r",
+    "FDP4_r",
+    "FDP5_r",
+    "FPL_r",
+    "PQ_r"
+   ],
+   "shared_parts": [
+    "fdp_index",
+    "fdp_little",
+    "fdp_middle",
+    "fdp_ring"
+   ],
+   "lost_below_10pct": [
+    "ip_flexion_r negative",
+    "md2_flexion_r positive",
+    "md3_flexion_r positive",
+    "md4_flexion_r positive",
+    "md5_flexion_r positive"
+   ],
+   "weakened_below_50pct": [
+    "mcp4_abduction_r negative",
+    "mcp5_flexion_r positive",
+    "mp_flexion_r negative",
+    "pm2_flexion_r positive",
+    "pm4_flexion_r positive",
+    "pm5_flexion_r positive"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 0.7067,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 0.7477,
+     "negative": 1.0
+    },
+    "flexion_r": {
+     "positive": 0.7006,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8593
+    },
+    "cmc_abduction_r": {
+     "positive": 0.5884,
+     "negative": 1.0
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4433
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.513,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.8689,
+     "negative": 1.0
+    },
+    "pm2_flexion_r": {
+     "positive": 0.3611,
+     "negative": 1.0
+    },
+    "md2_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.6505,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.8805
+    },
+    "pm3_flexion_r": {
+     "positive": 0.529,
+     "negative": 1.0
+    },
+    "md3_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 0.6164,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.4521
+    },
+    "pm4_flexion_r": {
+     "positive": 0.3011,
+     "negative": 1.0
+    },
+    "md4_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 0.4541,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 1.0,
+     "negative": 0.5386
+    },
+    "pm5_flexion_r": {
+     "positive": 0.2035,
+     "negative": 1.0
+    },
+    "md5_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "radial|keep": {
+   "target": "radial",
+   "kind": "nerve",
+   "shared": "keep",
+   "removed": [
+    "APL_r",
+    "ECRB_r",
+    "ECRL_r",
+    "ECU_r",
+    "EDC2_r",
+    "EDC3_r",
+    "EDC4_r",
+    "EDC5_r",
+    "EDM_r",
+    "EIP_r",
+    "EPB_r",
+    "EPL_r"
+   ],
+   "shared_parts": [],
+   "lost_below_10pct": [
+    "cmc_flexion_r positive",
+    "flexion_r negative",
+    "ip_flexion_r positive",
+    "mcp2_flexion_r negative",
+    "mcp3_flexion_r negative",
+    "mcp4_flexion_r negative",
+    "mcp5_flexion_r negative",
+    "md2_flexion_r negative",
+    "md3_flexion_r negative",
+    "md4_flexion_r negative",
+    "md5_flexion_r negative",
+    "mp_flexion_r positive",
+    "pro_sup_r negative"
+   ],
+   "weakened_below_50pct": [
+    "deviation_r negative",
+    "deviation_r positive",
+    "pm2_flexion_r negative",
+    "pm3_flexion_r negative",
+    "pm4_flexion_r negative",
+    "pm5_flexion_r negative"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 1.0,
+     "negative": 0.0
+    },
+    "deviation_r": {
+     "positive": 0.4366,
+     "negative": 0.4048
+    },
+    "flexion_r": {
+     "positive": 0.9808,
+     "negative": 0.0
+    },
+    "cmc_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "cmc_abduction_r": {
+     "positive": 0.5867,
+     "negative": 0.5649
+    },
+    "mp_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "ip_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.9478,
+     "negative": 0.9556
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4363
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.946,
+     "negative": 1.0
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3619
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 0.7087,
+     "negative": 1.0
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3914
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 0.8308,
+     "negative": 0.9636
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4642
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    }
+   }
+  },
+  "radial|remove": {
+   "target": "radial",
+   "kind": "nerve",
+   "shared": "remove",
+   "removed": [
+    "APL_r",
+    "ECRB_r",
+    "ECRL_r",
+    "ECU_r",
+    "EDC2_r",
+    "EDC3_r",
+    "EDC4_r",
+    "EDC5_r",
+    "EDM_r",
+    "EIP_r",
+    "EPB_r",
+    "EPL_r"
+   ],
+   "shared_parts": [],
+   "lost_below_10pct": [
+    "cmc_flexion_r positive",
+    "flexion_r negative",
+    "ip_flexion_r positive",
+    "mcp2_flexion_r negative",
+    "mcp3_flexion_r negative",
+    "mcp4_flexion_r negative",
+    "mcp5_flexion_r negative",
+    "md2_flexion_r negative",
+    "md3_flexion_r negative",
+    "md4_flexion_r negative",
+    "md5_flexion_r negative",
+    "mp_flexion_r positive",
+    "pro_sup_r negative"
+   ],
+   "weakened_below_50pct": [
+    "deviation_r negative",
+    "deviation_r positive",
+    "pm2_flexion_r negative",
+    "pm3_flexion_r negative",
+    "pm4_flexion_r negative",
+    "pm5_flexion_r negative"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 1.0,
+     "negative": 0.0
+    },
+    "deviation_r": {
+     "positive": 0.4366,
+     "negative": 0.4048
+    },
+    "flexion_r": {
+     "positive": 0.9808,
+     "negative": 0.0
+    },
+    "cmc_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "cmc_abduction_r": {
+     "positive": 0.5867,
+     "negative": 0.5649
+    },
+    "mp_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "ip_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.9478,
+     "negative": 0.9556
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4363
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.946,
+     "negative": 1.0
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3619
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 0.7087,
+     "negative": 1.0
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3914
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 0.8308,
+     "negative": 0.9636
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4642
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    }
+   }
+  },
+  "radial_deep|keep": {
+   "target": "radial_deep",
+   "kind": "branch",
+   "shared": "keep",
+   "removed": [
+    "APL_r",
+    "ECU_r",
+    "EDC2_r",
+    "EDC3_r",
+    "EDC4_r",
+    "EDC5_r",
+    "EDM_r",
+    "EIP_r",
+    "EPB_r",
+    "EPL_r"
+   ],
+   "shared_parts": [],
+   "lost_below_10pct": [
+    "cmc_flexion_r positive",
+    "ip_flexion_r positive",
+    "mcp2_flexion_r negative",
+    "mcp3_flexion_r negative",
+    "mcp4_flexion_r negative",
+    "mcp5_flexion_r negative",
+    "md2_flexion_r negative",
+    "md3_flexion_r negative",
+    "md4_flexion_r negative",
+    "md5_flexion_r negative",
+    "mp_flexion_r positive"
+   ],
+   "weakened_below_50pct": [
+    "deviation_r negative",
+    "pm2_flexion_r negative",
+    "pm3_flexion_r negative",
+    "pm4_flexion_r negative",
+    "pm5_flexion_r negative"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 1.0,
+     "negative": 0.6906
+    },
+    "deviation_r": {
+     "positive": 0.795,
+     "negative": 0.4048
+    },
+    "flexion_r": {
+     "positive": 0.9808,
+     "negative": 0.5012
+    },
+    "cmc_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "cmc_abduction_r": {
+     "positive": 0.5867,
+     "negative": 0.5649
+    },
+    "mp_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "ip_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.9478,
+     "negative": 0.9556
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4363
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.946,
+     "negative": 1.0
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3619
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 0.7087,
+     "negative": 1.0
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3914
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 0.8308,
+     "negative": 0.9636
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4642
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    }
+   }
+  },
+  "radial_deep|remove": {
+   "target": "radial_deep",
+   "kind": "branch",
+   "shared": "remove",
+   "removed": [
+    "APL_r",
+    "ECU_r",
+    "EDC2_r",
+    "EDC3_r",
+    "EDC4_r",
+    "EDC5_r",
+    "EDM_r",
+    "EIP_r",
+    "EPB_r",
+    "EPL_r"
+   ],
+   "shared_parts": [],
+   "lost_below_10pct": [
+    "cmc_flexion_r positive",
+    "ip_flexion_r positive",
+    "mcp2_flexion_r negative",
+    "mcp3_flexion_r negative",
+    "mcp4_flexion_r negative",
+    "mcp5_flexion_r negative",
+    "md2_flexion_r negative",
+    "md3_flexion_r negative",
+    "md4_flexion_r negative",
+    "md5_flexion_r negative",
+    "mp_flexion_r positive"
+   ],
+   "weakened_below_50pct": [
+    "deviation_r negative",
+    "pm2_flexion_r negative",
+    "pm3_flexion_r negative",
+    "pm4_flexion_r negative",
+    "pm5_flexion_r negative"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 1.0,
+     "negative": 0.6906
+    },
+    "deviation_r": {
+     "positive": 0.795,
+     "negative": 0.4048
+    },
+    "flexion_r": {
+     "positive": 0.9808,
+     "negative": 0.5012
+    },
+    "cmc_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "cmc_abduction_r": {
+     "positive": 0.5867,
+     "negative": 0.5649
+    },
+    "mp_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "ip_flexion_r": {
+     "positive": 0.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.9478,
+     "negative": 0.9556
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4363
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.946,
+     "negative": 1.0
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3619
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 0.7087,
+     "negative": 1.0
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.3914
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 0.8308,
+     "negative": 0.9636
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.4642
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": -0.0
+    }
+   }
+  },
+  "median_common_palmar_digital|keep": {
+   "target": "median_common_palmar_digital",
+   "kind": "branch",
+   "shared": "keep",
+   "removed": [
+    "LU_RB2_r",
+    "LU_RB3_r"
+   ],
+   "shared_parts": [],
+   "lost_below_10pct": [],
+   "weakened_below_50pct": [
+    "mcp3_abduction_r positive"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "cmc_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.9522,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.6217,
+     "negative": 1.0
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.7345
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.9442,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.3967,
+     "negative": 1.0
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8162
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "median_common_palmar_digital|remove": {
+   "target": "median_common_palmar_digital",
+   "kind": "branch",
+   "shared": "remove",
+   "removed": [
+    "LU_RB2_r",
+    "LU_RB3_r"
+   ],
+   "shared_parts": [],
+   "lost_below_10pct": [],
+   "weakened_below_50pct": [
+    "mcp3_abduction_r positive"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "cmc_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.9522,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.6217,
+     "negative": 1.0
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.7345
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.9442,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.3967,
+     "negative": 1.0
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8162
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "ulnar_deep|keep": {
+   "target": "ulnar_deep",
+   "kind": "branch",
+   "shared": "keep",
+   "removed": [
+    "LU_RB4_r",
+    "LU_RB5_r",
+    "RI2_r",
+    "RI3_r",
+    "RI4_r",
+    "RI5_r",
+    "UI_UB2_r",
+    "UI_UB3_r",
+    "UI_UB4_r"
+   ],
+   "shared_parts": [],
+   "lost_below_10pct": [
+    "mcp2_abduction_r negative"
+   ],
+   "weakened_below_50pct": [
+    "mcp4_abduction_r positive",
+    "mcp5_abduction_r positive"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "cmc_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.8912,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.6745,
+     "negative": 0.0444
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8292
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.8789,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.6573,
+     "negative": 0.5142
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8218
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 0.7719,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 0.2913,
+     "negative": 0.7006
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.6086
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 0.8179,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 0.1692,
+     "negative": 1.0
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.7451
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    }
+   }
+  },
+  "ulnar_deep|remove": {
+   "target": "ulnar_deep",
+   "kind": "branch",
+   "shared": "remove",
+   "removed": [
+    "LU_RB4_r",
+    "LU_RB5_r",
+    "RI2_r",
+    "RI3_r",
+    "RI4_r",
+    "RI5_r",
+    "UI_UB2_r",
+    "UI_UB3_r",
+    "UI_UB4_r"
+   ],
+   "shared_parts": [],
+   "lost_below_10pct": [
+    "mcp2_abduction_r negative"
+   ],
+   "weakened_below_50pct": [
+    "mcp4_abduction_r positive",
+    "mcp5_abduction_r positive"
+   ],
+   "capacity_fraction": {
+    "pro_sup_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "deviation_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "cmc_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "cmc_abduction_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mp_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "ip_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp2_flexion_r": {
+     "positive": 0.8912,
+     "negative": 1.0
+    },
+    "mcp2_abduction_r": {
+     "positive": 0.6745,
+     "negative": 0.0444
+    },
+    "pm2_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8292
+    },
+    "md2_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp3_flexion_r": {
+     "positive": 0.8789,
+     "negative": 1.0
+    },
+    "mcp3_abduction_r": {
+     "positive": 0.6573,
+     "negative": 0.5142
+    },
+    "pm3_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.8218
+    },
+    "md3_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp4_flexion_r": {
+     "positive": 0.7719,
+     "negative": 1.0
+    },
+    "mcp4_abduction_r": {
+     "positive": 0.2913,
+     "negative": 0.7006
+    },
+    "pm4_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.6086
+    },
+    "md4_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    },
+    "mcp5_flexion_r": {
+     "positive": 0.8179,
+     "negative": 1.0
+    },
+    "mcp5_abduction_r": {
+     "positive": 0.1692,
+     "negative": 1.0
+    },
+    "pm5_flexion_r": {
+     "positive": 1.0,
+     "negative": 0.7451
+    },
+    "md5_flexion_r": {
+     "positive": 1.0,
+     "negative": 1.0
+    }
+   }
+  }
+ }
+}

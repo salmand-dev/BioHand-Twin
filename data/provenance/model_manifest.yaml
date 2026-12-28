@@ -59,6 +59,10 @@ intended_use: "NON-COMMERCIAL: research and education (declared by project owner
 additional_data_sources:   # values only; no files bundled
   - "data/sources/mirakhorlo2016_thumb.yaml (CC BY 4.0, doi:10.1080/23335432.2016.1191373, data doi:10.6084/m9.figshare.4434791.v1, md5 recorded)"
   - "data/sources/passive_joint_stiffness.yaml (Formica 2012, Shi 2020, Wu 2009; each value labelled measured, assumed or estimated)"
+  - "data/sources/finger_passive_dynamics.yaml (Tsakonas 2023, CC BY 4.0, doi:10.1049/htl2.12070; stiffness and damping of 16 finger joints in 23 people)"
+  - "data/sources/hand_segment_dynamics.yaml (phalanx masses and inertias of a published model)"
+  - "data/sources/fingertip_pulp.yaml (force law of the fingertip pulp; used by the task pinch)"
+  - "data/sources/finger_grasp_trajectory.yaml (Friedman and Flash 2009, equation 12; used by the task pinch)"
 model_file_hashes: "data/provenance/myohand_file_hashes.json (73 files, sha256)"
 model_inventory: "data/model_inventory.json"
 
@@ -78,8 +82,31 @@ project_patches:     # applied to the MjSpec at build time by simulation/patches
     file: data/patches/limit_stiffness_v1.yaml
     status: provisional
     classification: tuned (numerical solver setting)
-    changes: "joint-limit solref time constant 0.02 -> 0.004 s (= 2 x timestep); damping ratio unchanged"
+    changes: "joint-limit solref time constant 0.02 -> 0.004 s (= 2 x the timestep of that time); damping ratio unchanged"
     approved: "project owner ('fix the defects'), 2026-10-31"
+  - id: thumb_intrinsics_v1
+    file: data/patches/thumb_intrinsics_v1.yaml
+    status: provisional
+    changes: "adds APB, FPB (2 heads) and ADP (2 heads) from one cadaver specimen, mapped by rule"
+  - id: passive_stiffness_v1
+    file: data/patches/passive_stiffness_v1.yaml
+    status: provisional
+    changes: "joint springs: wrist and forearm measured, thumb assumed; its finger values are replaced by finger_dynamics_v2"
+  - id: hypothenar_v1
+    file: data/patches/hypothenar_v1.yaml
+    status: provisional
+    changes: "adds flexor digiti minimi brevis from the same specimen"
+  - id: finger_dynamics_v2
+    file: data/patches/finger_dynamics_v2.yaml
+    status: provisional
+    changes: "phalanges of digits 2-5: published masses and inertias; springs and damping measured in 23 people; armature 1e-6 kg m^2 and stiffer limits as numerical settings"
+    approved: "project owner, 2026-12-26, after D3"
+  - id: finger_timestep_v1
+    file: data/patches/finger_timestep_v1.yaml
+    status: provisional
+    classification: numerical setting
+    changes: "timestep 2 ms -> 0.5 ms"
+    approved: "project owner, 2026-12-26, after D3"
 
 parameter_sources:
   - parameter_group: "joint axes, joint ranges, muscle paths, wrapping geometry"

@@ -8,7 +8,10 @@
    "muscle_fixes_v1",
    "limit_stiffness_v1",
    "thumb_intrinsics_v1",
-   "passive_stiffness_v1"
+   "passive_stiffness_v1",
+   "hypothenar_v1",
+   "finger_dynamics_v2",
+   "finger_timestep_v1"
   ],
   "fixtures": [
    {
@@ -33,7 +36,7 @@
     "status": "experimental apparatus (forearm/wrist brace), not anatomy"
    }
   ],
-  "timestep_s": 0.002,
+  "timestep_s": 0.0005,
   "solver": 2,
   "integrator": 0,
   "iterations": 100,
@@ -41,13 +44,13 @@
  },
  "metrics": {
   "finite": true,
-  "max_limit_violation_rad": 0.02553,
-  "max_kinetic_energy_J": 0.128568,
+  "max_limit_violation_rad": 0.03393,
+  "max_kinetic_energy_J": 0.024852,
   "warnings": {},
   "fraction_samples_outside_muscle_validity_envelope": 0.0,
-  "final_max_abs_qvel_rad_s": 0.00144,
+  "final_max_abs_qvel_rad_s": 0.00145,
   "hand_bodies_in_contact": [],
-  "flexion_fraction_final": 1.0036
+  "flexion_fraction_final": 1.0018
  },
  "success": {
   "all_passed": true,
@@ -57,7 +60,7 @@
     "metric": "flexion_fraction_final",
     "op": ">=",
     "value": 0.5,
-    "observed": 1.0036,
+    "observed": 1.0018,
     "passed": true
    }
   ]
@@ -65,28 +68,28 @@
  "deterministic_repeat": true,
  "timestep_sensitivity": {
   "max_limit_violation_rad": {
-   "dt_0p002": 0.02553,
-   "dt_0p001": 0.02253,
-   "abs_diff": 0.003
+   "dt_0p0005": 0.03393,
+   "dt_0p00025": 0.03817,
+   "abs_diff": 0.00424
   },
   "max_kinetic_energy_J": {
-   "dt_0p002": 0.128568,
-   "dt_0p001": 0.128567,
-   "abs_diff": 1e-06
+   "dt_0p0005": 0.024852,
+   "dt_0p00025": 0.024895,
+   "abs_diff": 4.3e-05
   },
   "fraction_samples_outside_muscle_validity_envelope": {
-   "dt_0p002": 0.0,
-   "dt_0p001": 0.0,
+   "dt_0p0005": 0.0,
+   "dt_0p00025": 0.0,
    "abs_diff": 0.0
   },
   "final_max_abs_qvel_rad_s": {
-   "dt_0p002": 0.00144,
-   "dt_0p001": 0.00144,
+   "dt_0p0005": 0.00145,
+   "dt_0p00025": 0.00145,
    "abs_diff": 0.0
   },
   "flexion_fraction_final": {
-   "dt_0p002": 1.0036,
-   "dt_0p001": 1.0036,
+   "dt_0p0005": 1.0018,
+   "dt_0p00025": 1.0018,
    "abs_diff": 0.0
   }
  },

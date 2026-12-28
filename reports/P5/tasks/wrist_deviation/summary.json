@@ -8,7 +8,10 @@
    "muscle_fixes_v1",
    "limit_stiffness_v1",
    "thumb_intrinsics_v1",
-   "passive_stiffness_v1"
+   "passive_stiffness_v1",
+   "hypothenar_v1",
+   "finger_dynamics_v2",
+   "finger_timestep_v1"
   ],
   "fixtures": [
    {
@@ -19,7 +22,7 @@
     "status": "experimental apparatus (forearm/wrist brace), not anatomy"
    }
   ],
-  "timestep_s": 0.002,
+  "timestep_s": 0.0005,
   "solver": 2,
   "integrator": 0,
   "iterations": 100,
@@ -27,14 +30,14 @@
  },
  "metrics": {
   "finite": true,
-  "max_limit_violation_rad": 0.00243,
-  "max_kinetic_energy_J": 0.018872,
+  "max_limit_violation_rad": 0.00468,
+  "max_kinetic_energy_J": 0.020269,
   "warnings": {},
-  "fraction_samples_outside_muscle_validity_envelope": 0.8614,
-  "final_max_abs_qvel_rad_s": 0.11097,
+  "fraction_samples_outside_muscle_validity_envelope": 0.8812,
+  "final_max_abs_qvel_rad_s": 0.10137,
   "hand_bodies_in_contact": [],
-  "deviation_max_phase1": 0.17629,
-  "deviation_min_phase2": -0.38049
+  "deviation_max_phase1": 0.17679,
+  "deviation_min_phase2": -0.37306
  },
  "success": {
   "all_passed": true,
@@ -44,14 +47,14 @@
     "metric": "deviation_max_phase1",
     "op": ">=",
     "value": 0.1,
-    "observed": 0.17629,
+    "observed": 0.17679,
     "passed": true
    },
    {
     "metric": "deviation_min_phase2",
     "op": "<=",
     "value": -0.1,
-    "observed": -0.38049,
+    "observed": -0.37306,
     "passed": true
    }
   ]
@@ -59,34 +62,34 @@
  "deterministic_repeat": true,
  "timestep_sensitivity": {
   "max_limit_violation_rad": {
-   "dt_0p002": 0.00243,
-   "dt_0p001": 0.00423,
-   "abs_diff": 0.0018
+   "dt_0p0005": 0.00468,
+   "dt_0p00025": 0.00411,
+   "abs_diff": 0.00057
   },
   "max_kinetic_energy_J": {
-   "dt_0p002": 0.018872,
-   "dt_0p001": 0.018926,
-   "abs_diff": 5.4e-05
+   "dt_0p0005": 0.020269,
+   "dt_0p00025": 0.020248,
+   "abs_diff": 2.1e-05
   },
   "fraction_samples_outside_muscle_validity_envelope": {
-   "dt_0p002": 0.8614,
-   "dt_0p001": 0.8713,
-   "abs_diff": 0.0099
+   "dt_0p0005": 0.8812,
+   "dt_0p00025": 0.8812,
+   "abs_diff": 0.0
   },
   "final_max_abs_qvel_rad_s": {
-   "dt_0p002": 0.11097,
-   "dt_0p001": 0.11019,
-   "abs_diff": 0.00078
+   "dt_0p0005": 0.10137,
+   "dt_0p00025": 0.10128,
+   "abs_diff": 9e-05
   },
   "deviation_max_phase1": {
-   "dt_0p002": 0.17629,
-   "dt_0p001": 0.17629,
+   "dt_0p0005": 0.17679,
+   "dt_0p00025": 0.17679,
    "abs_diff": 0.0
   },
   "deviation_min_phase2": {
-   "dt_0p002": -0.38049,
-   "dt_0p001": -0.37999,
-   "abs_diff": 0.0005
+   "dt_0p0005": -0.37306,
+   "dt_0p00025": -0.37301,
+   "abs_diff": 5e-05
   }
  },
  "fine_dt_success": true

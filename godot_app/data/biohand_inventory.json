@@ -3,56 +3,56 @@
   {
    "canonical_name": "extensor carpi radialis longus",
    "name": "ECRL_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 337.3,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "extensor carpi radialis brevis",
    "name": "ECRB_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 252.2,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "extensor carpi ulnaris",
    "name": "ECU_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 192.9,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "flexor carpi radialis",
    "name": "FCR_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 407.9,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "flexor carpi ulnaris",
    "name": "FCU_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 479.8,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "palmaris longus",
    "name": "PL_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 101.0,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "pronator teres",
    "name": "PT_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 557.2,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "pronator quadratus",
    "name": "PQ_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 284.7,
    "representation": "simulated_actuator"
   },
@@ -143,49 +143,49 @@
   {
    "canonical_name": "extensor digiti minimi",
    "name": "EDM_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 72.4,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "extensor indicis (proprius)",
    "name": "EIP_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 47.3,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "extensor pollicis longus",
    "name": "EPL_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 88.3,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "extensor pollicis brevis",
    "name": "EPB_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 46.0,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "flexor pollicis longus",
    "name": "FPL_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 201.0,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "abductor pollicis longus",
    "name": "APL_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 116.7,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "opponens pollicis",
    "name": "OP_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 180.0,
    "representation": "simulated_actuator"
   },
@@ -276,39 +276,1150 @@
   {
    "canonical_name": "abductor pollicis brevis",
    "name": "APB_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 24.09,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "flexor pollicis brevis, superficial head",
    "name": "FPBs_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 11.55,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "flexor pollicis brevis, deep head",
    "name": "FPBd_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 9.075,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "adductor pollicis, oblique head",
    "name": "ADPo_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 71.115,
    "representation": "simulated_actuator"
   },
   {
    "canonical_name": "adductor pollicis, transverse head",
    "name": "ADPt_r",
-   "name_status": "provisional",
+   "name_status": "verified",
    "peak_force_N": 29.315,
+   "representation": "simulated_actuator"
+  },
+  {
+   "canonical_name": "flexor digiti minimi brevis",
+   "name": "FDM_r",
+   "name_status": "verified",
+   "peak_force_N": 6.215,
    "representation": "simulated_actuator"
   }
  ],
+ "anatomy": {
+  "links": [
+   {
+    "extract": "All the muscles of the superficial layer are supplied by the median nerve ... the Pronator teres, the Flexor carpi radialis, and the Palmaris longus derive their supply primarily from the sixth cervical nerve",
+    "muscles": [
+     "pronator_teres",
+     "flexor_carpi_radialis",
+     "palmaris_longus"
+    ],
+    "nerve": "median",
+    "page": 450,
+    "roots": [
+     "C6"
+    ]
+   },
+   {
+    "extract": "the Flexor digitorum sublimis from the seventh and eighth cervical and first thoracic nerves",
+    "muscles": [
+     "flexor_digitorum_superficialis"
+    ],
+    "nerve": "median",
+    "page": 450,
+    "roots": [
+     "C7",
+     "C8",
+     "T1"
+    ]
+   },
+   {
+    "extract": "excepting the Flexor carpi ulnaris, which is supplied by the ulnar ... from the eighth cervical and first thoracic",
+    "muscles": [
+     "flexor_carpi_ulnaris"
+    ],
+    "nerve": "ulnar",
+    "page": 450,
+    "roots": [
+     "C8",
+     "T1"
+    ]
+   },
+   {
+    "extract": "the Flexor digitorum profundus is supplied by the eighth cervical and first thoracic through the ulnar, and the volar interosseous branch of the median",
+    "muscles": [
+     "flexor_digitorum_profundus"
+    ],
+    "nerve": "ulnar",
+    "note": "Dual supply. Gray 1918 does not say which digits each nerve supplies, so no part-level split is recorded",
+    "page": 450,
+    "roots": [
+     "C8",
+     "T1"
+    ],
+    "shared_with": "median_anterior_interosseous"
+   },
+   {
+    "branch": "median_anterior_interosseous",
+    "extract": "through the ulnar, and the volar interosseous branch of the median",
+    "muscles": [
+     "flexor_digitorum_profundus"
+    ],
+    "nerve": "median",
+    "page": 450,
+    "roots": [
+     "C8",
+     "T1"
+    ],
+    "shared_with": "ulnar"
+   },
+   {
+    "branch": "median_anterior_interosseous",
+    "extract": "The Flexor pollicis longus and Pronator quadratus are supplied by the eighth cervical and first thoracic through the volar interosseous branch of the median",
+    "muscles": [
+     "flexor_pollicis_longus",
+     "pronator_quadratus"
+    ],
+    "nerve": "median",
+    "page": 450,
+    "roots": [
+     "C8",
+     "T1"
+    ]
+   },
+   {
+    "extract": "the Extensores carpi radialis longus and brevis by the sixth and seventh ... cervical nerves, through the radial nerve",
+    "muscles": [
+     "extensor_carpi_radialis_longus",
+     "extensor_carpi_radialis_brevis"
+    ],
+    "nerve": "radial",
+    "page": 456,
+    "roots": [
+     "C6",
+     "C7"
+    ]
+   },
+   {
+    "branch": "radial_deep",
+    "extract": "the remaining muscles are innervated through the deep radial nerve ... all the other muscles by the seventh cervical",
+    "muscles": [
+     "extensor_digitorum",
+     "extensor_digiti_minimi",
+     "extensor_carpi_ulnaris",
+     "abductor_pollicis_longus",
+     "extensor_pollicis_brevis",
+     "extensor_pollicis_longus",
+     "extensor_indicis"
+    ],
+    "nerve": "radial",
+    "page": 456,
+    "roots": [
+     "C7"
+    ]
+   },
+   {
+    "extract": "The Abductor brevis, Opponens, and lateral head of the Flexor pollicis brevis are supplied by the sixth and seventh cervical nerves through the median nerve",
+    "muscles": [
+     "abductor_pollicis_brevis",
+     "opponens_pollicis"
+    ],
+    "nerve": "median",
+    "page": 462,
+    "roots": [
+     "C6",
+     "C7"
+    ]
+   },
+   {
+    "extract": "lateral head of the Flexor pollicis brevis ... through the median nerve",
+    "nerve": "median",
+    "page": 462,
+    "parts": [
+     "flexor_pollicis_brevis_superficial"
+    ],
+    "roots": [
+     "C6",
+     "C7"
+    ]
+   },
+   {
+    "extract": "the medial head of the Flexor brevis, and the Adductor, by the eighth cervical through the ulnar nerve",
+    "nerve": "ulnar",
+    "page": 462,
+    "parts": [
+     "flexor_pollicis_brevis_deep"
+    ],
+    "roots": [
+     "C8"
+    ]
+   },
+   {
+    "extract": "the medial head of the Flexor brevis, and the Adductor, by the eighth cervical through the ulnar nerve",
+    "muscles": [
+     "adductor_pollicis"
+    ],
+    "nerve": "ulnar",
+    "page": 462,
+    "roots": [
+     "C8"
+    ]
+   },
+   {
+    "extract": "All the muscles of this group are supplied by the eighth cervical nerve through the ulnar nerve",
+    "muscles": [
+     "palmaris_brevis",
+     "abductor_digiti_minimi",
+     "flexor_digiti_minimi_brevis",
+     "opponens_digiti_minimi"
+    ],
+    "nerve": "ulnar",
+    "page": 464,
+    "roots": [
+     "C8"
+    ]
+   },
+   {
+    "branch": "median_common_palmar_digital",
+    "extract": "The two lateral Lumbricales are supplied by the sixth and seventh cervical nerves, through the third and fourth digital branches of the median nerve",
+    "nerve": "median",
+    "page": 465,
+    "parts": [
+     "lumbrical_1",
+     "lumbrical_2"
+    ],
+    "roots": [
+     "C6",
+     "C7"
+    ]
+   },
+   {
+    "branch": "ulnar_deep",
+    "extract": "the two medial Lumbricales and all the Interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerve",
+    "nerve": "ulnar",
+    "page": 465,
+    "parts": [
+     "lumbrical_3",
+     "lumbrical_4"
+    ],
+    "roots": [
+     "C8"
+    ]
+   },
+   {
+    "branch": "ulnar_deep",
+    "extract": "all the Interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerve",
+    "muscles": [
+     "dorsal_interossei",
+     "palmar_interossei"
+    ],
+    "nerve": "ulnar",
+    "page": 465,
+    "roots": [
+     "C8"
+    ]
+   }
+  ],
+  "muscles": [
+   {
+    "gray1918": {
+     "name": "Pronator teres",
+     "page": 445
+    },
+    "id": "pronator_teres",
+    "insertion": "Rough impression at the middle of the lateral surface of the body of the radius",
+    "name": "pronator teres",
+    "origin": "Two heads: humeral, immediately above the medial epicondyle and from the common tendon; ulnar, from the medial side of the coronoid process of the ulna",
+    "parts": [
+     {
+      "actuators": [
+       "PT_r"
+      ],
+      "id": "pronator_teres",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_anterior_superficial",
+    "ta2_id": 2478
+   },
+   {
+    "gray1918": {
+     "name": "Flexor carpi radialis",
+     "page": 446
+    },
+    "id": "flexor_carpi_radialis",
+    "insertion": "Base of the second metacarpal bone, with a slip to the base of the third",
+    "name": "flexor carpi radialis",
+    "origin": "Medial epicondyle by the common tendon; fascia of the forearm; intermuscular septa",
+    "parts": [
+     {
+      "actuators": [
+       "FCR_r"
+      ],
+      "id": "flexor_carpi_radialis",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_anterior_superficial",
+    "ta2_id": 2481
+   },
+   {
+    "gray1918": {
+     "name": "Palmaris longus",
+     "page": 446
+    },
+    "id": "palmaris_longus",
+    "insertion": "Central part of the transverse carpal ligament and lower part of the palmar aponeurosis",
+    "name": "palmaris longus muscle",
+    "origin": "Medial epicondyle by the common tendon; intermuscular septa; antibrachial fascia",
+    "parts": [
+     {
+      "actuators": [
+       "PL_r"
+      ],
+      "id": "palmaris_longus",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_anterior_superficial",
+    "ta2_id": 2482
+   },
+   {
+    "gray1918": {
+     "name": "Flexor carpi ulnaris",
+     "page": 447
+    },
+    "id": "flexor_carpi_ulnaris",
+    "insertion": "Pisiform bone, prolonged to the hamate and fifth metacarpal by the pisohamate and pisometacarpal ligaments",
+    "name": "flexor carpi ulnaris",
+    "origin": "Two heads, humeral and ulnar, joined by a tendinous arch",
+    "parts": [
+     {
+      "actuators": [
+       "FCU_r"
+      ],
+      "id": "flexor_carpi_ulnaris",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_anterior_superficial",
+    "ta2_id": 2483
+   },
+   {
+    "gray1918": {
+     "name": "Flexor digitorum sublimis",
+     "page": 448
+    },
+    "id": "flexor_digitorum_superficialis",
+    "insertion": "Each tendon divides and inserts into the sides of the second phalanx about its middle",
+    "name": "flexor digitorum superficialis",
+    "origin": "Three heads: humeral (medial epicondyle, common tendon), ulnar (coronoid process), radial (oblique line of the radius)",
+    "parts": [
+     {
+      "actuators": [
+       "FDS2_r"
+      ],
+      "id": "fds_index",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "FDS3_r"
+      ],
+      "id": "fds_middle",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "FDS4_r"
+      ],
+      "id": "fds_ring",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "FDS5_r"
+      ],
+      "id": "fds_little",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_anterior_superficial",
+    "ta2_id": 2486
+   },
+   {
+    "gray1918": {
+     "name": "Flexor digitorum profundus",
+     "page": 448
+    },
+    "id": "flexor_digitorum_profundus",
+    "insertion": "Bases of the last phalanges",
+    "name": "flexor digitorum profundus",
+    "origin": "Upper three-fourths of the volar and medial surfaces of the body of the ulna; coronoid process; ulnar half of the interosseous membrane",
+    "parts": [
+     {
+      "actuators": [
+       "FDP2_r"
+      ],
+      "id": "fdp_index",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "FDP3_r"
+      ],
+      "id": "fdp_middle",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "FDP4_r"
+      ],
+      "id": "fdp_ring",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "FDP5_r"
+      ],
+      "id": "fdp_little",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_anterior_deep",
+    "ta2_id": 2491
+   },
+   {
+    "gray1918": {
+     "name": "Flexor pollicis longus",
+     "page": 449
+    },
+    "id": "flexor_pollicis_longus",
+    "insertion": "Base of the distal phalanx of the thumb",
+    "name": "flexor pollicis longus",
+    "origin": "Grooved volar surface of the body of the radius; adjacent interosseous membrane; generally a slip from the coronoid process or medial epicondyle",
+    "parts": [
+     {
+      "actuators": [
+       "FPL_r"
+      ],
+      "id": "flexor_pollicis_longus",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_anterior_deep",
+    "ta2_id": 2492
+   },
+   {
+    "gray1918": {
+     "name": "Pronator quadratus",
+     "page": 449
+    },
+    "id": "pronator_quadratus",
+    "insertion": "Lower fourth of the lateral border and the volar surface of the body of the radius",
+    "name": "pronator quadratus",
+    "origin": "Pronator ridge and lower fourth of the volar surface of the ulna",
+    "parts": [
+     {
+      "actuators": [
+       "PQ_r"
+      ],
+      "id": "pronator_quadratus",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_anterior_deep",
+    "ta2_id": 2493
+   },
+   {
+    "gray1918": {
+     "name": "Extensor carpi radialis longus",
+     "page": 452
+    },
+    "id": "extensor_carpi_radialis_longus",
+    "insertion": "Dorsal surface of the base of the second metacarpal bone, radial side",
+    "name": "extensor carpi radialis longus",
+    "origin": "Lower third of the lateral supracondylar ridge of the humerus; lateral intermuscular septum; a few fibres from the common extensor tendon",
+    "parts": [
+     {
+      "actuators": [
+       "ECRL_r"
+      ],
+      "id": "extensor_carpi_radialis_longus",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_superficial",
+    "ta2_id": 2497
+   },
+   {
+    "gray1918": {
+     "name": "Extensor carpi radialis brevis",
+     "page": 452
+    },
+    "id": "extensor_carpi_radialis_brevis",
+    "insertion": "Dorsal surface of the base of the third metacarpal bone, radial side",
+    "name": "extensor carpi radialis brevis",
+    "origin": "Lateral epicondyle by the common tendon; radial collateral ligament of the elbow; covering aponeurosis; intermuscular septa",
+    "parts": [
+     {
+      "actuators": [
+       "ECRB_r"
+      ],
+      "id": "extensor_carpi_radialis_brevis",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_superficial",
+    "ta2_id": 2499
+   },
+   {
+    "gray1918": {
+     "name": "Extensor digitorum communis",
+     "page": 452
+    },
+    "id": "extensor_digitorum",
+    "insertion": "Through the dorsal aponeurosis: intermediate slip into the base of the second phalanx; collateral slips into the dorsal surface of the last phalanx",
+    "name": "extensor digitorum",
+    "origin": "Lateral epicondyle by the common tendon; intermuscular septa; antibrachial fascia",
+    "parts": [
+     {
+      "actuators": [
+       "EDC2_r"
+      ],
+      "id": "ed_index",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "EDC3_r"
+      ],
+      "id": "ed_middle",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "EDC4_r"
+      ],
+      "id": "ed_ring",
+      "mapping": "direct",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "EDC5_r"
+      ],
+      "id": "ed_little",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_superficial",
+    "ta2_id": 2500
+   },
+   {
+    "gray1918": {
+     "name": "Extensor digiti quinti proprius",
+     "page": 454
+    },
+    "id": "extensor_digiti_minimi",
+    "insertion": "Joins the expansion of the Extensor digitorum communis tendon on the dorsum of the first phalanx of the little finger",
+    "name": "extensor digiti minimi",
+    "origin": "Common extensor tendon by a thin slip; intermuscular septa",
+    "parts": [
+     {
+      "actuators": [
+       "EDM_r"
+      ],
+      "id": "extensor_digiti_minimi",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_superficial",
+    "ta2_id": 2506
+   },
+   {
+    "gray1918": {
+     "name": "Extensor carpi ulnaris",
+     "page": 454
+    },
+    "id": "extensor_carpi_ulnaris",
+    "insertion": "Tubercle on the ulnar side of the base of the fifth metacarpal bone",
+    "name": "extensor carpi ulnaris",
+    "origin": "Lateral epicondyle by the common tendon; dorsal border of the ulna by an aponeurosis; deep fascia",
+    "parts": [
+     {
+      "actuators": [
+       "ECU_r"
+      ],
+      "id": "extensor_carpi_ulnaris",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_superficial",
+    "ta2_id": 2507
+   },
+   {
+    "gray1918": {
+     "name": "Abductor pollicis longus",
+     "page": 455
+    },
+    "id": "abductor_pollicis_longus",
+    "insertion": "Radial side of the base of the first metacarpal bone",
+    "name": "abductor pollicis longus",
+    "origin": "Dorsal surface of the ulna below the Anconaeus; interosseous membrane; middle third of the dorsal surface of the radius",
+    "parts": [
+     {
+      "actuators": [
+       "APL_r"
+      ],
+      "id": "abductor_pollicis_longus",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_deep",
+    "ta2_id": 2517
+   },
+   {
+    "gray1918": {
+     "name": "Extensor pollicis brevis",
+     "page": 455
+    },
+    "id": "extensor_pollicis_brevis",
+    "insertion": "Base of the first phalanx of the thumb",
+    "name": "extensor pollicis brevis",
+    "origin": "Dorsal surface of the body of the radius; interosseous membrane",
+    "parts": [
+     {
+      "actuators": [
+       "EPB_r"
+      ],
+      "id": "extensor_pollicis_brevis",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_deep",
+    "ta2_id": 2518
+   },
+   {
+    "gray1918": {
+     "name": "Extensor pollicis longus",
+     "page": 455
+    },
+    "id": "extensor_pollicis_longus",
+    "insertion": "Base of the last phalanx of the thumb",
+    "name": "extensor pollicis longus",
+    "origin": "Middle third of the dorsal surface of the ulna; interosseous membrane",
+    "parts": [
+     {
+      "actuators": [
+       "EPL_r"
+      ],
+      "id": "extensor_pollicis_longus",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_deep",
+    "ta2_id": 2516
+   },
+   {
+    "gray1918": {
+     "name": "Extensor indicis proprius",
+     "page": 456
+    },
+    "id": "extensor_indicis",
+    "insertion": "Joins the ulnar side of the Extensor digitorum communis tendon to the index finger",
+    "name": "extensor indicis",
+    "origin": "Dorsal surface of the ulna below the Extensor pollicis longus; interosseous membrane",
+    "parts": [
+     {
+      "actuators": [
+       "EIP_r"
+      ],
+      "id": "extensor_indicis",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "forearm_posterior_deep",
+    "ta2_id": 2515
+   },
+   {
+    "gray1918": {
+     "name": "Abductor pollicis brevis",
+     "page": 461
+    },
+    "id": "abductor_pollicis_brevis",
+    "insertion": "Radial side of the base of the first phalanx of the thumb, and the metacarpophalangeal capsule",
+    "name": "abductor pollicis brevis",
+    "origin": "Transverse carpal ligament; tuberosity of the navicular; ridge of the greater multangular",
+    "parts": [
+     {
+      "actuators": [
+       "APB_r"
+      ],
+      "id": "abductor_pollicis_brevis",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2521
+   },
+   {
+    "gray1918": {
+     "name": "Opponens pollicis",
+     "page": 461
+    },
+    "id": "opponens_pollicis",
+    "insertion": "Whole length of the metacarpal bone of the thumb, radial side",
+    "name": "opponens pollicis muscle",
+    "origin": "Ridge on the greater multangular; transverse carpal ligament",
+    "parts": [
+     {
+      "actuators": [
+       "OP_r"
+      ],
+      "id": "opponens_pollicis",
+      "mapping": "direct",
+      "note": ""
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2525
+   },
+   {
+    "gray1918": {
+     "name": "Flexor pollicis brevis",
+     "page": 461
+    },
+    "id": "flexor_pollicis_brevis",
+    "insertion": "Lateral portion: radial side of the base of the first phalanx of the thumb (sesamoid in the tendon)",
+    "name": "flexor pollicis brevis",
+    "origin": "Lateral (superficial) portion: transverse carpal ligament and ridge of the greater multangular. Medial (deeper) portion: ulnar side of the first metacarpal bone",
+    "parts": [
+     {
+      "actuators": [
+       "FPBs_r"
+      ],
+      "id": "flexor_pollicis_brevis_superficial",
+      "mapping": "head",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "FPBd_r"
+      ],
+      "id": "flexor_pollicis_brevis_deep",
+      "mapping": "head",
+      "note": ""
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2522
+   },
+   {
+    "gray1918": {
+     "name": "Adductor pollicis",
+     "page": 462
+    },
+    "id": "adductor_pollicis",
+    "insertion": "Ulnar side of the base of the first phalanx of the thumb (sesamoid in the tendon)",
+    "name": "adductor pollicis",
+    "origin": "Oblique part: capitate bone, bases of the second and third metacarpals, intercarpal ligaments, sheath of the Flexor carpi radialis",
+    "parts": [
+     {
+      "actuators": [
+       "ADPo_r"
+      ],
+      "id": "adductor_pollicis_oblique",
+      "mapping": "head",
+      "note": ""
+     },
+     {
+      "actuators": [
+       "ADPt_r"
+      ],
+      "id": "adductor_pollicis_transverse",
+      "mapping": "head",
+      "note": ""
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2526
+   },
+   {
+    "gray1918": {
+     "name": "Palmaris brevis",
+     "page": 463
+    },
+    "id": "palmaris_brevis",
+    "insertion": "Skin on the ulnar border of the palm",
+    "name": "palmaris brevis muscle",
+    "origin": "Transverse carpal ligament and palmar aponeurosis",
+    "parts": [
+     {
+      "actuators": [],
+      "id": "palmaris_brevis",
+      "mapping": "none",
+      "note": "Inserts into skin and moves no joint"
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2520
+   },
+   {
+    "gray1918": {
+     "name": "Abductor digiti quinti",
+     "page": 463
+    },
+    "id": "abductor_digiti_minimi",
+    "insertion": "Ulnar side of the base of the first phalanx of the little finger; ulnar border of the Extensor digiti quinti aponeurosis",
+    "name": "abductor digiti minimi of hand",
+    "origin": "Pisiform bone; tendon of the Flexor carpi ulnaris",
+    "parts": [
+     {
+      "actuators": [
+       "UI_UB5_r"
+      ],
+      "id": "abductor_digiti_minimi",
+      "mapping": "inferred_by_position",
+      "note": "The source model names UI_UB5 an ulnar interosseous with ulnar band, but Gray 1918 (p. 465) states that the little finger has no ulnar interosseus: the Abductor takes its place. UI_UB5 therefore sits where this muscle acts. M2 rule R3 compared it with the abductor mapped from Mirakhorlo et al. 2016: same signs at MCP V flexion and abduction, with about half the moment arm (ratio 0.52-0.53, limit 0.5). By that rule it represents the abductor, so no separate abductor was added. The decision is close to the limit."
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2529
+   },
+   {
+    "gray1918": {
+     "name": "Flexor digiti quinti brevis",
+     "page": 464
+    },
+    "id": "flexor_digiti_minimi_brevis",
+    "insertion": "Ulnar side of the base of the first phalanx of the little finger",
+    "name": "flexor digiti minimi of hand",
+    "origin": "Convex surface of the hamulus of the hamate bone; volar surface of the transverse carpal ligament",
+    "parts": [
+     {
+      "actuators": [
+       "FDM_r"
+      ],
+      "id": "flexor_digiti_minimi_brevis",
+      "mapping": "direct",
+      "note": "Added by patch hypothenar_v1 from Mirakhorlo et al. 2016. Its Table 7 origin and insertion labels were swapped and corrected by rule R1 (reports/M2/hypothenar_derivation.json)"
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2530
+   },
+   {
+    "gray1918": {
+     "name": "Opponens digiti quinti",
+     "page": 464
+    },
+    "id": "opponens_digiti_minimi",
+    "insertion": "Whole length of the metacarpal bone of the little finger, ulnar margin",
+    "name": "opponens digiti minimi muscle of hand",
+    "origin": "Convexity of the hamulus of the hamate bone; adjacent transverse carpal ligament",
+    "parts": [
+     {
+      "actuators": [],
+      "id": "opponens_digiti_minimi",
+      "mapping": "none",
+      "note": "Inserts on metacarpal V, which is rigid with the palm in this model, so it would cross no joint (rule R4, M2)"
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2531
+   },
+   {
+    "gray1918": {
+     "name": "Lumbricales",
+     "page": 464
+    },
+    "id": "lumbricals",
+    "insertion": "Radial side of the corresponding finger, into the tendinous expansion of the Extensor digitorum communis",
+    "name": "lumbrical muscles of hand",
+    "origin": "From the tendons of the Flexor digitorum profundus: first and second from the radial sides of the index and middle tendons; third and fourth from contiguous sides",
+    "parts": [
+     {
+      "actuators": [
+       "LU_RB2_r"
+      ],
+      "id": "lumbrical_1",
+      "mapping": "inferred_by_position",
+      "note": "Combined in the source model with the radial band of the extensor mechanism"
+     },
+     {
+      "actuators": [
+       "LU_RB3_r"
+      ],
+      "id": "lumbrical_2",
+      "mapping": "inferred_by_position",
+      "note": "Combined in the source model with the radial band of the extensor mechanism"
+     },
+     {
+      "actuators": [
+       "LU_RB4_r"
+      ],
+      "id": "lumbrical_3",
+      "mapping": "inferred_by_position",
+      "note": "Combined in the source model with the radial band of the extensor mechanism"
+     },
+     {
+      "actuators": [
+       "LU_RB5_r"
+      ],
+      "id": "lumbrical_4",
+      "mapping": "inferred_by_position",
+      "note": "Combined in the source model with the radial band of the extensor mechanism"
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2532
+   },
+   {
+    "gray1918": {
+     "name": "Interossei dorsales",
+     "page": 464
+    },
+    "id": "dorsal_interossei",
+    "insertion": "Bases of the first phalanges and the extensor aponeuroses: first, radial side of the index; second and third, radial and ulnar sides of the middle finger; fourth, ulnar side of the ring finger",
+    "name": "dorsal interossei muscles of hand",
+    "origin": "Two heads from the adjacent sides of the metacarpal bones",
+    "parts": [
+     {
+      "actuators": [
+       "RI2_r"
+      ],
+      "id": "dorsal_interosseous_1",
+      "mapping": "inferred_by_position",
+      "note": "Radial side of the index finger"
+     },
+     {
+      "actuators": [
+       "RI3_r"
+      ],
+      "id": "dorsal_interosseous_2",
+      "mapping": "inferred_by_position",
+      "note": "Radial side of the middle finger"
+     },
+     {
+      "actuators": [
+       "UI_UB3_r"
+      ],
+      "id": "dorsal_interosseous_3",
+      "mapping": "inferred_by_position",
+      "note": "Ulnar side of the middle finger; combined with the ulnar band in the source model"
+     },
+     {
+      "actuators": [
+       "UI_UB4_r"
+      ],
+      "id": "dorsal_interosseous_4",
+      "mapping": "inferred_by_position",
+      "note": "Ulnar side of the ring finger; combined with the ulnar band in the source model"
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2533
+   },
+   {
+    "gray1918": {
+     "name": "Interossei volares",
+     "page": 465
+    },
+    "id": "palmar_interossei",
+    "insertion": "Side of the base of the first phalanx and extensor expansion of the same finger: first, ulnar side of the index; second, radial side of the ring finger; third, radial side of the little finger",
+    "name": "palmar interossei muscles",
+    "origin": "Entire length of the metacarpal bone of one finger",
+    "parts": [
+     {
+      "actuators": [
+       "UI_UB2_r"
+      ],
+      "id": "palmar_interosseous_1",
+      "mapping": "inferred_by_position",
+      "note": "Ulnar side of the index finger; combined with the ulnar band in the source model"
+     },
+     {
+      "actuators": [
+       "RI4_r"
+      ],
+      "id": "palmar_interosseous_2",
+      "mapping": "inferred_by_position",
+      "note": "Radial side of the ring finger"
+     },
+     {
+      "actuators": [
+       "RI5_r"
+      ],
+      "id": "palmar_interosseous_3",
+      "mapping": "inferred_by_position",
+      "note": "Radial side of the little finger"
+     }
+    ],
+    "region": "hand",
+    "ta2_id": 2534
+   }
+  ],
+  "nerves": [
+   {
+    "branches": [
+     {
+      "id": "median_anterior_interosseous",
+      "name": "anterior interosseous nerve of forearm"
+     },
+     {
+      "id": "median_recurrent",
+      "name": "recurrent branch of median nerve"
+     },
+     {
+      "id": "median_common_palmar_digital",
+      "name": "common lateral palmar digital nerves"
+     }
+    ],
+    "id": "median",
+    "name": "median nerve",
+    "ta2_id": 6459
+   },
+   {
+    "branches": [
+     {
+      "id": "ulnar_deep",
+      "name": "deep branch of ulnar nerve"
+     },
+     {
+      "id": "ulnar_superficial",
+      "name": "superficial branch of ulnar nerve"
+     }
+    ],
+    "id": "ulnar",
+    "name": "ulnar nerve",
+    "ta2_id": 6449
+   },
+   {
+    "branches": [
+     {
+      "id": "radial_deep",
+      "name": "deep branch of radial nerve"
+     },
+     {
+      "id": "radial_posterior_interosseous",
+      "name": "posterior interosseous nerve of forearm"
+     },
+     {
+      "id": "radial_superficial",
+      "name": "superficial branch of radial nerve"
+     }
+    ],
+    "id": "radial",
+    "name": "radial nerve",
+    "ta2_id": 6431
+   }
+  ],
+  "regions": {
+   "forearm_anterior_deep": {
+    "en": "deep part of anterior compartment of forearm",
+    "ta2_id": 2490
+   },
+   "forearm_anterior_superficial": {
+    "en": "superficial part of anterior compartment of forearm",
+    "ta2_id": 2477
+   },
+   "forearm_posterior_deep": {
+    "en": "deep part of posterior compartment of forearm",
+    "ta2_id": 2511
+   },
+   "forearm_posterior_superficial": {
+    "en": "superficial part of posterior compartment of forearm",
+    "ta2_id": 2495
+   },
+   "hand": {
+    "en": "muscles of hand",
+    "ta2_id": 2519
+   }
+  },
+  "sources": {
+   "modern_crosscheck": "not_done",
+   "names": "Terminologia Anatomica 2 (FIPAT, v2.07)",
+   "nerve_paths": "none in the model; nerve shapes in the viewer, where built, are illustrative",
+   "origin_insertion_nerves": "Gray's Anatomy, 20th edition (1918), page per entry"
+  },
+  "variations": [
+   {
+    "description": "The third lumbrical frequently receives a twig from the median nerve",
+    "id": "lumbrical_3_median_twig",
+    "page": 465,
+    "parts": [
+     "lumbrical_3"
+    ],
+    "source": "gray1918"
+   },
+   {
+    "description": "Martin-Gruber anastomosis, a median-ulnar nerve communication",
+    "effect_on_innervation": "not_recorded",
+    "id": "martin_gruber_anastomosis",
+    "note": "Only the pooled prevalence was read (abstract). Its location and its effect on which muscles a nerve supplies were not taken from a retrieved source",
+    "prevalence": {
+     "ci95_percent": [
+      16.2,
+      23.1
+     ],
+     "pooled_percent": 19.5
+    },
+    "source": "roy2016"
+   },
+   {
+    "description": "Riche-Cannieu anastomosis, a median-ulnar nerve communication",
+    "effect_on_innervation": "not_recorded",
+    "id": "riche_cannieu_anastomosis",
+    "note": "Only the pooled prevalence was read (abstract). Its location and its effect on which muscles a nerve supplies were not taken from a retrieved source",
+    "prevalence": {
+     "ci95_percent": [
+      30.6,
+      79.1
+     ],
+     "pooled_percent": 55.5
+    },
+    "source": "roy2016"
+   }
+  ]
+ },
  "bodies": {
   "2proxph_r": {
    "canonical_name": "proximal phalanx of index finger (digit II)",
@@ -1043,7 +2154,7 @@
   }
  ],
  "licence_notice": "Model derived from MoBL-ARMS (non-commercial use only; cite Saul et al. 2015 and McFarland et al. 2019) and 2nd-Hand (MIT, Stanford 2015) via MyoSim (Apache-2.0).",
- "model_fingerprint_sha256": "ef776de58de26104893b9eeddfeca0899bb10012a067238bac0ad8c7a583654a",
+ "model_fingerprint_sha256": "4c7e788cac2ede40084b0c23c02e59e0811b98434b92e114c194f864c2064b21",
  "motion_units": [
   {
    "bodies": [
@@ -1269,8 +2380,6 @@
   }
  ],
  "not_represented": [
-  "abductor digiti minimi",
-  "flexor digiti minimi brevis",
   "opponens digiti minimi",
   "supinator",
   "biceps brachii",

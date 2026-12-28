@@ -1,0 +1,152 @@
+{
+ "description": "Viewer checks of the illustrative muscles and nerves (N2): screenshots, shader vs GDScript reference, playback speed.",
+ "screenshots": [
+  {
+   "file": "reports/N2/screenshots/forearm_palmar.png",
+   "run": "rest_neutral",
+   "frame": 0,
+   "view": "palmar",
+   "layers": "shapes,nerves,forearm",
+   "saved": true
+  },
+  {
+   "file": "reports/N2/screenshots/forearm_dorsal.png",
+   "run": "rest_neutral",
+   "frame": 0,
+   "view": "dorsal",
+   "layers": "shapes,nerves,forearm",
+   "saved": true
+  },
+  {
+   "file": "reports/N2/screenshots/hand_palmar.png",
+   "run": "rest_neutral",
+   "frame": 0,
+   "view": "palmar",
+   "layers": "shapes,nerves",
+   "saved": true
+  },
+  {
+   "file": "reports/N2/screenshots/hand_dorsal.png",
+   "run": "rest_neutral",
+   "frame": 0,
+   "view": "dorsal",
+   "layers": "shapes,nerves",
+   "saved": true
+  },
+  {
+   "file": "reports/N2/screenshots/grip_radial.png",
+   "run": "power_grip_proxy",
+   "frame": 100,
+   "view": "radial",
+   "layers": "shapes,nerves",
+   "saved": true
+  },
+  {
+   "file": "reports/N2/screenshots/fist_palmar.png",
+   "run": "hand_closing",
+   "frame": 75,
+   "view": "palmar",
+   "layers": "shapes,nerves",
+   "saved": true
+  },
+  {
+   "file": "reports/N2/screenshots/wrist_radial.png",
+   "run": "wrist_flexion_extension",
+   "frame": 100,
+   "view": "radial",
+   "layers": "shapes,nerves",
+   "saved": true
+  },
+  {
+   "file": "reports/N2/screenshots/median_nerve_selected.png",
+   "run": "rest_neutral",
+   "frame": 0,
+   "view": "palmar",
+   "layers": "shapes,nerves,select:median",
+   "saved": true
+  },
+  {
+   "file": "reports/N2/screenshots/activation_colours.png",
+   "run": "hand_closing",
+   "frame": 75,
+   "view": "palmar",
+   "layers": "shapes,forearm,activation",
+   "saved": true
+  }
+ ],
+ "shader_vs_reference": [
+  {
+   "control_frames": 2,
+   "control_share_differing": 0.219189675235375,
+   "frame": 14,
+   "layer": "muscles",
+   "layer_pixels_sampled": 17728,
+   "pixels_differing": 1,
+   "run": "hand_closing",
+   "share_differing": 5.64079422382672e-05,
+   "vertices": 62422,
+   "view": "palmar"
+  },
+  {
+   "control_frames": 2,
+   "control_share_differing": 0.289485261768588,
+   "frame": 14,
+   "layer": "nerves",
+   "layer_pixels_sampled": 4034,
+   "pixels_differing": 0,
+   "run": "hand_closing",
+   "share_differing": 0.0,
+   "vertices": 31200,
+   "view": "palmar"
+  },
+  {
+   "control_frames": 2,
+   "control_share_differing": 0.564802251369416,
+   "frame": 60,
+   "layer": "muscles",
+   "layer_pixels_sampled": 16415,
+   "pixels_differing": 0,
+   "run": "wrist_deviation",
+   "share_differing": 0.0,
+   "vertices": 62422,
+   "view": "dorsal"
+  },
+  {
+   "control_frames": 2,
+   "control_share_differing": 0.778051787916153,
+   "frame": 60,
+   "layer": "nerves",
+   "layer_pixels_sampled": 3075,
+   "pixels_differing": 1,
+   "run": "wrist_deviation",
+   "share_differing": 0.00032520325203252,
+   "vertices": 31200,
+   "view": "dorsal"
+  }
+ ],
+ "playback": {
+  "frames_per_repeat": 90,
+  "rendered_fps": {
+   "shapes": [
+    54.5,
+    43.0,
+    41.4,
+    42.1
+   ],
+   "shapes_nerves": [
+    48.5,
+    42.4,
+    40.9,
+    43.7
+   ],
+   "tubes": [
+    55.7,
+    41.5,
+    42.8,
+    42.0
+   ]
+  },
+  "run": "hand_closing",
+  "video_adapter": "ANGLE (AMD, AMD Radeon HD 8690M (0x00006660) Direct3D11 vs_5_0 ps_5_0, D3D11-8.17.10.1404)"
+ }
+}

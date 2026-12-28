@@ -8,7 +8,10 @@
    "muscle_fixes_v1",
    "limit_stiffness_v1",
    "thumb_intrinsics_v1",
-   "passive_stiffness_v1"
+   "passive_stiffness_v1",
+   "hypothenar_v1",
+   "finger_dynamics_v2",
+   "finger_timestep_v1"
   ],
   "fixtures": [
    {
@@ -16,28 +19,28 @@
     "name": "pinch_a",
     "geom1": "distal_thumb_coll_r",
     "geom2": "distph2_coll_r",
-    "contact_params": "MuJoCo defaults (not validated)"
+    "contact_params": "measured fingertip pulp on both sides (simulation/contact.py); friction cone elliptic, impratio 10: numerical settings without a source"
    },
    {
     "type": "contact_pair",
     "name": "pinch_b",
     "geom1": "distal_thumb_coll_r",
     "geom2": "distph2_coll_2_r",
-    "contact_params": "MuJoCo defaults (not validated)"
+    "contact_params": "measured fingertip pulp on both sides (simulation/contact.py); friction cone elliptic, impratio 10: numerical settings without a source"
    },
    {
     "type": "contact_pair",
     "name": "pinch_c",
     "geom1": "distal_thumb_coll_2_r",
     "geom2": "distph2_coll_r",
-    "contact_params": "MuJoCo defaults (not validated)"
+    "contact_params": "measured fingertip pulp on both sides (simulation/contact.py); friction cone elliptic, impratio 10: numerical settings without a source"
    },
    {
     "type": "contact_pair",
     "name": "pinch_d",
     "geom1": "distal_thumb_coll_2_r",
     "geom2": "distph2_coll_2_r",
-    "contact_params": "MuJoCo defaults (not validated)"
+    "contact_params": "measured fingertip pulp on both sides (simulation/contact.py); friction cone elliptic, impratio 10: numerical settings without a source"
    },
    {
     "type": "joint_brace",
@@ -61,7 +64,7 @@
     "status": "experimental apparatus (forearm/wrist brace), not anatomy"
    }
   ],
-  "timestep_s": 0.002,
+  "timestep_s": 0.0005,
   "solver": 2,
   "integrator": 0,
   "iterations": 100,
@@ -69,22 +72,24 @@
  },
  "metrics": {
   "finite": true,
-  "max_limit_violation_rad": 0.00087,
-  "max_kinetic_energy_J": 0.074226,
+  "max_limit_violation_rad": 0.00025,
+  "max_kinetic_energy_J": 0.000675,
   "warnings": {},
   "fraction_samples_outside_muscle_validity_envelope": 0.0,
-  "final_max_abs_qvel_rad_s": 0.16122,
+  "final_max_abs_qvel_rad_s": 0.03054,
   "hand_bodies_in_contact": [
    "distph2_r"
   ],
-  "static_opt_solves": 200,
-  "static_opt_max_residual_Nm": 26.26457,
-  "static_opt_median_residual_Nm": 18.61674,
-  "pinch_force_mean_last_0p5s": 0.7936,
-  "pinch_force_min_last_0p5s": 0.5955,
-  "thumb_index_final_distance": 0.03008,
+  "static_opt_solves": 1000,
+  "static_opt_max_residual_Nm": 0.01047,
+  "static_opt_median_residual_Nm": 0.00553,
+  "pinch_force_mean_last_0p5s": 1.1079,
+  "pinch_force_min_last_0p5s": 1.0934,
+  "thumb_index_final_distance": 0.0083,
   "thumb_index_final_distance_initial": 0.09454,
-  "thumb_index_final_distance_ratio": 0.3182
+  "thumb_index_final_distance_ratio": 0.0878,
+  "posture_error_last_0p5s": 0.14789,
+  "course_error": 0.33449
  },
  "success": {
   "all_passed": true,
@@ -94,14 +99,22 @@
     "metric": "pinch_force_min_last_0p5s",
     "op": ">",
     "value": 0.0,
-    "observed": 0.5955,
+    "observed": 1.0934,
     "passed": true
    },
    {
     "metric": "pinch_force_mean_last_0p5s",
     "op": ">=",
     "value": 0.5,
-    "observed": 0.7936,
+    "observed": 1.1079,
+    "passed": true
+   },
+   {
+    "metric": "posture_error_last_0p5s",
+    "op": "<=",
+    "value": 0.35,
+    "posture": true,
+    "observed": 0.14789,
     "passed": true
    }
   ]
@@ -109,64 +122,74 @@
  "deterministic_repeat": true,
  "timestep_sensitivity": {
   "max_limit_violation_rad": {
-   "dt_0p002": 0.00087,
-   "dt_0p001": 0.00074,
+   "dt_0p0005": 0.00025,
+   "dt_0p00025": 0.00012,
    "abs_diff": 0.00013
   },
   "max_kinetic_energy_J": {
-   "dt_0p002": 0.074226,
-   "dt_0p001": 0.07431,
-   "abs_diff": 8.4e-05
+   "dt_0p0005": 0.000675,
+   "dt_0p00025": 0.000675,
+   "abs_diff": 0.0
   },
   "fraction_samples_outside_muscle_validity_envelope": {
-   "dt_0p002": 0.0,
-   "dt_0p001": 0.0,
+   "dt_0p0005": 0.0,
+   "dt_0p00025": 0.0,
    "abs_diff": 0.0
   },
   "final_max_abs_qvel_rad_s": {
-   "dt_0p002": 0.16122,
-   "dt_0p001": 0.23349,
-   "abs_diff": 0.07227
+   "dt_0p0005": 0.03054,
+   "dt_0p00025": 0.03049,
+   "abs_diff": 5e-05
   },
   "static_opt_solves": {
-   "dt_0p002": 200,
-   "dt_0p001": 200,
+   "dt_0p0005": 1000,
+   "dt_0p00025": 1000,
    "abs_diff": 0.0
   },
   "static_opt_max_residual_Nm": {
-   "dt_0p002": 26.26457,
-   "dt_0p001": 26.26457,
+   "dt_0p0005": 0.01047,
+   "dt_0p00025": 0.01047,
    "abs_diff": 0.0
   },
   "static_opt_median_residual_Nm": {
-   "dt_0p002": 18.61674,
-   "dt_0p001": 18.71687,
-   "abs_diff": 0.10013
+   "dt_0p0005": 0.00553,
+   "dt_0p00025": 0.00552,
+   "abs_diff": 1e-05
   },
   "pinch_force_mean_last_0p5s": {
-   "dt_0p002": 0.7936,
-   "dt_0p001": 0.6398,
-   "abs_diff": 0.1538
+   "dt_0p0005": 1.1079,
+   "dt_0p00025": 1.107,
+   "abs_diff": 0.0009
   },
   "pinch_force_min_last_0p5s": {
-   "dt_0p002": 0.5955,
-   "dt_0p001": 0.3237,
-   "abs_diff": 0.2718
+   "dt_0p0005": 1.0934,
+   "dt_0p00025": 1.0907,
+   "abs_diff": 0.0027
   },
   "thumb_index_final_distance": {
-   "dt_0p002": 0.03008,
-   "dt_0p001": 0.02964,
-   "abs_diff": 0.00044
+   "dt_0p0005": 0.0083,
+   "dt_0p00025": 0.0083,
+   "abs_diff": 0.0
   },
   "thumb_index_final_distance_initial": {
-   "dt_0p002": 0.09454,
-   "dt_0p001": 0.09454,
+   "dt_0p0005": 0.09454,
+   "dt_0p00025": 0.09454,
    "abs_diff": 0.0
   },
   "thumb_index_final_distance_ratio": {
-   "dt_0p002": 0.3182,
-   "dt_0p001": 0.3135,
-   "abs_diff": 0.0047
+   "dt_0p0005": 0.0878,
+   "dt_0p00025": 0.0878,
+   "abs_diff": 0.0
+  },
+  "posture_error_last_0p5s": {
+   "dt_0p0005": 0.14789,
+   "dt_0p00025": 0.14791,
+   "abs_diff": 2e-05
+  },
+  "course_error": {
+   "dt_0p0005": 0.33449,
+   "dt_0p00025": 0.33349,
+   "abs_diff": 0.001
   }
  },
  "fine_dt_success": true

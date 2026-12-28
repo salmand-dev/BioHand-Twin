@@ -11,7 +11,7 @@ import yaml
 
 from simulation.inverse import inverse_dynamics
 from simulation.myosim_source import DEFAULT_MYOSIM_DIR, build_myohand
-from simulation.patches import Patch, PatchError, build_biohand_model
+from simulation.patches import REFERENCE_V1, Patch, PatchError, build_biohand_model
 from simulation.static_opt import muscle_affine_terms, solve_activations
 from simulation.tasks import TASK_DIR, build_task_model, control_at, evaluate, load_config, run_task
 
@@ -37,9 +37,13 @@ def warmed(m, n=100, seed=3):
 
 # ---- limit stiffness patch ----
 
-def test_limit_patch_sets_twice_timestep(model):
-    assert np.allclose(model.jnt_solref[:, 0], 2 * model.opt.timestep)
-    assert np.allclose(model.jnt_solref[:, 1], 1.0)
+def test_limit_patch_sets_twice_the_timestep_of_its_model(model):
+    v1 = build_biohand_model(REFERENCE_V1).model
+    assert np.allclose(v1.jnt_solref[:, 0], 2 * v1.opt.timestep) and np.allclose(v1.jnt_solref[:, 1], 1.0)
+    # version 2 takes shorter steps: finger_dynamics_v2 sets the finger limits, the others keep their 4 ms
+    fingers = np.array([model.dof_armature[model.jnt_dofadr[j]] < 1e-5 for j in range(model.njnt)])
+    assert fingers.sum() == 16 and np.allclose(model.jnt_solref[~fingers, 0], 0.004) and np.allclose(model.jnt_solref[fingers, 0], 0.002)
+    assert np.all(model.jnt_solref[:, 0] >= 2 * model.opt.timestep)     # MuJoCo's own condition for a stable limit
 
 
 def test_limit_patch_rejects_off_rule_value():
@@ -73,8 +77,10 @@ def test_static_opt_recovers_feasible_torque(model):
     mom, g, b = muscle_affine_terms(model, d)
     a_true = np.random.default_rng(4).uniform(0.1, 0.9, model.nu)
     tau = mom.T @ (g * a_true + b)
-    res = solve_activations(model, d, tau, lam=1e-9)
+    # the weight on effort causes the whole residual: a tenth of the weight leaves a tenth of it
+    coarse, res = (solve_activations(model, d, tau, lam=lam) for lam in (1e-9, 1e-10))
     assert res.success and res.residual_norm < 1e-6
+    assert res.residual_norm == pytest.approx(coarse.residual_norm / 10, rel=0.05)
     assert np.all((res.activation >= 0) & (res.activation <= 1))
 
 
@@ -132,8 +138,5 @@ def test_evaluate_requires_numerical_health():
 
 def test_recorded_task_outcomes():
     s = json.loads((ROOT / "reports" / "P5" / "p5_tasks_summary.json").read_text())
-    passed = {k for k, v in s.items() if v["passed"]}
-    assert passed == {"hand_closing", "hand_opening", "pinch", "power_grip_proxy", "rest_neutral", "thumb_opposition",
-                      "wrist_deviation", "wrist_flexion_extension"}
-    assert all(v["healthy"] and v["deterministic"] for v in s.values())
-    assert all(v["passed"] == v["fine_dt_passed"] for v in s.values())   # same verdict at dt = 1 ms
+    assert len(s) == 8 and all(v["passed"] and v["healthy"] and v["deterministic"] for v in s.values())
+    assert all(v["passed"] == v["fine_dt_passed"] for v in s.values())   # same verdict at half the step

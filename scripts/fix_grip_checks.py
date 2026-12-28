@@ -3,7 +3,7 @@
 1. Settling: is the 2 s reading a settled value? Repeat at 2, 4 and 8 s, at baseline and at hand inertia x0.1 and x10.
    If the inertia effect vanishes as the grip settles, it was a transient, not a static dependence.
 2. Force scaling: grip against activation 0.1 to 1.0 and against F_max.
-   Absolute contact parameters test whether a settled inertia effect comes from mass-scaled contact softness.
+   Stiffer contact settings test whether a settled inertia effect comes from mass-scaled contact softness.
 3. Comparison with dynamometer norms (Park et al. 1998). The model output sums contact normal forces on a fixed 40 mm
    cylinder. A dynamometer reads one force on its handle, so these are different quantities; this is a plausibility
    check, not validation.
@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from p8_sensitivity_performance import scale_force, scale_hand_inertia
 
-from simulation.tasks import load_config, run_task
+from simulation.tasks import load_config_v1, run_task
 
 MEASURED = {"men_mean_N": round(47.7 * 9.80665, 1), "women_mean_N": round(27.2 * 9.80665, 1),
             "source": "Park et al. 1998, doi:10.35371/kjoem.1998.10.3.362, n = 1018, Jamar dynamometer, right hand"}
@@ -33,7 +33,7 @@ METRIC = "grip_force_mean_last_0p5s"
 
 
 def grip(duration: float = 2.0, activation: float = 0.5, hook: Any = None) -> dict[str, Any]:
-    cfg = copy.deepcopy(load_config("power_grip_proxy"))
+    cfg = copy.deepcopy(load_config_v1("power_grip_proxy"))
     cfg["duration_s"] = duration
     cfg["phases"][0]["end_s"] = duration
     cfg["phases"][0]["activations"] = {"finger_flexors": activation, "thumb_flexors": activation}
@@ -46,7 +46,11 @@ def grip(duration: float = 2.0, activation: float = 0.5, hook: Any = None) -> di
 
 
 def absolute_contact(stiffness: float, damping: float, inner: Any = None) -> Any:
-    """Contact softness as absolute stiffness and damping (MuJoCo negative solref), independent of effective mass."""
+    """Stiffer contact through MuJoCo's direct (negative) solref.
+
+    Corrected on 2026-12-26 (D2): the numbers are in 1/s^2 and 1/s, not N/m and N s/m, and the resulting stiffness still
+    depends on the mass of the bodies. The names and the keys of the stored evidence are kept as they were.
+    """
     def hook(m: Any) -> None:
         if inner is not None:
             inner(m)
@@ -56,7 +60,7 @@ def absolute_contact(stiffness: float, damping: float, inner: Any = None) -> Any
 
 
 def contact_hypothesis() -> dict[str, Any]:
-    """If mass-scaled contact softness causes the static inertia effect, absolute contact parameters must remove it."""
+    """If mass-scaled contact softness causes the static inertia effect, a much stiffer contact must reduce it."""
     out = {}
     for k_contact, d_contact in ((2.0e4, 200.0), (1.0e5, 400.0)):
         rows = {label: grip(8.0, hook=absolute_contact(k_contact, d_contact, inner)) for label, inner in

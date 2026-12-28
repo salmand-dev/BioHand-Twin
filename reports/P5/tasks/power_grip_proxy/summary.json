@@ -8,7 +8,10 @@
    "muscle_fixes_v1",
    "limit_stiffness_v1",
    "thumb_intrinsics_v1",
-   "passive_stiffness_v1"
+   "passive_stiffness_v1",
+   "hypothenar_v1",
+   "finger_dynamics_v2",
+   "finger_timestep_v1"
   ],
   "fixtures": [
    {
@@ -54,7 +57,7 @@
     "status": "illustrative task fixture, not anatomy"
    }
   ],
-  "timestep_s": 0.002,
+  "timestep_s": 0.0005,
   "solver": 2,
   "integrator": 0,
   "iterations": 100,
@@ -62,11 +65,11 @@
  },
  "metrics": {
   "finite": true,
-  "max_limit_violation_rad": 0.01232,
-  "max_kinetic_energy_J": 0.083845,
+  "max_limit_violation_rad": 0.01835,
+  "max_kinetic_energy_J": 0.023471,
   "warnings": {},
   "fraction_samples_outside_muscle_validity_envelope": 0.0,
-  "final_max_abs_qvel_rad_s": 0.10351,
+  "final_max_abs_qvel_rad_s": 0.00077,
   "hand_bodies_in_contact": [
    "2proxph_r",
    "3proxph_r",
@@ -83,7 +86,7 @@
    "midph5_r",
    "proximal_thumb_r"
   ],
-  "grip_force_mean_last_0p5s": 272.7122,
+  "grip_force_mean_last_0p5s": 331.2229,
   "n_hand_bodies_in_contact": 14
  },
  "success": {
@@ -94,7 +97,7 @@
     "metric": "grip_force_mean_last_0p5s",
     "op": ">=",
     "value": 1.0,
-    "observed": 272.7122,
+    "observed": 331.2229,
     "passed": true
    },
    {
@@ -109,33 +112,33 @@
  "deterministic_repeat": true,
  "timestep_sensitivity": {
   "max_limit_violation_rad": {
-   "dt_0p002": 0.01232,
-   "dt_0p001": 0.00925,
-   "abs_diff": 0.00307
+   "dt_0p0005": 0.01835,
+   "dt_0p00025": 0.01878,
+   "abs_diff": 0.00043
   },
   "max_kinetic_energy_J": {
-   "dt_0p002": 0.083845,
-   "dt_0p001": 0.085026,
-   "abs_diff": 0.001181
+   "dt_0p0005": 0.023471,
+   "dt_0p00025": 0.02347,
+   "abs_diff": 1e-06
   },
   "fraction_samples_outside_muscle_validity_envelope": {
-   "dt_0p002": 0.0,
-   "dt_0p001": 0.0,
+   "dt_0p0005": 0.0,
+   "dt_0p00025": 0.0,
    "abs_diff": 0.0
   },
   "final_max_abs_qvel_rad_s": {
-   "dt_0p002": 0.10351,
-   "dt_0p001": 0.33664,
-   "abs_diff": 0.23313
+   "dt_0p0005": 0.00077,
+   "dt_0p00025": 0.25834,
+   "abs_diff": 0.25757
   },
   "grip_force_mean_last_0p5s": {
-   "dt_0p002": 272.7122,
-   "dt_0p001": 272.4778,
-   "abs_diff": 0.2344
+   "dt_0p0005": 331.2229,
+   "dt_0p00025": 333.0564,
+   "abs_diff": 1.8335
   },
   "n_hand_bodies_in_contact": {
-   "dt_0p002": 14,
-   "dt_0p001": 14,
+   "dt_0p0005": 14,
+   "dt_0p00025": 14,
    "abs_diff": 0.0
   }
  },

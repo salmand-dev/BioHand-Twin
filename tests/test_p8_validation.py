@@ -52,7 +52,7 @@ def test_sensitivity_recorded_and_healthy():
     s = results("sensitivity.json")
     assert len(s) == 8
     for task in s.values():
-        assert len(task["rows"]) == 10 and all(r["finite"] and not r["warnings"] for r in task["rows"].values())
+        assert len(task["rows"]) == 13 and all(r["finite"] and not r["warnings"] for r in task["rows"].values())
     grip = s["power_grip_proxy"]["rows"]
     assert grip["F_max x1.2"]["metric_value"] > grip["baseline"]["metric_value"] > grip["F_max x0.8"]["metric_value"]
 

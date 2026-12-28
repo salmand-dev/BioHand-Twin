@@ -10,6 +10,7 @@ gitignored, non-commercial artefact). Build it with:
 import csv
 import json
 import os
+import shutil
 import struct
 import subprocess
 from pathlib import Path
@@ -137,9 +138,7 @@ def test_mapping_csv_agrees_with_glb(gltf_world):
         assert r["visual_node"] in world and r["mujoco_body"] in world
 
 
-GODOT = Path(os.environ.get(
-    "BIOHAND_GODOT",
-    Path.home() / "Downloads" / "Godot_v4.7.2-stable_win64.exe" / "Godot_v4.7.2-stable_win64_console.exe"))
+GODOT = Path(os.environ.get("BIOHAND_GODOT") or shutil.which("godot") or "godot")
 GODOT_GLB = ROOT / "godot_app" / "local_assets" / "myohand_fragment.glb"
 
 

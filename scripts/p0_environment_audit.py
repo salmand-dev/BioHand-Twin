@@ -1,7 +1,7 @@
 """P0 environment audit: record tool versions and hardware as JSON evidence.
 
-Tool locations default to the paths on the development machine and can be
-overridden with BIOHAND_GODOT, BIOHAND_BLENDER and BIOHAND_MUJOCO_DIR.
+Tool locations are read from BIOHAND_GODOT (or godot on PATH), BIOHAND_BLENDER
+and BIOHAND_MUJOCO_DIR.
 A tool that cannot be found or run is reported as such, never assumed present.
 
 Usage:
@@ -22,15 +22,11 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-DOWNLOADS = Path.home() / "Downloads"
-GODOT = Path(os.environ.get(
-    "BIOHAND_GODOT",
-    DOWNLOADS / "Godot_v4.7.2-stable_win64.exe" / "Godot_v4.7.2-stable_win64_console.exe",
-))
+GODOT = Path(os.environ.get("BIOHAND_GODOT") or shutil.which("godot") or "godot")
 BLENDER = Path(os.environ.get(
     "BIOHAND_BLENDER", r"C:\Program Files\Blender Foundation\Blender 3.6\blender.exe"
 ))
-MUJOCO_DIR = Path(os.environ.get("BIOHAND_MUJOCO_DIR", DOWNLOADS / "mujoco-3.17.0-windows-x86_64"))
+MUJOCO_DIR = Path(os.environ.get("BIOHAND_MUJOCO_DIR", "mujoco"))
 
 
 def run(cmd: list[str], timeout: float = 120.0, cwd: Path | None = None) -> dict[str, Any]:
@@ -102,7 +98,6 @@ def main() -> None:
         "cpu": powershell("Get-CimInstance Win32_Processor | Select-Object Name"),
         "gpu": powershell(
             "Get-CimInstance Win32_VideoController | Select-Object Name,DriverVersion"),
-        "disk_c": dict(zip(("total", "used", "free"), shutil.disk_usage("C:\\"), strict=True)),
     }
 
     out = ROOT / "reports" / "P0"

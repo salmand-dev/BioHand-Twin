@@ -1,0 +1,302 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "biohand-twin/live_message/1",
+  "title": "BioHand live link: message from the server (protocol 1)",
+  "description": "docs/LIVE_LINK.md. The telemetry inside a frame message follows telemetry_frame.schema.json. Lesion fields (N1) are optional additions to protocol 1.",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "protocol",
+        "modes",
+        "mode",
+        "metadata",
+        "actuators",
+        "groups",
+        "neural",
+        "sources"
+      ],
+      "properties": {
+        "type": {
+          "const": "hello"
+        },
+        "protocol": {
+          "const": 1
+        },
+        "modes": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "muscle",
+              "neural"
+            ]
+          }
+        },
+        "mode": {
+          "enum": [
+            "muscle",
+            "neural"
+          ]
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "actuators": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "groups": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "neural": {
+          "type": "object",
+          "required": [
+            "defaults",
+            "target_flexion_range_rad",
+            "max_delay_steps",
+            "timestep_s",
+            "gains"
+          ]
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "lesion_targets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "kind",
+              "name"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "protocol",
+        "seq",
+        "mode",
+        "paused",
+        "diverged",
+        "realtime_factor",
+        "frame",
+        "neural",
+        "sources"
+      ],
+      "properties": {
+        "type": {
+          "const": "frame"
+        },
+        "protocol": {
+          "const": 1
+        },
+        "seq": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mode": {
+          "enum": [
+            "muscle",
+            "neural"
+          ]
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "diverged": {
+          "type": "boolean"
+        },
+        "realtime_factor": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frame": {
+          "type": "object"
+        },
+        "neural": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "config",
+                "target_flexion_rad",
+                "true_flexion_rad",
+                "sensed_flexion_rad",
+                "error_rad",
+                "delay_s",
+                "wrist_muscles",
+                "units_total",
+                "safeguard_events",
+                "gains"
+              ]
+            }
+          ]
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "lesion": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "target",
+                "kind",
+                "shared",
+                "removed",
+                "shared_parts"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "nerve",
+                    "branch"
+                  ]
+                },
+                "shared": {
+                  "enum": [
+                    "keep",
+                    "remove"
+                  ]
+                },
+                "removed": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "capacity_fraction": {
+                  "type": "object"
+                },
+                "capacity_Nm": {
+                  "type": "object"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "command",
+        "state"
+      ],
+      "properties": {
+        "type": {
+          "const": "ack"
+        },
+        "command": {
+          "type": "string"
+        },
+        "state": {
+          "type": "object",
+          "required": [
+            "mode",
+            "paused",
+            "diverged",
+            "neural_config",
+            "excitation"
+          ],
+          "properties": {
+            "lesion": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "target",
+                    "kind",
+                    "shared",
+                    "removed",
+                    "shared_parts"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "enum": [
+                        "nerve",
+                        "branch"
+                      ]
+                    },
+                    "shared": {
+                      "enum": [
+                        "keep",
+                        "remove"
+                      ]
+                    },
+                    "removed": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "capacity_fraction": {
+                      "type": "object"
+                    },
+                    "capacity_Nm": {
+                      "type": "object"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "type",
+        "message",
+        "command"
+      ],
+      "properties": {
+        "type": {
+          "const": "error"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    }
+  ]
+}

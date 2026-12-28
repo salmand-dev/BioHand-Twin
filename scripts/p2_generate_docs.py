@@ -94,8 +94,8 @@ def joints_doc(model: mujoco.MjModel, inv: dict[str, Any], g: Glossary,
            f"**BioHand range** is the range of the BioHand reference model = upstream + patches "
            f"{', '.join(patch_ids)} (`data/patches/`). Upstream files are never modified.\n\n"),
            ("| # | Joint | Canonical name | Body (rigid segment) | + direction | Upstream range (deg) | "
-           "Upstream range provenance | BioHand range (deg) | Damping N·m·s/rad |\n"
-           "|---|---|---|---|---|---|---|---|---|\n")]
+           "Upstream range provenance | BioHand range (deg) | Upstream damping N·m·s/rad | BioHand damping N·m·s/rad | "
+           "BioHand spring N·m/rad |\n|---|---|---|---|---|---|---|---|---|---|---|\n")]
     for j in inv["joints"]:
         e = g.entry(j["name"])
         lo, hi = j["range_rad"]
@@ -113,8 +113,15 @@ def joints_doc(model: mujoco.MjModel, inv: dict[str, Any], g: Glossary,
             prov += " — but sign **inverted** vs MoBL (gap T10)"
         out.append(f"| {j['id']} | `{j['name']}` | {e['canonical_name']} | `{j['body']}` (`{seg_of[j['body']]}`) | "
                    f"{e['positive_direction']}{status} | {deg(lo)} … {deg(hi)} | {prov} | {biohand} | "
-                   f"{j['damping_Nms_per_rad']:g} |\n")
-    out.append("\nAll joints: stiffness 0, armature 1e-4 kg·m², frictionloss 0 (upstream values).\n\n"
+                   f"{j['damping_Nms_per_rad']:g} | {float(patched.dof_damping[patched.jnt_dofadr[j['id']]]):.3g} | "
+                   f"{float(np.ravel(patched.jnt_stiffness[j['id']])[0]):.3g} |\n")
+    armature = {name: float(patched.dof_armature[patched.joint(name).dofadr[0]]) for name in (patched.joint(k).name for k in range(patched.njnt))}
+    light = [n for n, a in armature.items() if a < 1e-4 * (1 - 1e-9)]
+    out.append("\nUpstream, all joints: stiffness 0, armature 1e-4 kg·m², frictionloss 0.\n\n"
+               f"BioHand: step {patched.opt.timestep * 1000:g} ms; armature {armature[light[0]]:g} kg·m² for the {len(light)} finger joints "
+               "(digits II–V), 1e-4 kg·m² for the others. Springs and damping of the finger joints are means of 23 people "
+               "(`data/sources/finger_passive_dynamics.yaml`). Springs of the wrist and forearm are measured, those of the thumb "
+               "assumed (`data/sources/passive_joint_stiffness.yaml`). Damping outside the fingers is inherited, without a source.\n\n"
                "## Notes per joint\n\n")
     for e in g.entries("joints"):
         if e.get("notes"):

@@ -1,0 +1,992 @@
+{
+ "rules": "finger_dynamics_v2",
+ "patch": "finger_dynamics_v2",
+ "uncertainty_study_sha256": "55b23daa46f6d77c47ff886f5ad722e1fe202ac629e311f1a4d117a970ff764c",
+ "seed": 20261225,
+ "fingerprints": {
+  "old": "a5a73e8fd71c3edbf465045ae27546a92ac6401b666a94e56dbd022fb6cf02f0",
+  "new": "c4656d5718487f99018b0e9b780835d3d6cae697ff83502c28bd6161a6d14a8b"
+ },
+ "result": {
+  "1_healthy": true,
+  "1_by_task": {
+   "hand_closing": true,
+   "hand_opening": true,
+   "pinch": true,
+   "power_grip_proxy": true,
+   "rest_neutral": true,
+   "thumb_opposition": true,
+   "wrist_deviation": true,
+   "wrist_flexion_extension": true
+  },
+  "2_timestep": false,
+  "2_by_task": {
+   "hand_closing": false,
+   "hand_opening": true,
+   "pinch": true,
+   "power_grip_proxy": true,
+   "rest_neutral": true,
+   "thumb_opposition": true,
+   "wrist_deviation": true,
+   "wrist_flexion_extension": true
+  },
+  "4_tasks_that_no_longer_pass": [
+   "pinch"
+  ],
+  "recommended": false
+ },
+ "pinch": {
+  "old": {
+   "runs": 400,
+   "criteria_met_share": 0.6725,
+   "old_share_same_draws": 0.6725,
+   "only_old_met": 0,
+   "only_this_met": 0,
+   "unhealthy": 0,
+   "contact_lost": 2,
+   "mean_force_N_p5_p50_p95": [
+    0.23,
+    0.68,
+    1.38
+   ]
+  },
+  "joints": {
+   "runs": 100,
+   "criteria_met_share": 0.01,
+   "old_share_same_draws": 0.73,
+   "only_old_met": 72,
+   "only_this_met": 0,
+   "unhealthy": 0,
+   "contact_lost": 99,
+   "mean_force_N_p5_p50_p95": [
+    0.0,
+    0.23,
+    0.89
+   ]
+  },
+  "pulp": {
+   "runs": 100,
+   "criteria_met_share": 0.07,
+   "old_share_same_draws": 0.73,
+   "only_old_met": 70,
+   "only_this_met": 4,
+   "unhealthy": 0,
+   "contact_lost": 0,
+   "mean_force_N_p5_p50_p95": [
+    0.09,
+    0.13,
+    0.54
+   ]
+  },
+  "new": {
+   "runs": 400,
+   "criteria_met_share": 0.0,
+   "old_share_same_draws": 0.6725,
+   "only_old_met": 269,
+   "only_this_met": 0,
+   "unhealthy": 0,
+   "contact_lost": 400,
+   "mean_force_N_p5_p50_p95": [
+    0.0,
+    0.13,
+    0.46
+   ]
+  },
+  "kamper": {
+   "runs": 100,
+   "criteria_met_share": 0.22,
+   "old_share_same_draws": 0.73,
+   "only_old_met": 56,
+   "only_this_met": 5,
+   "unhealthy": 0,
+   "contact_lost": 78,
+   "mean_force_N_p5_p50_p95": [
+    0.0,
+    1.85,
+    3.0
+   ]
+  },
+  "pulp_new_inertia": {
+   "runs": 100,
+   "criteria_met_share": 0.06,
+   "old_share_same_draws": 0.73,
+   "only_old_met": 70,
+   "only_this_met": 3,
+   "unhealthy": 0,
+   "contact_lost": 0,
+   "mean_force_N_p5_p50_p95": [
+    0.07,
+    0.12,
+    0.55
+   ]
+  }
+ },
+ "pinch_recorded_run": {
+  "old": {
+   "passed": true,
+   "checks": [
+    {
+     "metric": "pinch_force_min_last_0p5s",
+     "op": ">",
+     "value": 0.0,
+     "observed": 0.6111,
+     "passed": true
+    },
+    {
+     "metric": "pinch_force_mean_last_0p5s",
+     "op": ">=",
+     "value": 0.5,
+     "observed": 0.8029,
+     "passed": true
+    }
+   ]
+  },
+  "joints": {
+   "passed": false,
+   "checks": [
+    {
+     "metric": "pinch_force_min_last_0p5s",
+     "op": ">",
+     "value": 0.0,
+     "observed": 0.0,
+     "passed": false
+    },
+    {
+     "metric": "pinch_force_mean_last_0p5s",
+     "op": ">=",
+     "value": 0.5,
+     "observed": 0.1369,
+     "passed": false
+    }
+   ]
+  },
+  "pulp": {
+   "passed": false,
+   "checks": [
+    {
+     "metric": "pinch_force_min_last_0p5s",
+     "op": ">",
+     "value": 0.0,
+     "observed": 0.0609,
+     "passed": true
+    },
+    {
+     "metric": "pinch_force_mean_last_0p5s",
+     "op": ">=",
+     "value": 0.5,
+     "observed": 0.1417,
+     "passed": false
+    }
+   ]
+  },
+  "new": {
+   "passed": false,
+   "checks": [
+    {
+     "metric": "pinch_force_min_last_0p5s",
+     "op": ">",
+     "value": 0.0,
+     "observed": 0.0,
+     "passed": false
+    },
+    {
+     "metric": "pinch_force_mean_last_0p5s",
+     "op": ">=",
+     "value": 0.5,
+     "observed": 0.5068,
+     "passed": true
+    }
+   ]
+  },
+  "kamper": {
+   "passed": false,
+   "checks": [
+    {
+     "metric": "pinch_force_min_last_0p5s",
+     "op": ">",
+     "value": 0.0,
+     "observed": 0.0,
+     "passed": false
+    },
+    {
+     "metric": "pinch_force_mean_last_0p5s",
+     "op": ">=",
+     "value": 0.5,
+     "observed": 0.0,
+     "passed": false
+    }
+   ]
+  },
+  "pulp_new_inertia": {
+   "passed": false,
+   "checks": [
+    {
+     "metric": "pinch_force_min_last_0p5s",
+     "op": ">",
+     "value": 0.0,
+     "observed": 0.0382,
+     "passed": true
+    },
+    {
+     "metric": "pinch_force_mean_last_0p5s",
+     "op": ">=",
+     "value": 0.5,
+     "observed": 0.1081,
+     "passed": false
+    }
+   ]
+  }
+ },
+ "rest_neutral": {
+  "old": {
+   "passed": true,
+   "fastest_joint_rad_s": 0.02617,
+   "final_deg": {
+    "mcp2_flexion_r": 3.8,
+    "pm2_flexion_r": 2.1,
+    "md2_flexion_r": 0.1,
+    "mcp3_flexion_r": 3.6,
+    "pm3_flexion_r": 2.6,
+    "md3_flexion_r": 0.1,
+    "mcp4_flexion_r": 4.2,
+    "pm4_flexion_r": 2.2,
+    "md4_flexion_r": 0.0,
+    "mcp5_flexion_r": 6.3,
+    "pm5_flexion_r": 0.7,
+    "md5_flexion_r": 0.0
+   }
+  },
+  "new": {
+   "passed": true,
+   "fastest_joint_rad_s": 0.02381,
+   "final_deg": {
+    "mcp2_flexion_r": 11.4,
+    "pm2_flexion_r": 4.1,
+    "md2_flexion_r": 2.8,
+    "mcp3_flexion_r": 14.9,
+    "pm3_flexion_r": 5.3,
+    "md3_flexion_r": 3.4,
+    "mcp4_flexion_r": 16.9,
+    "pm4_flexion_r": 6.9,
+    "md4_flexion_r": 5.0,
+    "mcp5_flexion_r": 20.5,
+    "pm5_flexion_r": 9.7,
+    "md5_flexion_r": 5.4
+   }
+  },
+  "kamper": {
+   "passed": true,
+   "fastest_joint_rad_s": 0.02361,
+   "final_deg": {
+    "mcp2_flexion_r": 16.8,
+    "pm2_flexion_r": 4.7,
+    "md2_flexion_r": 4.6,
+    "mcp3_flexion_r": 17.2,
+    "pm3_flexion_r": 4.8,
+    "md3_flexion_r": 4.6,
+    "mcp4_flexion_r": 16.9,
+    "pm4_flexion_r": 4.8,
+    "md4_flexion_r": 4.6,
+    "mcp5_flexion_r": 16.5,
+    "pm5_flexion_r": 4.7,
+    "md5_flexion_r": 4.6
+   }
+  }
+ },
+ "hand_closing": {
+  "old": {
+   "mcp2_flexion_r": {
+    "half_way_s": 0.168,
+    "final_deg": 90.4,
+    "peak_speed_deg_s": 472
+   },
+   "pm2_flexion_r": {
+    "half_way_s": 0.219,
+    "final_deg": 90.3,
+    "peak_speed_deg_s": 596
+   },
+   "md2_flexion_r": {
+    "half_way_s": 0.351,
+    "final_deg": 90.1,
+    "peak_speed_deg_s": 440
+   },
+   "mcp3_flexion_r": {
+    "half_way_s": 0.16,
+    "final_deg": 90.5,
+    "peak_speed_deg_s": 430
+   },
+   "pm3_flexion_r": {
+    "half_way_s": 0.189,
+    "final_deg": 90.4,
+    "peak_speed_deg_s": 521
+   },
+   "md3_flexion_r": {
+    "half_way_s": 0.394,
+    "final_deg": 90.1,
+    "peak_speed_deg_s": 366
+   },
+   "mcp4_flexion_r": {
+    "half_way_s": 0.179,
+    "final_deg": 90.3,
+    "peak_speed_deg_s": 472
+   },
+   "pm4_flexion_r": {
+    "half_way_s": 0.209,
+    "final_deg": 90.2,
+    "peak_speed_deg_s": 526
+   },
+   "md4_flexion_r": {
+    "half_way_s": 0.386,
+    "final_deg": 90.1,
+    "peak_speed_deg_s": 402
+   },
+   "mcp5_flexion_r": {
+    "half_way_s": 0.192,
+    "final_deg": 90.3,
+    "peak_speed_deg_s": 445
+   },
+   "pm5_flexion_r": {
+    "half_way_s": 0.222,
+    "final_deg": 90.3,
+    "peak_speed_deg_s": 535
+   },
+   "md5_flexion_r": {
+    "half_way_s": 0.343,
+    "final_deg": 90.2,
+    "peak_speed_deg_s": 497
+   }
+  },
+  "new": {
+   "mcp2_flexion_r": {
+    "half_way_s": 0.082,
+    "final_deg": 90.1,
+    "peak_speed_deg_s": 744
+   },
+   "pm2_flexion_r": {
+    "half_way_s": 0.071,
+    "final_deg": 90.3,
+    "peak_speed_deg_s": 738
+   },
+   "md2_flexion_r": {
+    "half_way_s": 0.09,
+    "final_deg": 90.2,
+    "peak_speed_deg_s": 1010
+   },
+   "mcp3_flexion_r": {
+    "half_way_s": 0.09,
+    "final_deg": 90.1,
+    "peak_speed_deg_s": 713
+   },
+   "pm3_flexion_r": {
+    "half_way_s": 0.074,
+    "final_deg": 90.3,
+    "peak_speed_deg_s": 704
+   },
+   "md3_flexion_r": {
+    "half_way_s": 0.129,
+    "final_deg": 90.2,
+    "peak_speed_deg_s": 1051
+   },
+   "mcp4_flexion_r": {
+    "half_way_s": 0.075,
+    "final_deg": 90.1,
+    "peak_speed_deg_s": 957
+   },
+   "pm4_flexion_r": {
+    "half_way_s": 0.065,
+    "final_deg": 90.2,
+    "peak_speed_deg_s": 830
+   },
+   "md4_flexion_r": {
+    "half_way_s": 0.095,
+    "final_deg": 90.2,
+    "peak_speed_deg_s": 917
+   },
+   "mcp5_flexion_r": {
+    "half_way_s": 0.078,
+    "final_deg": 90.1,
+    "peak_speed_deg_s": 814
+   },
+   "pm5_flexion_r": {
+    "half_way_s": 0.055,
+    "final_deg": 90.3,
+    "peak_speed_deg_s": 1006
+   },
+   "md5_flexion_r": {
+    "half_way_s": 0.085,
+    "final_deg": 90.3,
+    "peak_speed_deg_s": 1007
+   }
+  },
+  "kamper": {
+   "mcp2_flexion_r": {
+    "half_way_s": 0.112,
+    "final_deg": 91.7,
+    "peak_speed_deg_s": 592
+   },
+   "pm2_flexion_r": {
+    "half_way_s": 0.167,
+    "final_deg": 89.9,
+    "peak_speed_deg_s": 728
+   },
+   "md2_flexion_r": {
+    "half_way_s": 0.187,
+    "final_deg": 91.0,
+    "peak_speed_deg_s": 593
+   },
+   "mcp3_flexion_r": {
+    "half_way_s": 0.108,
+    "final_deg": 92.6,
+    "peak_speed_deg_s": 584
+   },
+   "pm3_flexion_r": {
+    "half_way_s": 0.152,
+    "final_deg": 94.1,
+    "peak_speed_deg_s": 891
+   },
+   "md3_flexion_r": {
+    "half_way_s": 0.22,
+    "final_deg": 90.0,
+    "peak_speed_deg_s": 725
+   },
+   "mcp4_flexion_r": {
+    "half_way_s": 0.114,
+    "final_deg": 90.1,
+    "peak_speed_deg_s": 487
+   },
+   "pm4_flexion_r": {
+    "half_way_s": 0.162,
+    "final_deg": 90.5,
+    "peak_speed_deg_s": 503
+   },
+   "md4_flexion_r": {
+    "half_way_s": 0.222,
+    "final_deg": 92.7,
+    "peak_speed_deg_s": 558
+   },
+   "mcp5_flexion_r": {
+    "half_way_s": 0.126,
+    "final_deg": 91.2,
+    "peak_speed_deg_s": 692
+   },
+   "pm5_flexion_r": {
+    "half_way_s": 0.16,
+    "final_deg": 90.6,
+    "peak_speed_deg_s": 615
+   },
+   "md5_flexion_r": {
+    "half_way_s": 0.167,
+    "final_deg": 93.3,
+    "peak_speed_deg_s": 685
+   }
+  }
+ },
+ "tasks": {
+  "hand_closing": {
+   "old": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "flexion_fraction_final",
+      "op": ">=",
+      "value": 0.5,
+      "observed": 1.0036,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "pm2_flexion_r",
+     "deg": 0.86
+    }
+   },
+   "new": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "flexion_fraction_final",
+      "op": ">=",
+      "value": 0.5,
+      "observed": 1.0018,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "md2_flexion_r",
+     "deg": 3.98
+    }
+   },
+   "new_at_0p5ms": {
+    "passed": true,
+    "healthy": true,
+    "largest_angle_change_deg": 10.3,
+    "joint": "md2_flexion_r",
+    "at_s": 0.16
+   },
+   "largest_angle_change_old_to_new": {
+    "deg": 85.56,
+    "joint": "md3_flexion_r",
+    "at_s": 0.18
+   },
+   "armature_1e-6_against_1e-7": {
+    "largest_angle_change_deg": 7.09,
+    "joint": "md5_flexion_r",
+    "at_s": 0.02,
+    "healthy": true
+   },
+   "0p5ms_against_0p25ms": {
+    "largest_angle_change_deg": 0.44,
+    "joint": "md3_flexion_r",
+    "at_s": 0.18
+   }
+  },
+  "hand_opening": {
+   "old": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "flexion_fraction_final",
+      "op": "<=",
+      "value": 0.25,
+      "observed": -0.0007,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "mcp5_flexion_r",
+     "deg": 0.5
+    }
+   },
+   "new": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "flexion_fraction_final",
+      "op": "<=",
+      "value": 0.25,
+      "observed": -0.0004,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "md4_flexion_r",
+     "deg": 0.14
+    }
+   },
+   "new_at_0p5ms": {
+    "passed": true,
+    "healthy": true,
+    "largest_angle_change_deg": 0.17,
+    "joint": "mcp2_flexion_r",
+    "at_s": 0.04
+   },
+   "largest_angle_change_old_to_new": {
+    "deg": 59.7,
+    "joint": "md3_flexion_r",
+    "at_s": 0.06
+   },
+   "armature_1e-6_against_1e-7": {
+    "largest_angle_change_deg": 11.84,
+    "joint": "md5_flexion_r",
+    "at_s": 0.02,
+    "healthy": true
+   },
+   "0p5ms_against_0p25ms": {
+    "largest_angle_change_deg": 0.09,
+    "joint": "mcp2_flexion_r",
+    "at_s": 0.04
+   }
+  },
+  "pinch": {
+   "old": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "pinch_force_min_last_0p5s",
+      "op": ">",
+      "value": 0.0,
+      "observed": 0.6111,
+      "passed": true
+     },
+     {
+      "metric": "pinch_force_mean_last_0p5s",
+      "op": ">=",
+      "value": 0.5,
+      "observed": 0.8029,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "md4_flexion_r",
+     "deg": 0.05
+    }
+   },
+   "new": {
+    "passed": false,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "pinch_force_min_last_0p5s",
+      "op": ">",
+      "value": 0.0,
+      "observed": 0.0,
+      "passed": false
+     },
+     {
+      "metric": "pinch_force_mean_last_0p5s",
+      "op": ">=",
+      "value": 0.5,
+      "observed": 0.5068,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "md4_flexion_r",
+     "deg": 17.5
+    }
+   },
+   "new_at_0p5ms": {
+    "passed": false,
+    "healthy": true,
+    "largest_angle_change_deg": 96.15,
+    "joint": "md2_flexion_r",
+    "at_s": 0.8
+   },
+   "largest_angle_change_old_to_new": {
+    "deg": 90.42,
+    "joint": "md2_flexion_r",
+    "at_s": 0.62
+   }
+  },
+  "power_grip_proxy": {
+   "old": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "grip_force_mean_last_0p5s",
+      "op": ">=",
+      "value": 1.0,
+      "observed": 272.7159,
+      "passed": true
+     },
+     {
+      "metric": "n_hand_bodies_in_contact",
+      "op": ">=",
+      "value": 3,
+      "observed": 14,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "mcp5_flexion_r",
+     "deg": 0.07
+    }
+   },
+   "new": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "grip_force_mean_last_0p5s",
+      "op": ">=",
+      "value": 1.0,
+      "observed": 331.0458,
+      "passed": true
+     },
+     {
+      "metric": "n_hand_bodies_in_contact",
+      "op": ">=",
+      "value": 3,
+      "observed": 14,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "mcp4_flexion_r",
+     "deg": 0.44
+    }
+   },
+   "new_at_0p5ms": {
+    "passed": true,
+    "healthy": true,
+    "largest_angle_change_deg": 2.36,
+    "joint": "mcp5_flexion_r",
+    "at_s": 0.26
+   },
+   "largest_angle_change_old_to_new": {
+    "deg": 90.33,
+    "joint": "md5_flexion_r",
+    "at_s": 1.94
+   }
+  },
+  "rest_neutral": {
+   "old": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "final_max_abs_qvel_rad_s",
+      "op": "<",
+      "value": 0.05,
+      "observed": 0.02617,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "pm2_flexion_r",
+     "deg": 0.0
+    }
+   },
+   "new": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "final_max_abs_qvel_rad_s",
+      "op": "<",
+      "value": 0.05,
+      "observed": 0.02381,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "md2_flexion_r",
+     "deg": 0.0
+    }
+   },
+   "new_at_0p5ms": {
+    "passed": true,
+    "healthy": true,
+    "largest_angle_change_deg": 0.06,
+    "joint": "mcp5_flexion_r",
+    "at_s": 0.04
+   },
+   "largest_angle_change_old_to_new": {
+    "deg": 24.16,
+    "joint": "mcp5_flexion_r",
+    "at_s": 0.14
+   },
+   "armature_1e-6_against_1e-7": {
+    "largest_angle_change_deg": 1.89,
+    "joint": "md5_flexion_r",
+    "at_s": 0.08,
+    "healthy": true
+   },
+   "0p5ms_against_0p25ms": {
+    "largest_angle_change_deg": 0.03,
+    "joint": "mcp5_flexion_r",
+    "at_s": 0.04
+   }
+  },
+  "thumb_opposition": {
+   "old": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "thumb_index_min_distance_ratio",
+      "op": "<=",
+      "value": 0.6,
+      "observed": 0.5541,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "pm2_flexion_r",
+     "deg": 0.81
+    }
+   },
+   "new": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "thumb_index_min_distance_ratio",
+      "op": "<=",
+      "value": 0.6,
+      "observed": 0.1967,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "pm2_flexion_r",
+     "deg": 1.15
+    }
+   },
+   "new_at_0p5ms": {
+    "passed": true,
+    "healthy": true,
+    "largest_angle_change_deg": 1.1,
+    "joint": "pm2_flexion_r",
+    "at_s": 0.18
+   },
+   "largest_angle_change_old_to_new": {
+    "deg": 82.54,
+    "joint": "md2_flexion_r",
+    "at_s": 0.18
+   },
+   "armature_1e-6_against_1e-7": {
+    "largest_angle_change_deg": 3.73,
+    "joint": "md2_flexion_r",
+    "at_s": 0.02,
+    "healthy": true
+   },
+   "0p5ms_against_0p25ms": {
+    "largest_angle_change_deg": 0.52,
+    "joint": "md2_flexion_r",
+    "at_s": 0.18
+   }
+  },
+  "wrist_deviation": {
+   "old": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "deviation_max_phase1",
+      "op": ">=",
+      "value": 0.1,
+      "observed": 0.17629,
+      "passed": true
+     },
+     {
+      "metric": "deviation_min_phase2",
+      "op": "<=",
+      "value": -0.1,
+      "observed": -0.38049,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "mcp5_flexion_r",
+     "deg": 0.0
+    }
+   },
+   "new": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "deviation_max_phase1",
+      "op": ">=",
+      "value": 0.1,
+      "observed": 0.17679,
+      "passed": true
+     },
+     {
+      "metric": "deviation_min_phase2",
+      "op": "<=",
+      "value": -0.1,
+      "observed": -0.37344,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "pm4_flexion_r",
+     "deg": 0.0
+    }
+   },
+   "new_at_0p5ms": {
+    "passed": true,
+    "healthy": true,
+    "largest_angle_change_deg": 0.1,
+    "joint": "deviation_r",
+    "at_s": 1.16
+   },
+   "largest_angle_change_old_to_new": {
+    "deg": 25.19,
+    "joint": "mcp5_flexion_r",
+    "at_s": 0.16
+   },
+   "armature_1e-6_against_1e-7": {
+    "largest_angle_change_deg": 1.21,
+    "joint": "md5_flexion_r",
+    "at_s": 0.22,
+    "healthy": true
+   },
+   "0p5ms_against_0p25ms": {
+    "largest_angle_change_deg": 0.04,
+    "joint": "mcp5_flexion_r",
+    "at_s": 0.12
+   }
+  },
+  "wrist_flexion_extension": {
+   "old": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "flexion_max_phase1",
+      "op": ">=",
+      "value": 0.3,
+      "observed": 1.1142,
+      "passed": true
+     },
+     {
+      "metric": "flexion_min_phase2",
+      "op": "<=",
+      "value": -0.3,
+      "observed": -1.22402,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "mcp2_flexion_r",
+     "deg": 0.01
+    }
+   },
+   "new": {
+    "passed": true,
+    "healthy": true,
+    "checks": [
+     {
+      "metric": "flexion_max_phase1",
+      "op": ">=",
+      "value": 0.3,
+      "observed": 1.11513,
+      "passed": true
+     },
+     {
+      "metric": "flexion_min_phase2",
+      "op": "<=",
+      "value": -0.3,
+      "observed": -1.22243,
+      "passed": true
+     }
+    ],
+    "over_limit": {
+     "joint": "md4_flexion_r",
+     "deg": 0.04
+    }
+   },
+   "new_at_0p5ms": {
+    "passed": true,
+    "healthy": true,
+    "largest_angle_change_deg": 0.17,
+    "joint": "flexion_r",
+    "at_s": 1.28
+   },
+   "largest_angle_change_old_to_new": {
+    "deg": 34.3,
+    "joint": "md3_flexion_r",
+    "at_s": 1.78
+   },
+   "armature_1e-6_against_1e-7": {
+    "largest_angle_change_deg": 1.33,
+    "joint": "md5_flexion_r",
+    "at_s": 0.38,
+    "healthy": true
+   },
+   "0p5ms_against_0p25ms": {
+    "largest_angle_change_deg": 0.06,
+    "joint": "mcp3_flexion_r",
+    "at_s": 0.1
+   }
+  }
+ }
+}

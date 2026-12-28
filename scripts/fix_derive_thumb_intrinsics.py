@@ -33,7 +33,7 @@ from p4_derive_muscle_fixes import SEED, extremes, spanned_joints
 
 from simulation.muscles import moment_arm_matrix
 from simulation.myosim_source import build_myohand
-from simulation.patches import DEFAULT_PATCHES, LENGTHRANGE_METHOD, Patch
+from simulation.patches import LENGTHRANGE_METHOD, REFERENCE_V1, Patch
 
 SOURCE = "data/sources/mirakhorlo2016_thumb.yaml"
 BASE_PATCHES = ("wrist_rom_v1", "muscle_fixes_v1", "limit_stiffness_v1")
@@ -186,7 +186,7 @@ def main() -> None:
                                   "max_mm": round(max(vals) * 1e3, 2), "expected_sign": exp, "sign_ok": ok}
     out = {"mapping": info, "force_N": {c["actuator"]: c["force_N"] for c in changes},
            "lengthrange_m": {c["actuator"]: c["lengthrange_m"] for c in changes},
-           "moment_arms": table, "all_expected_signs_ok": all_ok, "default_patches_at_derivation": list(DEFAULT_PATCHES)}
+           "moment_arms": table, "all_expected_signs_ok": all_ok, "default_patches_at_derivation": list(REFERENCE_V1)}
     report = ROOT / "reports" / "fixes"
     report.mkdir(parents=True, exist_ok=True)
     (report / "thumb_intrinsics_derivation.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")

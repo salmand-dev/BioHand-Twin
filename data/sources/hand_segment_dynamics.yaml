@@ -1,0 +1,61 @@
+# Values copied from the cited tables. Do not edit numbers. What the model uses is decided in
+# data/patches/finger_dynamics_v1.yaml, by the rules in data/experiments/finger_dynamics_v1.yaml.
+sources:
+  binder_markey2017:
+    citation: "Binder-Markey BI, Murray WM (2017). Incorporating the length-dependent passive-force generating muscle
+      properties of the extrinsic finger muscles into a wrist and finger biomechanical musculoskeletal model.
+      J Biomech 61:250-257. Table 1."
+    doi: 10.1016/j.jbiomech.2017.06.026
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5597339/
+    date_retrieved: 2026-12-26
+    read: author manuscript in PMC; Table 1 transcribed twice, independently, with identical results
+    licence: numeric facts cited; article text not stored (no open licence stated on the page)
+    kind: >-
+      model parameters, NOT measurements of one hand: the article distributed the hand mass of Saul et al. 2015 over the
+      bones (after Le Minor and Rapp 2001, McFadden and Bracht 2003), so that the segments sum to that hand
+    unit_note: the manuscript heads the inertia columns "(kg m)"; read as kg m2, which the size of the values requires
+  kamper2002:
+    citation: "Kamper DG, Hornby TG, Rymer WZ (2002). Extrinsic flexor muscles generate concurrent flexion of all three
+      finger joints. J Biomech 35(12):1581-1589. Table 2."
+    doi: 10.1016/S0021-9290(02)00229-4
+    date_retrieved: 2026-12-26
+    read: >-
+      ABSTRACT ONLY. The article is not openly available. The values are taken from two citations that agree (see
+      quoted_by), and a paper by the same group prints the same three values (see confirmed_by)
+    confirmed_by: >-
+      Kamper DG, Rymer WZ (2001), Table I (DTIC ADA410208, file supplied by the project owner on 2026-12-26): 6 healthy
+      adults, fast random steps of +-2 deg. See kamper2001 in data/sources/finger_passive_dynamics.yaml. These values
+      describe small fast steps, not slow or large movement
+    quoted_by:
+      - "MyoHub/myo_sim pull request 139 (closed) and 147 (open draft): MCP 0.0142, PIP 0.0105, DIP 0.0081 N m s/rad,
+        instead of the model's 0.05. https://github.com/MyoHub/myo_sim/pull/139"
+      - "arXiv:2505.24860, section 2.4: human range [8.1, 14.2] x 1e-3 N m s/rad, citing the same article.
+        https://arxiv.org/html/2505.24860v1"
+    method: relaxed index finger, angular perturbations of one joint, resisting torque measured (abstract)
+    not_known: spread between people
+    licence: numeric facts cited; article text not stored
+segments:   # binder_markey2017: mass kg; centre of mass m, in the segment frame; inertia kg m2 about it (tensor elements)
+  carpal_bones:      {mass: 0.3274, com: [-0.0003, 0.0033, -0.0045], xx: 1.51e-05, xy: 0.0, xz: 0.0, yy: 3.37e-05, yz: 0.0, zz: 3.96e-05}
+  firstmc_r:         {mass: 0.0160, com: [0.0078, -0.0147, -0.0060], xx: 2.38e-06, xy: 9.44e-07, xz: 5.02e-07, yy: 1.42e-06, yz: -8.17e-07, zz: 2.52e-06}
+  secondmc_r:        {mass: 0.0364, com: [0.0000, 0.0000, 0.0000], xx: 9.78e-06, xy: 1.45e-06, xz: -2.40e-07, yy: 5.29e-07, yz: 1.56e-06, zz: 9.74e-06}
+  thirdmc_r:         {mass: 0.0381, com: [0.0000, 0.0000, 0.0000], xx: 8.89e-06, xy: 1.28e-07, xz: -1.68e-08, yy: 2.95e-07, yz: 1.12e-06, zz: 8.74e-06}
+  fourthmc_r:        {mass: 0.0333, com: [-0.0020, -0.0214, 0.0034], xx: 6.85e-06, xy: -7.04e-07, xz: 1.00e-07, yy: 3.49e-07, yz: 9.37e-07, zz: 6.79e-06}
+  fifthmc_r:         {mass: 0.0296, com: [-0.0061, -0.0177, 0.0054], xx: 4.77e-06, xy: -1.06e-06, xz: 2.23e-07, yy: 5.73e-07, yz: 9.36e-07, zz: 4.82e-06}
+  proximal_thumb_r:  {mass: 0.0079, com: [0.0096, -0.0163, -0.0063], xx: 5.21e-07, xy: 1.89e-07, xz: 7.52e-08, yy: 3.19e-07, yz: -1.25e-07, zz: 5.85e-07}
+  distal_thumb_r:    {mass: 0.0031, com: [0.0056, -0.0104, -0.0044], xx: 9.21e-08, xy: 2.84e-08, xz: 1.31e-08, yy: 6.45e-08, yz: -2.09e-08, zz: 1.00e-07}
+  2proxph_r:         {mass: 0.0158, com: [0.0044, -0.0253, 0.0040], xx: 2.41e-06, xy: 3.31e-07, xz: -6.25e-08, yy: 5.63e-07, yz: 3.59e-07, zz: 2.40e-06}
+  midph2_r:          {mass: 0.0049, com: [0.0022, -0.0154, 0.0002], xx: 2.83e-07, xy: 2.39e-08, xz: -1.13e-09, yy: 7.30e-08, yz: 1.01e-08, zz: 2.85e-07}
+  distph2_r:         {mass: 0.0018, com: [0.0013, -0.0100, 0.0000], xx: 4.55e-08, xy: 5.53e-09, xz: -5.75e-10, yy: 1.58e-08, yz: 3.20e-09, zz: 4.62e-08}
+  3proxph_r:         {mass: 0.0193, com: [0.0010, -0.0262, 0.0037], xx: 3.52e-06, xy: 8.59e-08, xz: -6.42e-09, yy: 6.16e-07, yz: 2.17e-07, zz: 3.51e-06}
+  midph3_r:          {mass: 0.0064, com: [0.0007, -0.0168, 0.0013], xx: 5.25e-07, xy: 1.99e-08, xz: -8.17e-10, yy: 1.01e-07, yz: 1.74e-08, zz: 5.25e-07}
+  distph3_r:         {mass: 0.0025, com: [0.0005, -0.0102, -0.0003], xx: 8.08e-08, xy: 4.06e-09, xz: -3.80e-10, yy: 2.65e-08, yz: 5.10e-09, zz: 8.06e-08}
+  4proxph_r:         {mass: 0.0137, com: [-0.0022, -0.0238, 0.0035], xx: 1.95e-06, xy: -2.02e-07, xz: 2.31e-08, yy: 3.91e-07, yz: 1.81e-07, zz: 1.96e-06}
+  midph4_r:          {mass: 0.0057, com: [-0.0020, -0.0147, 0.0012], xx: 3.60e-07, xy: -2.37e-08, xz: 2.13e-09, yy: 9.43e-08, yz: 2.41e-08, zz: 3.60e-07}
+  distph4_r:         {mass: 0.0029, com: [-0.0004, -0.0102, 0.0020], xx: 9.91e-08, xy: -5.72e-09, xz: 1.26e-09, yy: 3.64e-08, yz: 1.39e-08, zz: 9.65e-08}
+  5proxph_r:         {mass: 0.0111, com: [-0.0081, -0.0211, -0.0021], xx: 1.18e-06, xy: -3.28e-07, xz: 2.81e-08, yy: 3.72e-07, yz: 7.93e-08, zz: 1.29e-06}
+  midph5_r:          {mass: 0.0037, com: [-0.0049, -0.0121, -0.0002], xx: 1.57e-07, xy: -4.00e-08, xz: 3.69e-09, yy: 6.14e-08, yz: 1.01e-08, zz: 1.70e-07}
+  distph5_r:         {mass: 0.0022, com: [-0.0036, -0.0089, 0.0003], xx: 5.06e-08, xy: -1.24e-08, xz: 1.15e-09, yy: 2.89e-08, yz: 2.53e-09, zz: 5.59e-08}
+damping_Nms_per_rad:   # kamper2002, index finger, flexion-extension
+  mcp: 0.0142
+  pip: 0.0105
+  dip: 0.0081

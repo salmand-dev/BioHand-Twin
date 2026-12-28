@@ -54,12 +54,12 @@ def muscle_state(model: mujoco.MjModel, data: mujoco.MjData) -> MuscleState:
     act = data.act[model.actuator_actadr] if model.na else np.zeros(model.nu)
     gain = np.zeros(model.nu)
     bias = np.zeros(model.nu)
+    length, velocity = data.actuator_length.tolist(), data.actuator_velocity.tolist()
+    ranges, acc0 = model.actuator_lengthrange, model.actuator_acc0.tolist()
+    gainprm, biasprm = model.actuator_gainprm[:, :9], model.actuator_biasprm[:, :9]
     for a in range(model.nu):
-        lr = model.actuator_lengthrange[a]
-        gain[a] = mujoco.mju_muscleGain(data.actuator_length[a], data.actuator_velocity[a], lr,
-                                        model.actuator_acc0[a], model.actuator_gainprm[a, :9])
-        bias[a] = mujoco.mju_muscleBias(data.actuator_length[a], lr,
-                                        model.actuator_acc0[a], model.actuator_biasprm[a, :9])
+        gain[a] = mujoco.mju_muscleGain(length[a], velocity[a], ranges[a], acc0[a], gainprm[a])
+        bias[a] = mujoco.mju_muscleBias(length[a], ranges[a], acc0[a], biasprm[a])
     lnorm = (data.actuator_length - lt) / l0
     return MuscleState(
         activation=act.copy(), control=data.ctrl.copy(),

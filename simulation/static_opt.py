@@ -32,11 +32,12 @@ def muscle_affine_terms(model: mujoco.MjModel, data: mujoco.MjData) -> tuple[np.
     mujoco.mju_sparse2dense(moment, data.actuator_moment, data.moment_rownnz, data.moment_rowadr, data.moment_colind)
     g = np.zeros(model.nu)
     b = np.zeros(model.nu)
+    length, velocity = data.actuator_length.tolist(), data.actuator_velocity.tolist()
+    ranges, acc0 = model.actuator_lengthrange, model.actuator_acc0.tolist()
+    gainprm, biasprm = model.actuator_gainprm[:, :9], model.actuator_biasprm[:, :9]
     for a in range(model.nu):
-        lr = model.actuator_lengthrange[a]
-        g[a] = mujoco.mju_muscleGain(data.actuator_length[a], data.actuator_velocity[a], lr,
-                                     model.actuator_acc0[a], model.actuator_gainprm[a, :9])
-        b[a] = mujoco.mju_muscleBias(data.actuator_length[a], lr, model.actuator_acc0[a], model.actuator_biasprm[a, :9])
+        g[a] = mujoco.mju_muscleGain(length[a], velocity[a], ranges[a], acc0[a], gainprm[a])
+        b[a] = mujoco.mju_muscleBias(length[a], ranges[a], acc0[a], biasprm[a])
     return moment, g, b
 
 
@@ -47,8 +48,9 @@ def solve_activations(model: mujoco.MjModel, data: mujoco.MjData, tau_des: np.nd
     w = np.ones(model.nv) if dof_weights is None else np.asarray(dof_weights, dtype=float)
     a_mat = (moment.T * g) * w[:, None]                  # (nv, nu)
     rhs = w * (tau_des - moment.T @ b)
-    a_aug = np.vstack([a_mat, np.sqrt(lam) * np.eye(model.nu)])
-    rhs_aug = np.concatenate([rhs, np.zeros(model.nu)])
+    used = w != 0                                        # a joint without weight adds only zero rows
+    a_aug = np.vstack([a_mat[used], np.sqrt(lam) * np.eye(model.nu)])
+    rhs_aug = np.concatenate([rhs[used], np.zeros(model.nu)])
     sol = lsq_linear(a_aug, rhs_aug, bounds=(0.0, 1.0), method="bvls")
     act = np.clip(sol.x, 0.0, 1.0)
     achieved = moment.T @ (g * act + b)

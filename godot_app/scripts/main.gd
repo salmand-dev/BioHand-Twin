@@ -4,8 +4,18 @@
 extends Node3D
 
 const INVENTORY_PATH := "res://data/biohand_inventory.json"
+const MuscleTubes := preload("res://scripts/muscle_tubes.gd")
+const ShapeSkin := preload("res://scripts/shape_skin.gd")
+const SHAPES_PATH := "res://local_assets/anatomy_shapes.json"   # N2, gitignored; scripts/n2_fit_meshes.py
+const NerveSkin := preload("res://scripts/nerve_skin.gd")
+const NERVES_PATH := "res://local_assets/anatomy_nerves.json"   # N2, gitignored; scripts/n2_fit_nerves.py
+const NERVE_COLOR := Color(0.97, 0.87, 0.55)
+const NERVE_BRIGHT := Color(1.0, 0.9, 0.35)
+const NERVE_DIM := Color(0.36, 0.32, 0.2)
+const NERVE_GREY := Color(0.42, 0.42, 0.45)
 const GLB_PATH := "res://local_assets/myohand_fragment.glb"
 const RUNS_DIR := "res://local_assets/runs"
+const BANDS_DIR := "res://data/uncertainty"       # N3: percentile bands per task
 const VISUAL_SUFFIX := "__visual"
 const CLICK_SLOP_PX := 4.0
 const SCAFFOLD_REPS := ["scaffold_non_hand"]
@@ -19,9 +29,9 @@ const REP_LABELS := {
 const TASK_INFO := {
 	"hand_closing": ["Hand closing", "Saturated outcome: fingers reach their limits."],
 	"hand_opening": ["Hand opening", "Saturated outcome: fingers reach their limits."],
-	"pinch": ["Pinch", "Small, unsteady force from computed activations. Not pinch strength."],
+	"pinch": ["Pinch", "The closing time is chosen, not measured. Set to 1 N; needs the friction setting. Not pinch strength."],
 	"power_grip_proxy": ["Power grip (proxy)", "Sum of contact forces on a fixed cylinder. Not grip strength."],
-	"rest_neutral": ["Rest, no activation", "Thumb stiffness is assumed and MCP 3-5 estimated. Forearm settles slowly."],
+	"rest_neutral": ["Rest, no activation", "Finger stiffness is measured, the thumb's is assumed. Forearm settles slowly."],
 	"thumb_opposition": ["Thumb opposition", "The thumb approaches the index. The tips do not touch."],
 	"wrist_deviation": ["Wrist deviation", "Passes beyond the muscle validity envelope: see the warning."],
 	"wrist_flexion_extension": ["Wrist flexion-extension", "Passes beyond the muscle validity envelope: see the warning."],
@@ -41,6 +51,7 @@ const MUSCLE_GROUPS := [
 const BONE_GROUPS := ["Thumb", "Index", "Middle", "Ring", "Little", "Carpus", "Forearm", "Proximal scaffold"]
 const ACTIVE_TENSION_N := 0.5
 const FRAMED_BODIES := ["lunate_r", "thirdmc_r", "distph2_r", "distph3_r", "distph4_r", "distph5_r", "distal_thumb_r"]
+const FOREARM_BODIES := ["ulna_r", "radius_r"]      # their origins are at the elbow
 
 var inventory: Dictionary = {}
 var hand_root: Node3D
@@ -94,6 +105,9 @@ var muscle_rows: Dictionary = {}      # actuator -> {row, button, bar, fill, pct
 var muscle_group_labels: Dictionary = {}
 var joint_select: OptionButton
 var plot: Control
+var band_toggle: CheckBox
+var band_doc: Dictionary = {}         # N3 band of the loaded run; empty if there is none for this exact model
+var band_reason := ""                 # why band_doc is empty
 var layer_bones: CheckBox
 var layer_muscles: CheckBox
 var layer_tips: CheckBox
@@ -105,10 +119,61 @@ var empty_card: PanelContainer
 var empty_label: Label
 var help_overlay: Control
 var help_close: Button
+# live link (M6): the simulation runs in the Python server; this viewer only displays it and sends commands
+const LIVE_HISTORY := 300                # frames kept for the plots (~10 s at 30 frames/s)
+var live_client: Node
+var live_mode := false
+var live_history: Array = []
+var live_msg: Dictionary = {}
+var workspaces: RefCounted
+var highlighted: Dictionary = {}         # actuator -> true (anatomy explorer)
+var info_pinned := false                 # anatomy text stays until the user selects something else
+var lesioned: Dictionary = {}            # actuator -> true: removed by a nerve lesion (live; drawn grey)
+# muscle tubes (display only; centre line = MuJoCo path, radius = peak-force scale, see muscle_tubes.gd)
+var layer_tubes: CheckBox
+var line_material: StandardMaterial3D
+var tube_material: StandardMaterial3D
+var muscle_radius: Dictionary = {}
+var tube_triangles := 0
+var tube_mesh := ArrayMesh.new()
+# illustrative anatomical shapes (N2): BodyParts3D meshes bent along the computed paths; display only
+var layer_shapes: CheckBox
+var layer_natural: CheckBox              # tissue colours instead of activation colours (shapes only)
+var activation_legend: Control
+var shape_skin: RefCounted
+var shapes_available := false
+var shape_mesh := ArrayMesh.new()
+var shape_vertices := 0
+# illustrative anatomical nerves (N2): Z-Anatomy nerves carried by the bones; display only
+var layer_nerves: CheckBox
+var nerve_skin: RefCounted
+var nerves_available := false
+var nerve_instance: MeshInstance3D
+var nerve_vertices := 0
+var whole_view := false                # frame the forearm as well as the hand
+var whole_button: Button
+var highlighted_nerve := ""            # anatomy explorer: the selected nerve id
+var lesion_target := ""                # live: the lesioned nerve or branch id
+var source_select: OptionButton
+var live_status: Label
+var live_pause: Button
+var live_reset: Button
 
 
 func _ready() -> void:
 	inventory = _load_json(INVENTORY_PATH)
+	shape_skin = ShapeSkin.new()
+	shapes_available = shape_skin.call("load_asset", SHAPES_PATH)
+	nerve_skin = NerveSkin.new()
+	nerves_available = nerve_skin.call("load_asset", NERVES_PATH)
+	live_client = Node.new()
+	live_client.set_script(load("res://scripts/live_client.gd"))
+	live_client.name = "LiveClient"
+	add_child(live_client)
+	live_client.connect("hello_received", _on_live_hello)
+	live_client.connect("frame_received", _on_live_frame)
+	live_client.connect("reply_received", _on_live_reply)
+	live_client.connect("status_changed", func(t: String) -> void: show_live_status(t, false))
 	DisplayServer.window_set_min_size(Vector2i(1024, 640))
 	_build_scene()
 	_build_ui()
@@ -156,10 +221,10 @@ func _load_hand() -> void:
 func _bone_color(body: String) -> Color:
 	var rep: String = inventory.get("bodies", {}).get(body, {}).get("representation", "")
 	if rep.begins_with("rigid_part_of"):
-		return Color(0.80, 0.77, 0.68)   # lumped: slightly darker
+		return Color(0.79, 0.74, 0.63)   # lumped: slightly darker
 	if rep == "fixed_reference" or rep == "scaffold_non_hand":
 		return Color(0.50, 0.53, 0.58)   # fixed: grey
-	return Color(0.92, 0.90, 0.83)
+	return Color(0.90, 0.86, 0.76)
 
 
 func _populate_runs() -> void:
@@ -197,11 +262,54 @@ func load_run(run_id: String) -> bool:
 	time_slider.max_value = max(0, frames.size() - 1)
 	frame_index = 0
 	play_time = 0.0
+	_load_band(run_id)
 	_plot_joint(str(TASK_JOINT.get(run_id, "")))
 	_refresh_plot()
 	apply_frame(0)
 	set_view(_default_view(run_id))
 	return true
+
+
+func _load_band(run_id: String) -> void:
+	## The band belongs to one task and one exact model. A run recorded with another model gets none.
+	band_doc = _load_json("%s/%s.json" % [BANDS_DIR, run_id])
+	band_reason = ""
+	if band_doc.is_empty():
+		band_reason = "No uncertainty band for this run"
+		return
+	var fingerprint := str(run_meta.get("model", {}).get("fingerprint_sha256", ""))
+	if fingerprint != str(band_doc.get("fingerprint_sha256", "-")) or (band_doc["time_s"] as Array).size() != frames.size():
+		band_doc = {}
+		band_reason = "No uncertainty band: it was computed for another model version"
+		return
+	# Task settings such as the controller are not part of the model. Bands written before 2026-12-28 do not name them.
+	var task: Variant = run_meta.get("simulation", {}).get("task")
+	if band_doc.has("task_sha256") and (not task is Dictionary or str(task.get("sha256", "")) != str(band_doc["task_sha256"])):
+		band_doc = {}
+		band_reason = "No uncertainty band: this run has other task settings. Record it again"
+
+
+func _refresh_band(joint_name: String) -> void:
+	var none := PackedFloat32Array()
+	if not band_toggle.button_pressed:
+		plot.call("set_band", none, none, "")
+		return
+	if live_mode or band_doc.is_empty():
+		plot.call("set_band", none, none, "No uncertainty band in live mode" if live_mode else band_reason)
+		return
+	var row: Dictionary = band_doc["joints"].get(joint_name, {})
+	if row.is_empty():
+		plot.call("set_band", none, none, "No uncertainty band: not converged for this joint")
+		return
+	var lo := PackedFloat32Array(row["p5"])
+	var hi := PackedFloat32Array(row["p95"])
+	var widest := 0.0
+	for i in lo.size():
+		widest = maxf(widest, hi[i] - lo[i])
+	var note := "Shaded: 90 %% of %d runs. %d published spreads varied, everything else fixed" % [int(band_doc["runs"]), int(band_doc["varied_parameters"])]
+	if rad_to_deg(widest) < 0.5:
+		note = "Band under 0.5°: the varied spreads hardly move this joint. Everything else is fixed"
+	plot.call("set_band", lo, hi, note)
 
 
 func _default_view(run_id: String) -> String:
@@ -283,7 +391,7 @@ func fit_view() -> void:
 	var stride := maxi(1, frames.size() / 12)
 	for i in range(0, frames.size(), stride):
 		var b: Dictionary = frames[i].get("bodies_godot", {})
-		for n in FRAMED_BODIES:
+		for n in FRAMED_BODIES + (FOREARM_BODIES if whole_view else []):
 			if b.has(n):
 				var p := _body_pos(b, n)
 				lo = lo.min(p)
@@ -323,7 +431,7 @@ func apply_frame(i: int) -> void:
 
 
 func _process(delta: float) -> void:
-	if not playing or frames.size() < 2:
+	if live_mode or not playing or frames.size() < 2:
 		return
 	play_time += delta * play_speed
 	var t_end: float = frames[frames.size() - 1]["time_s"]
@@ -338,7 +446,8 @@ func _process(delta: float) -> void:
 		i += 1
 	if play_time < frames[frame_index]["time_s"]:
 		i = 0
-	apply_frame(i)
+	if i != frame_index:                 # the display runs faster than the recording: draw each frame once
+		apply_frame(i)
 
 
 func set_playing(on: bool) -> void:
@@ -369,18 +478,79 @@ func seek_time(time_s: float) -> void:
 	apply_frame(best)
 
 
+func _draw_nerves(f: Dictionary) -> void:
+	nerve_vertices = 0
+	nerve_instance.visible = nerves_available and layer_nerves.button_pressed
+	if not nerve_instance.visible:
+		return
+	var colors: Array = nerve_skin.call("object_colors", NERVE_COLOR, highlighted_nerve, lesion_target, NERVE_DIM,
+		NERVE_GREY, NERVE_BRIGHT)
+	nerve_vertices = nerve_skin.call("update_gpu", f, colors)
+	nerve_instance.mesh = nerve_skin.get("gpu_mesh")
+	nerve_instance.material_override = nerve_skin.get("gpu_material")
+
+
 func _draw_muscles(f: Dictionary) -> void:
+	_draw_nerves(f)
+	if activation_legend:
+		activation_legend.visible = layer_muscles.button_pressed \
+			and not (shapes_available and layer_shapes.button_pressed and layer_natural.button_pressed)
 	muscle_mesh.clear_surfaces()
+	tube_mesh.clear_surfaces()
+	shape_mesh.clear_surfaces()
+	tube_triangles = 0
+	shape_vertices = 0
 	var paths: Dictionary = f.get("muscle_paths_godot", {})
 	if paths.is_empty() or not layer_muscles.button_pressed:
 		return
-	muscle_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 	var muscles: Dictionary = f["muscles"]
+	var shapes_on := shapes_available and layer_shapes.button_pressed
+	var natural := shapes_on and layer_natural.button_pressed
+	var colors: Dictionary = {}
+	var dims: Dictionary = {}                # shapes only: brightness of what is not selected
 	for muscle_name in paths:
 		var a: float = muscles[muscle_name]["activation"]
 		var col := UiTheme.activation_color(a)
-		if selected_muscle != "":
+		if shapes_on:
+			col.a = 0.0 if natural else 1.0      # alpha: how much the colour replaces the tissue colour
+			dims[muscle_name] = 1.0
+			if selected_muscle != "":
+				dims[muscle_name] = 1.0 if muscle_name == selected_muscle else 0.3
+				if muscle_name == selected_muscle and natural:
+					col = Color(UiTheme.ACCENT, 0.35)
+			elif lesioned.has(muscle_name):
+				col = Color(0.42, 0.42, 0.45, 1.0)
+			elif not highlighted.is_empty():
+				dims[muscle_name] = 1.0 if highlighted.has(muscle_name) else 0.3
+				if highlighted.has(muscle_name):
+					col = Color(UiTheme.OK, 0.8)
+		elif selected_muscle != "":
 			col = Color.WHITE if muscle_name == selected_muscle else Color(col, 0.28).blend(Color(UiTheme.BG, 0.45))
+		elif lesioned.has(muscle_name):
+			col = Color(0.42, 0.42, 0.45)
+		elif not highlighted.is_empty():
+			col = UiTheme.OK if highlighted.has(muscle_name) else Color(col, 0.18).blend(Color(UiTheme.BG, 0.6))
+		colors[muscle_name] = col
+	if shapes_on:
+		shape_vertices = shape_skin.call("update_gpu", f, colors, dims)
+		muscle_instance.mesh = shape_skin.get("gpu_mesh")
+		muscle_instance.material_override = shape_skin.get("gpu_material")
+		return
+	if layer_tubes.button_pressed:
+		var arrays: Array = MuscleTubes.build_arrays(paths, colors, muscle_radius)
+		tube_mesh.clear_surfaces()
+		tube_triangles = (arrays[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+		if tube_triangles > 0:
+			tube_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		muscle_instance.mesh = tube_mesh
+		muscle_instance.material_override = tube_material
+		return
+	muscle_instance.mesh = muscle_mesh
+	muscle_instance.material_override = line_material
+	tube_triangles = 0
+	muscle_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
+	for muscle_name in paths:
+		var col: Color = colors[muscle_name]
 		var pts: Array = paths[muscle_name]
 		for k in range(pts.size() - 1):
 			muscle_mesh.surface_set_color(col)
@@ -419,8 +589,12 @@ func _update_status(f: Dictionary) -> void:
 	if outside.size() > 0:
 		warning_label.text = "Outside the muscle validity envelope (%s): muscle forces are not claimed here." % ", ".join(outside)
 	_set_text(contact_label, "Contact force  %.2f N" % f["contact_normal_N"])
-	_set_text(time_label, "%.3f / %.3f s   frame %d / %d" % [
-		f["time_s"], frames[frames.size() - 1]["time_s"], frame_index, frames.size() - 1])
+	if live_mode:
+		_set_text(time_label, "LIVE %.2f s  %s  x%.2f%s" % [f["time_s"], str(live_msg.get("mode", "")),
+			float(live_msg.get("realtime_factor", 0.0)), "  paused" if live_msg.get("paused", false) else ""])
+	else:
+		_set_text(time_label, "%.3f / %.3f s   frame %d / %d" % [
+			f["time_s"], frames[frames.size() - 1]["time_s"], frame_index, frames.size() - 1])
 	_set_text(status_label, str(run_meta.get("disclaimer", inventory.get("disclaimer", ""))))
 	status_label.tooltip_text = status_label.text
 	_set_text(model_label, "Model %s   Telemetry schema %s" % [
@@ -443,6 +617,7 @@ func _show_empty(text: String) -> void:
 
 # ---------------- selection ----------------
 func select_body(body: String) -> void:
+	info_pinned = false
 	var b: Dictionary = inventory.get("bodies", {}).get(body, {})
 	if b.is_empty():
 		return
@@ -484,6 +659,7 @@ func _follow_joint() -> void:
 
 
 func select_muscle(muscle: String) -> void:
+	info_pinned = false
 	_set_selected_muscle("" if selected_muscle == muscle else muscle)
 	if not frames.is_empty():
 		_draw_muscles(frames[frame_index])
@@ -497,6 +673,7 @@ func _set_selected_muscle(muscle: String) -> void:
 
 
 func clear_selection() -> void:
+	info_pinned = false
 	selected_unit = ""
 	selected_body = ""
 	_set_selected_muscle("")
@@ -509,6 +686,8 @@ func clear_selection() -> void:
 
 
 func _refresh_inspector() -> void:
+	if info_pinned:
+		return
 	if selected_muscle == "" and selected_unit == "" and info_title.text == "Not represented":
 		return
 	if selected_muscle != "":
@@ -687,6 +866,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			set_view("palmar")
 		KEY_3:
 			set_view("radial")
+		KEY_4:
+			whole_button.button_pressed = not whole_button.button_pressed
 		KEY_ESCAPE:
 			clear_selection()
 		KEY_F1:
@@ -712,32 +893,53 @@ func _build_scene() -> void:
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = UiTheme.BG
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color(0.55, 0.57, 0.62)
-	e.ambient_light_energy = 0.75
+	e.ambient_light_color = Color(0.60, 0.60, 0.63)
+	e.ambient_light_energy = 0.42
 	env.environment = e
 	add_child(env)
+	get_viewport().msaa_3d = Viewport.MSAA_2X
+	RenderingServer.directional_shadow_atlas_set_size(2048, true)     # enough here; 4096 cost about 0.6 ms more per frame
 	var key := DirectionalLight3D.new()
-	key.rotation = Vector3(-0.9, 0.5, 0)
-	key.light_energy = 0.85
-	add_child(key)
+	key.rotation = Vector3(-0.65, 0.35, 0)     # both lights turn with the camera: every view is lit alike
+	key.light_energy = 0.72
+	key.light_specular = 0.9
+	key.light_color = Color(1.0, 0.97, 0.92)
+	key.shadow_enabled = true
+	key.shadow_blur = 1.5
+	key.shadow_opacity = 0.55             # one finger must not hide the colours of the next
+	key.shadow_bias = 0.02
+	key.shadow_normal_bias = 1.2
+	key.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
+	key.directional_shadow_max_distance = 1.6
 	var fill := DirectionalLight3D.new()
-	fill.rotation = Vector3(0.7, -2.4, 0)
-	fill.light_energy = 0.35
-	add_child(fill)
+	fill.rotation = Vector3(0.35, -0.9, 0)
+	fill.light_energy = 0.18
+	fill.light_specular = 0.0            # its grazing highlights showed as broken white edges
+	fill.light_color = Color(0.85, 0.91, 1.0)
 	camera = Camera3D.new()
 	camera.set_script(load("res://scripts/orbit_camera.gd"))
 	camera.fov = 40
 	camera.near = 0.01
 	add_child(camera)
+	camera.add_child(key)
+	camera.add_child(fill)
 	camera.call("focus", Vector3(0.55, 0.17, -0.01), 0.35)
 	muscle_mesh = ImmediateMesh.new()
 	muscle_instance = MeshInstance3D.new()
 	muscle_instance.mesh = muscle_mesh
-	var mm := StandardMaterial3D.new()
-	mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	mm.vertex_color_use_as_albedo = true
-	muscle_instance.material_override = mm
+	line_material = StandardMaterial3D.new()
+	line_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	line_material.vertex_color_use_as_albedo = true
+	tube_material = StandardMaterial3D.new()
+	tube_material.vertex_color_use_as_albedo = true
+	tube_material.roughness = 0.55
+	muscle_instance.material_override = tube_material
 	add_child(muscle_instance)
+	nerve_instance = MeshInstance3D.new()
+	nerve_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF     # too thin for the shadow map
+	add_child(nerve_instance)
+	for a in inventory.get("actuators", []):
+		muscle_radius[a["name"]] = MuscleTubes.radius_for(float(a.get("peak_force_N", 0.0)))
 
 
 # ---------------- UI construction ----------------
@@ -798,6 +1000,34 @@ func _build_top_bar(parent: Control) -> void:
 	run_note.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	run_note.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	run_note.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.add_child(VSeparator.new())
+	source_select = OptionButton.new()
+	source_select.add_item("Recorded runs")
+	source_select.add_item("Live (this computer)")
+	source_select.tooltip_text = "Recorded MuJoCo runs, or the live link to scripts/biohand.py live on this computer"
+	source_select.item_selected.connect(func(i: int) -> void:
+		if i == 1:
+			start_live()
+		else:
+			stop_live())
+	row.add_child(source_select)
+	live_status = _muted(row, "")
+	live_status.custom_minimum_size = Vector2(160, 0)
+	live_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	live_status.mouse_filter = Control.MOUSE_FILTER_PASS
+	live_pause = Button.new()
+	live_pause.text = "Pause"
+	live_pause.toggle_mode = true
+	live_pause.visible = false
+	live_pause.tooltip_text = "Pause or resume the live simulation"
+	live_pause.toggled.connect(func(on: bool) -> void: live_client.send({"type": "pause", "paused": on}))
+	row.add_child(live_pause)
+	live_reset = Button.new()
+	live_reset.text = "Reset"
+	live_reset.visible = false
+	live_reset.tooltip_text = "Reset the live simulation to the neutral posture, all excitations 0"
+	live_reset.pressed.connect(func() -> void: live_client.send({"type": "reset"}))
+	row.add_child(live_reset)
 	var help := Button.new()
 	help.text = "Help"
 	help.tooltip_text = "Controls, colours and limits (F1)"
@@ -808,13 +1038,50 @@ func _build_top_bar(parent: Control) -> void:
 func _build_left_panel(parent: Control) -> void:
 	left_panel = PanelContainer.new()
 	parent.add_child(left_panel)
-	var v := _vbox(left_panel, 6)
+	var tabs := TabContainer.new()
+	tabs.name = "Workspaces"
+	tabs.clip_tabs = true
+	left_panel.add_child(tabs)
+	var v := _vbox(tabs, 6)
+	v.name = "View"
+	workspaces = load("res://scripts/workspaces.gd").new()
+	workspaces.call("build", self, tabs)
 	_section(v, "LAYERS")
 	layer_bones = _check(v, "Bones", true, "Bone meshes", func(_on: bool) -> void:
 		_apply_layers())
-	layer_muscles = _check(v, "Muscle paths", true, "Lines coloured by activation", func(_on: bool) -> void:
+	layer_muscles = _check(v, "Muscle paths", true, "Muscle paths computed by MuJoCo, coloured by activation", func(_on: bool) -> void:
 		if not frames.is_empty():
 			_draw_muscles(frames[frame_index]))
+	layer_tubes = _check(v, "  as tubes", true,
+		"Tubes around the computed paths. Thickness shows relative peak force (radius grows with the square root " \
+		+ "of peak force); it is not the muscle's anatomical size or shape.", func(_on: bool) -> void:
+		if not frames.is_empty():
+			_draw_muscles(frames[frame_index]))
+	layer_shapes = _check(v, "  as anatomical shapes (illustrative)", shapes_available,
+		"Muscle bellies from BodyParts3D (DBCLS, CC BY 4.0), one other body, fitted to this skeleton; tendons drawn on " \
+		+ "the computed paths. The belly shortens and widens with the computed path length. Illustrative only: the " \
+		+ "model does not compute muscle shape.", func(_on: bool) -> void:
+		if not frames.is_empty():
+			_draw_muscles(frames[frame_index]))
+	layer_natural = _check(v, "  in natural colours", true,
+		"Muscle red, tendon ivory and fibre streaks are display conventions, not measurements. Off: the bellies show " \
+		+ "the computed activation.", func(_on: bool) -> void:
+		if not frames.is_empty():
+			_draw_muscles(frames[frame_index]))
+	layer_natural.disabled = not shapes_available
+	layer_shapes.disabled = not shapes_available
+	if not shapes_available:
+		layer_shapes.tooltip_text = "Not built on this computer: run notebooks/N2_anatomical_meshes_colab.ipynb, " \
+			+ "then scripts/n2_fit_meshes.py"
+	layer_nerves = _check(v, "Nerves (illustrative)", nerves_available,
+		"Z-Anatomy nerves (CC BY-SA 4.0, derived from BodyParts3D) from one other body, fitted to this skeleton and " \
+		+ "carried by its bones. Illustrative only: the model has no nerves.", func(_on: bool) -> void:
+		if not frames.is_empty():
+			_draw_muscles(frames[frame_index]))
+	layer_nerves.disabled = not nerves_available
+	if not nerves_available:
+		layer_nerves.tooltip_text = "Not built on this computer: run notebooks/N2_anatomical_meshes_colab.ipynb, " \
+			+ "then scripts/n2_fit_nerves.py"
 	layer_tips = _check(v, "Fingertip markers", true, "Fingertip sites from telemetry", func(on: bool) -> void:
 		for k in tip_markers:
 			(tip_markers[k] as MeshInstance3D).visible = on)
@@ -935,9 +1202,17 @@ func _build_view_area(parent: Control) -> void:
 		var view: String = item[1]
 		b.pressed.connect(func() -> void: set_view(view))
 		top.add_child(b)
+	whole_button = Button.new()
+	whole_button.text = "Forearm"
+	whole_button.toggle_mode = true
+	whole_button.tooltip_text = "Frame the forearm too, where most muscle bellies lie (4)"
+	whole_button.toggled.connect(func(on: bool) -> void:
+		whole_view = on
+		fit_view())
+	top.add_child(whole_button)
 	var fit := Button.new()
 	fit.text = "Fit"
-	fit.tooltip_text = "Frame the hand (F)"
+	fit.tooltip_text = "Frame the hand, or the forearm and hand (F)"
 	fit.pressed.connect(fit_view)
 	top.add_child(fit)
 
@@ -965,6 +1240,7 @@ func _build_view_area(parent: Control) -> void:
 	overlay.add_child(grow)
 
 	var legend := _chip(overlay)
+	activation_legend = legend
 	legend.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var lr := HBoxContainer.new()
 	lr.add_theme_constant_override("separation", 8)
@@ -1046,7 +1322,7 @@ func _build_timeline(parent: Control) -> void:
 		apply_frame(int(v2)))
 	transport.add_child(time_slider)
 	time_label = Label.new()
-	time_label.custom_minimum_size = Vector2(190, 0)
+	time_label.custom_minimum_size = Vector2(215, 0)
 	time_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	time_label.clip_text = true
 	transport.add_child(time_label)
@@ -1065,11 +1341,17 @@ func _build_timeline(parent: Control) -> void:
 		joint_select.set_item_metadata(joint_select.item_count - 1, j["name"])
 	joint_select.item_selected.connect(func(_i: int) -> void: _refresh_plot())
 	plot_row.add_child(joint_select)
+	band_toggle = CheckBox.new()
+	band_toggle.text = "Uncertainty"
+	band_toggle.button_pressed = true
+	band_toggle.tooltip_text = "Shows where 90 % of repeated runs lie when parameters with a published spread vary.\nEverything else is fixed, so a narrow band does not mean the curve is right."
+	band_toggle.toggled.connect(func(_on: bool) -> void: _refresh_plot())
+	plot_row.add_child(band_toggle)
 	var legend := _muted(plot_row, "Dashed: joint limits")
 	legend.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	plot = Control.new()
 	plot.set_script(load("res://scripts/joint_plot.gd"))
-	plot.custom_minimum_size = Vector2(200, 130)
+	plot.custom_minimum_size = Vector2(200, 144)
 	plot.tooltip_text = "Click or drag to move through time"
 	plot.connect("seek_requested", seek_time)
 	v.add_child(plot)
@@ -1242,28 +1524,135 @@ func _build_help(root: Control) -> void:
 	text.custom_minimum_size = Vector2(620, 430)
 	text.text = """[b]View[/b]
 Left- or right-drag: rotate.  Middle-drag: pan.  Wheel: zoom.  Click a bone: select it.
-1, 2, 3: dorsal, palmar, radial view.  F: frame the hand.  Esc: clear the selection.
+1, 2, 3: dorsal, palmar, radial view.  4: frame the forearm too.  F: frame again.  Esc: clear the selection.
 
 [b]Playback[/b]
 Space: play or pause.  Left, Right: one frame.  Home, End: first or last frame.
 Click or drag on the plot to move through time.
+Shaded band in the plot: 90 %% of repeated runs, with stiffness and strength varied as published between people.
+Geometry, muscle curves and the task's input stay fixed, so a narrow band does not mean the curve is right.
 
 [b]Text size[/b]
 Ctrl and +, Ctrl and -, Ctrl and 0.
 
+[b]Live mode and workspaces[/b]
+Start the server on this computer: scripts/biohand.py live. Then choose "Live" in the top bar.
+Muscles tab: set excitations. Neural tab: the wrist controller, delay, reflex and motor-unit pool.
+Anatomy tab: muscles and nerves from the catalog (Gray 1918). Choosing a nerve highlights its muscles and, if built, its shapes.
+
 [b]Reading the view[/b]
-Muscle lines run from blue (no activation) to orange (full activation). A selected muscle turns white.
+Muscle paths and tubes run from blue (no activation) to orange (full activation). A selected muscle turns white.
+Each tube follows the path MuJoCo computes. Its thickness shows relative peak force, not the muscle's real size or shape.
+Anatomical shapes and nerves (if built) come from one other body and are fitted to this skeleton: illustrative only.
+Their natural colours and fibre streaks are display conventions. Turn "in natural colours" off to see activation on the shapes.
+The model computes no muscle shape and has no nerves: tendons follow the computed paths, nerves are carried by the bones.
+Muscles highlighted from the Anatomy tab turn green.
 A bone in a lumped unit moves with the whole wrist and palm block: selecting it highlights the block.
 A question mark after a muscle name means its anatomical name is unverified.
 
 [b]Limits of this model[/b]
 %s
-All motion comes from recorded MuJoCo runs. This viewer plays them back and runs no physics.
+All motion comes from MuJoCo: recorded runs, or the live server on this computer. This viewer runs no physics.
 Forces are model estimates, and most have no measured validation. See docs/LIMITATIONS.md.
 
 [b]Licence[/b]
 %s""" % [str(inventory.get("disclaimer", "")), str(inventory.get("licence_notice", ""))]
 	v.add_child(text)
+
+
+# ---------------- live link (M6) ----------------
+func start_live(url: String = "ws://127.0.0.1:8765") -> bool:
+	set_playing(false)
+	live_mode = true
+	live_history.clear()
+	frames = []
+	run_select.disabled = true
+	live_pause.visible = true
+	live_reset.visible = true
+	empty_card.visible = false
+	if source_select.selected != 1:
+		source_select.select(1)
+	return live_client.call("connect_to", url)
+
+
+func stop_live() -> void:
+	live_client.call("close")
+	live_mode = false
+	live_history.clear()
+	live_msg = {}
+	lesioned.clear()
+	lesion_target = ""
+	run_select.disabled = false
+	live_pause.visible = false
+	live_reset.visible = false
+	show_live_status("", false)
+	if source_select.selected != 0:
+		source_select.select(0)
+	if not run_ids.is_empty():
+		load_run(current_run if current_run != "" else run_ids[0])
+
+
+func _on_live_hello(msg: Dictionary) -> void:
+	run_meta = msg.get("metadata", {})
+	_build_fixtures()
+	run_note.text = "Live MuJoCo simulation on this computer (protocol %d)" % int(msg.get("protocol", 0))
+	workspaces.call("on_hello", msg)
+
+
+func _on_live_frame(msg: Dictionary) -> void:
+	if not live_mode:
+		return
+	if str(msg.get("mode", "")) != str(live_msg.get("mode", "")):
+		live_history.clear()            # the two modes run separate simulations with separate clocks
+	live_msg = msg
+	var f: Dictionary = msg["frame"]
+	var last_t: float = float(live_history[live_history.size() - 1]["time_s"]) if not live_history.is_empty() else -1.0
+	if float(f["time_s"]) < last_t:
+		live_history.clear()            # reset: simulated time started again
+	if live_history.is_empty() or float(f["time_s"]) > last_t:
+		live_history.append(f)
+	else:
+		live_history[live_history.size() - 1] = f   # paused: no new simulated state, nothing to add
+	if live_history.size() > LIVE_HISTORY:
+		live_history.pop_front()
+	frames = live_history
+	time_slider.max_value = max(0, frames.size() - 1)
+	apply_frame(frames.size() - 1)
+	if int(live_client.get("frames_received")) % 10 == 0:
+		_refresh_plot()
+	workspaces.call("on_frame", msg)
+
+
+func _on_live_reply(msg: Dictionary) -> void:
+	workspaces.call("on_reply", msg)
+	if msg.get("type") == "ack":
+		show_live_status("OK: %s" % str(msg.get("command", "")), false)
+
+
+func show_live_status(text: String, warn: bool) -> void:
+	live_status.text = text
+	live_status.tooltip_text = text
+	live_status.add_theme_color_override("font_color", UiTheme.WARN if warn else UiTheme.TEXT_MUTED)
+
+
+func set_highlight(actuators: Array, label: String, nerve: String = "") -> void:
+	## Anatomy explorer: highlight a set of muscle paths (e.g. those a nerve supplies), and that nerve's shapes.
+	highlighted_nerve = nerve
+	highlighted.clear()
+	for a in actuators:
+		highlighted[a] = true
+	_set_selected_muscle("")
+	if not frames.is_empty():
+		_draw_muscles(frames[frame_index])
+	if label == "":
+		info_pinned = false
+		_refresh_inspector()
+
+
+func show_text(title: String, bbcode: String) -> void:
+	info_title.text = title
+	info_label.text = bbcode
+	info_pinned = true
 
 
 # ---------------- small builders ----------------
@@ -1352,6 +1741,7 @@ func _refresh_plot() -> void:
 	if not (is_equal_approx(float(env[0]), float(r[0])) and is_equal_approx(float(env[1]), float(r[1]))):
 		envelope = Vector2(env[0], env[1])
 	plot.call("set_series", t, v, Vector2(r[0], r[1]), envelope)
+	_refresh_band(jn)
 	plot.call("set_cursor", frames[frame_index]["time_s"])
 
 

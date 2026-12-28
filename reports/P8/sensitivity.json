@@ -3,551 +3,721 @@
   "metric": "flexion_fraction_final",
   "rows": {
    "baseline": {
-    "metric_value": 1.0036,
+    "metric_value": 1.0018,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.18
+    "time_to_half_MCP_flexion_s": 0.1
    },
    "F_max x0.8": {
-    "metric_value": 1.0029,
+    "metric_value": 1.0015,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.2
+    "time_to_half_MCP_flexion_s": 0.1
    },
    "F_max x1.2": {
-    "metric_value": 1.0043,
+    "metric_value": 1.0022,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.18
+    "time_to_half_MCP_flexion_s": 0.08
    },
    "joint damping x0.5": {
-    "metric_value": 1.0036,
+    "metric_value": 1.0018,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.16
+    "time_to_half_MCP_flexion_s": 0.08
    },
    "joint damping x2": {
-    "metric_value": 1.0036,
+    "metric_value": 1.0018,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.22
+    "time_to_half_MCP_flexion_s": 0.1
    },
    "hand inertia x0.1": {
-    "metric_value": 1.0063,
+    "metric_value": 1.0022,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.18
+    "time_to_half_MCP_flexion_s": 0.08
    },
    "hand inertia x10": {
     "metric_value": 1.0009,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.22
+    "time_to_half_MCP_flexion_s": 0.1
    },
    "limit timeconst upstream 0.02 s": {
-    "metric_value": 1.0763,
+    "metric_value": 1.1024,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.18
+    "time_to_half_MCP_flexion_s": 0.1
    },
    "contact timeconst 0.01 s": {
-    "metric_value": 1.0036,
+    "metric_value": 1.0018,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.18
+    "time_to_half_MCP_flexion_s": 0.1
+   },
+   "timestep 0.00025 s": {
+    "metric_value": 1.0018,
+    "passed": true,
+    "finite": true,
+    "warnings": {},
+    "time_to_half_MCP_flexion_s": 0.1
    },
    "timestep 0.001 s": {
-    "metric_value": 1.0036,
+    "metric_value": 1.0018,
     "passed": true,
     "finite": true,
     "warnings": {},
-    "time_to_half_MCP_flexion_s": 0.18
+    "time_to_half_MCP_flexion_s": 0.1
+   },
+   "MuJoCo default friction (pyramidal, impratio 1)": {
+    "metric_value": 1.0018,
+    "passed": true,
+    "finite": true,
+    "warnings": {},
+    "time_to_half_MCP_flexion_s": 0.1
+   },
+   "less friction creep (elliptic, impratio 100)": {
+    "metric_value": 1.0018,
+    "passed": true,
+    "finite": true,
+    "warnings": {},
+    "time_to_half_MCP_flexion_s": 0.1
    }
   },
   "verdict_changes": [],
-  "max_abs_change": 0.0727
+  "max_abs_change": 0.1006
  },
  "hand_opening": {
   "metric": "flexion_fraction_final",
   "rows": {
    "baseline": {
-    "metric_value": -0.0007,
+    "metric_value": -0.0004,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x0.8": {
-    "metric_value": -0.0006,
-    "passed": true,
-    "finite": true,
-    "warnings": {}
-   },
-   "F_max x1.2": {
-    "metric_value": -0.0008,
-    "passed": true,
-    "finite": true,
-    "warnings": {}
-   },
-   "joint damping x0.5": {
-    "metric_value": -0.0007,
-    "passed": true,
-    "finite": true,
-    "warnings": {}
-   },
-   "joint damping x2": {
-    "metric_value": -0.0007,
-    "passed": true,
-    "finite": true,
-    "warnings": {}
-   },
-   "hand inertia x0.1": {
-    "metric_value": -0.0012,
-    "passed": true,
-    "finite": true,
-    "warnings": {}
-   },
-   "hand inertia x10": {
     "metric_value": -0.0003,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
+   "F_max x1.2": {
+    "metric_value": -0.0005,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "joint damping x0.5": {
+    "metric_value": -0.0004,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "joint damping x2": {
+    "metric_value": -0.0004,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "hand inertia x0.1": {
+    "metric_value": -0.0004,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "hand inertia x10": {
+    "metric_value": -0.0002,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
    "limit timeconst upstream 0.02 s": {
-    "metric_value": -0.0175,
+    "metric_value": -0.0371,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "contact timeconst 0.01 s": {
-    "metric_value": -0.0007,
+    "metric_value": -0.0004,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "timestep 0.00025 s": {
+    "metric_value": -0.0004,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "timestep 0.001 s": {
-    "metric_value": -0.0007,
+    "metric_value": -0.0004,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "MuJoCo default friction (pyramidal, impratio 1)": {
+    "metric_value": -0.0004,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "less friction creep (elliptic, impratio 100)": {
+    "metric_value": -0.0004,
     "passed": true,
     "finite": true,
     "warnings": {}
    }
   },
   "verdict_changes": [],
-  "max_abs_change": 0.0168
+  "max_abs_change": 0.0367
  },
  "thumb_opposition": {
   "metric": "thumb_index_min_distance_ratio",
   "rows": {
    "baseline": {
-    "metric_value": 0.5541,
+    "metric_value": 0.1979,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x0.8": {
-    "metric_value": 0.5518,
+    "metric_value": 0.2051,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x1.2": {
-    "metric_value": 0.5543,
+    "metric_value": 0.1996,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x0.5": {
-    "metric_value": 0.5578,
+    "metric_value": 0.1571,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x2": {
-    "metric_value": 0.5502,
+    "metric_value": 0.2544,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x0.1": {
-    "metric_value": 0.5511,
+    "metric_value": 0.1999,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x10": {
-    "metric_value": 0.5594,
+    "metric_value": 0.1798,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "limit timeconst upstream 0.02 s": {
-    "metric_value": 0.5578,
+    "metric_value": 0.1978,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "contact timeconst 0.01 s": {
-    "metric_value": 0.5541,
+    "metric_value": 0.1979,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "timestep 0.00025 s": {
+    "metric_value": 0.1985,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "timestep 0.001 s": {
-    "metric_value": 0.5538,
+    "metric_value": 0.1967,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "MuJoCo default friction (pyramidal, impratio 1)": {
+    "metric_value": 0.1979,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "less friction creep (elliptic, impratio 100)": {
+    "metric_value": 0.1979,
     "passed": true,
     "finite": true,
     "warnings": {}
    }
   },
   "verdict_changes": [],
-  "max_abs_change": 0.0053
+  "max_abs_change": 0.0565
  },
  "wrist_flexion_extension": {
   "metric": "flexion_max_phase1",
   "rows": {
    "baseline": {
-    "metric_value": 1.1142,
+    "metric_value": 1.11513,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x0.8": {
-    "metric_value": 1.10548,
+    "metric_value": 1.10676,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x1.2": {
-    "metric_value": 1.11948,
+    "metric_value": 1.12022,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x0.5": {
-    "metric_value": 1.11419,
+    "metric_value": 1.1156,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x2": {
-    "metric_value": 1.11418,
+    "metric_value": 1.11508,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x0.1": {
-    "metric_value": 1.1142,
+    "metric_value": 1.11512,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x10": {
-    "metric_value": 1.1601,
+    "metric_value": 1.1434,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "limit timeconst upstream 0.02 s": {
-    "metric_value": 1.1142,
+    "metric_value": 1.11513,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "contact timeconst 0.01 s": {
-    "metric_value": 1.1142,
+    "metric_value": 1.11513,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "timestep 0.00025 s": {
+    "metric_value": 1.11513,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "timestep 0.001 s": {
-    "metric_value": 1.1142,
+    "metric_value": 1.11513,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "MuJoCo default friction (pyramidal, impratio 1)": {
+    "metric_value": 1.11513,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "less friction creep (elliptic, impratio 100)": {
+    "metric_value": 1.11513,
     "passed": true,
     "finite": true,
     "warnings": {}
    }
   },
   "verdict_changes": [],
-  "max_abs_change": 0.0459
+  "max_abs_change": 0.0283
  },
  "wrist_deviation": {
   "metric": "deviation_min_phase2",
   "rows": {
    "baseline": {
-    "metric_value": -0.38049,
+    "metric_value": -0.37306,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x0.8": {
-    "metric_value": -0.38521,
+    "metric_value": -0.37703,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x1.2": {
-    "metric_value": -0.37519,
+    "metric_value": -0.36847,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x0.5": {
-    "metric_value": -0.38452,
+    "metric_value": -0.37647,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x2": {
-    "metric_value": -0.37947,
+    "metric_value": -0.37265,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x0.1": {
-    "metric_value": -0.37868,
+    "metric_value": -0.3725,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x10": {
-    "metric_value": -0.41694,
+    "metric_value": -0.38972,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "limit timeconst upstream 0.02 s": {
-    "metric_value": -0.38311,
+    "metric_value": -0.3762,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "contact timeconst 0.01 s": {
-    "metric_value": -0.38049,
+    "metric_value": -0.37306,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "timestep 0.00025 s": {
+    "metric_value": -0.37301,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "timestep 0.001 s": {
-    "metric_value": -0.37999,
+    "metric_value": -0.37344,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "MuJoCo default friction (pyramidal, impratio 1)": {
+    "metric_value": -0.37306,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "less friction creep (elliptic, impratio 100)": {
+    "metric_value": -0.37306,
     "passed": true,
     "finite": true,
     "warnings": {}
    }
   },
   "verdict_changes": [],
-  "max_abs_change": 0.0364
+  "max_abs_change": 0.0167
  },
  "power_grip_proxy": {
   "metric": "grip_force_mean_last_0p5s",
   "rows": {
    "baseline": {
-    "metric_value": 272.7122,
+    "metric_value": 331.2229,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x0.8": {
-    "metric_value": 212.7802,
+    "metric_value": 283.1887,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x1.2": {
-    "metric_value": 347.1256,
+    "metric_value": 405.3044,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x0.5": {
-    "metric_value": 272.8898,
+    "metric_value": 331.2186,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x2": {
-    "metric_value": 267.0795,
+    "metric_value": 335.9487,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x0.1": {
-    "metric_value": 338.5837,
+    "metric_value": 314.6244,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x10": {
-    "metric_value": 244.5303,
+    "metric_value": 363.4306,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "limit timeconst upstream 0.02 s": {
-    "metric_value": 271.5605,
+    "metric_value": 340.9718,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "contact timeconst 0.01 s": {
-    "metric_value": 246.9835,
+    "metric_value": 312.8219,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "timestep 0.00025 s": {
+    "metric_value": 333.0564,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "timestep 0.001 s": {
-    "metric_value": 272.4778,
+    "metric_value": 331.0458,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "MuJoCo default friction (pyramidal, impratio 1)": {
+    "metric_value": 331.2229,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "less friction creep (elliptic, impratio 100)": {
+    "metric_value": 252.8064,
     "passed": true,
     "finite": true,
     "warnings": {}
    }
   },
   "verdict_changes": [],
-  "max_abs_change": 74.4134
+  "max_abs_change": 78.4165
  },
  "pinch": {
   "metric": "pinch_force_mean_last_0p5s",
   "rows": {
    "baseline": {
-    "metric_value": 0.7936,
+    "metric_value": 1.1079,
     "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.5,
+    "course_error_deg": 19.2
    },
    "F_max x0.8": {
-    "metric_value": 0.6401,
+    "metric_value": 1.1072,
     "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.4,
+    "course_error_deg": 18.9
    },
    "F_max x1.2": {
-    "metric_value": 0.3584,
-    "passed": false,
+    "metric_value": 1.1085,
+    "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.5,
+    "course_error_deg": 20.0
    },
    "joint damping x0.5": {
-    "metric_value": 0.4079,
-    "passed": false,
+    "metric_value": 1.1243,
+    "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.2,
+    "course_error_deg": 18.6
    },
    "joint damping x2": {
-    "metric_value": 0.6366,
+    "metric_value": 1.0462,
     "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.7,
+    "course_error_deg": 20.7
    },
    "hand inertia x0.1": {
-    "metric_value": 0.2387,
-    "passed": false,
+    "metric_value": 1.1098,
+    "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.5,
+    "course_error_deg": 19.1
    },
    "hand inertia x10": {
-    "metric_value": 0.1887,
-    "passed": false,
+    "metric_value": 1.0929,
+    "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.4,
+    "course_error_deg": 20.7
    },
    "limit timeconst upstream 0.02 s": {
-    "metric_value": 0.8069,
+    "metric_value": 1.1079,
     "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.5,
+    "course_error_deg": 19.2
    },
    "contact timeconst 0.01 s": {
-    "metric_value": 0.7936,
+    "metric_value": 1.1079,
     "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.5,
+    "course_error_deg": 19.2
+   },
+   "timestep 0.00025 s": {
+    "metric_value": 1.107,
+    "passed": true,
+    "finite": true,
+    "warnings": {},
+    "posture_error_deg": 8.5,
+    "course_error_deg": 19.1
    },
    "timestep 0.001 s": {
-    "metric_value": 0.6398,
+    "metric_value": 1.108,
     "passed": true,
     "finite": true,
-    "warnings": {}
+    "warnings": {},
+    "posture_error_deg": 8.5,
+    "course_error_deg": 19.2
+   },
+   "MuJoCo default friction (pyramidal, impratio 1)": {
+    "metric_value": 0.7234,
+    "passed": false,
+    "finite": true,
+    "warnings": {},
+    "posture_error_deg": 53.0,
+    "course_error_deg": 53.0
+   },
+   "less friction creep (elliptic, impratio 100)": {
+    "metric_value": 0.9697,
+    "passed": true,
+    "finite": true,
+    "warnings": {},
+    "posture_error_deg": 5.3,
+    "course_error_deg": 19.2
    }
   },
   "verdict_changes": [
-   "F_max x1.2",
-   "joint damping x0.5",
-   "hand inertia x0.1",
-   "hand inertia x10"
+   "MuJoCo default friction (pyramidal, impratio 1)"
   ],
-  "max_abs_change": 0.6049
+  "max_abs_change": 0.3845
  },
  "rest_neutral": {
   "metric": "final_max_abs_qvel_rad_s",
   "rows": {
    "baseline": {
-    "metric_value": 0.02618,
+    "metric_value": 0.02381,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x0.8": {
-    "metric_value": 0.02617,
+    "metric_value": 0.02381,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "F_max x1.2": {
-    "metric_value": 0.02619,
+    "metric_value": 0.02381,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x0.5": {
-    "metric_value": 0.0292,
+    "metric_value": 0.00319,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "joint damping x2": {
-    "metric_value": 0.04539,
+    "metric_value": 0.04419,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x0.1": {
-    "metric_value": 0.02621,
+    "metric_value": 0.02382,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "hand inertia x10": {
-    "metric_value": 0.0259,
+    "metric_value": 0.02367,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "limit timeconst upstream 0.02 s": {
-    "metric_value": 0.02618,
+    "metric_value": 0.02381,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "contact timeconst 0.01 s": {
-    "metric_value": 0.02618,
+    "metric_value": 0.02381,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "timestep 0.00025 s": {
+    "metric_value": 0.02381,
     "passed": true,
     "finite": true,
     "warnings": {}
    },
    "timestep 0.001 s": {
-    "metric_value": 0.02618,
+    "metric_value": 0.02381,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "MuJoCo default friction (pyramidal, impratio 1)": {
+    "metric_value": 0.02381,
+    "passed": true,
+    "finite": true,
+    "warnings": {}
+   },
+   "less friction creep (elliptic, impratio 100)": {
+    "metric_value": 0.02381,
     "passed": true,
     "finite": true,
     "warnings": {}
    }
   },
   "verdict_changes": [],
-  "max_abs_change": 0.0192
+  "max_abs_change": 0.0206
  }
 }

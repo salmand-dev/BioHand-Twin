@@ -1,0 +1,50 @@
+# N2: Z-Anatomy nerve objects (right side) shown in the viewer, and the catalog nerve and branch each belongs to.
+# Object names are exactly as in Z-Anatomy (Startup.blend in Z-Anatomy.zip, md5 3eef9e6bf91c640421663334d55031da),
+# read from the export of Colab run 2 (2026-11-17). Z-Anatomy names follow TA2 English terms.
+# nerve: data/anatomy/innervation.yaml nerve id; branch: that file's branch id when the object IS that branch,
+# otherwise null (the object is another part of the nerve: the trunk, or a branch the catalog does not list).
+# Display rule (godot_app/scripts/nerve_skin.gd): selecting a nerve highlights every object of that nerve; a lesion
+# of a nerve greys all its objects, a lesion of a branch greys only the object of that branch. Continuations
+# (e.g. proper digital nerves beyond a common digital nerve) are not traced.
+# Not shown: cutaneous nerves of the forearm (lateral, medial, posterior antebrachial cutaneous) and the brachial
+# plexus; they supply no catalog muscle.
+source: z_anatomy
+objects:
+  "Median nerve.r": {nerve: median, branch: null}
+  "Anterior interosseous nerve of forearm.r": {nerve: median, branch: median_anterior_interosseous}
+  "Muscular branches of median nerve.r": {nerve: median, branch: null}
+  "Palmar branch of median nerve.r": {nerve: median, branch: null}
+  "Common palmar digital branches of median nerve.r": {nerve: median, branch: median_common_palmar_digital}
+  "Proper palmar digital branches of median nerve.r": {nerve: median, branch: null}
+  "(Communicating branch of median nerve with ulnar nerve).r": {nerve: median, branch: null}
+  "Ulnar nerve.r": {nerve: ulnar, branch: null}
+  "Muscular branches of ulnar nerve.r": {nerve: ulnar, branch: null}
+  "Palmar branch of ulnar nerve.r": {nerve: ulnar, branch: null}
+  "Dorsal branch of ulnar nerve.r": {nerve: ulnar, branch: null}
+  "Dorsal digital branches of ulnar nerve.r": {nerve: ulnar, branch: null}
+  "Superficial branch of ulnar nerve.r": {nerve: ulnar, branch: ulnar_superficial}
+  "Deep branch of ulnar nerve.r": {nerve: ulnar, branch: ulnar_deep}
+  "Common palmar digital branches of ulnar nerve.r": {nerve: ulnar, branch: null}
+  "Proper palmar digital branches of ulnar nerve.r": {nerve: ulnar, branch: null}
+  "Radial nerve.r": {nerve: radial, branch: null}
+  "Muscular branches of radial nerve.r": {nerve: radial, branch: null}
+  "Deep branch of radial nerve.r": {nerve: radial, branch: radial_deep}
+  "Posterior interosseous nerve of forearm.r": {nerve: radial, branch: radial_posterior_interosseous}
+  "Superficial branch of radial nerve.r": {nerve: radial, branch: radial_superficial}
+  "Dorsal digital branches of radial nerve.r": {nerve: radial, branch: null}
+# Z-Anatomy bones used to place the nerves on the model (same registration as the BodyParts3D muscles)
+bones:
+  "Radius.r": radius_r
+  "Ulna.r": ulna_r
+  "Scaphoid bone.r": scaphoid_r
+  "Lunate bone.r": lunate_r
+  "Triquetrum bone.r": triquetrum_r
+  "Pisiform bone.r": pisiform_r
+  "Trapezium bone.r": trapezium_r
+  "Trapezoid bone.r": trapezoid_r
+  "Capitate bone.r": capitate_r
+  "Hamate bone.r": hamate_r
+  "Second metacarpal bone.r": secondmc_r
+  "Third metacarpal bone.r": thirdmc_r
+  "Fourth metacarpal bone.r": fourthmc_r
+  "Fifth metacarpal bone.r": fifthmc_r

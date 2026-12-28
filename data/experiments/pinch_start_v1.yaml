@@ -1,0 +1,32 @@
+# A gradual start of the pinch (D5). Written on 2026-12-28, before the first run with a moving target.
+study_id: pinch_start_v1
+decision: "project owner, 2026-12-28: D4 is approved; let the target move gradually, then repeat only the pinch and its bands"
+problem: >-
+  the pinch of D4 asks for the whole way at once. The index finger closes to its joint limits within 0.16 s and then opens to the
+  pinch (reports/D4/D4_REPORT.md, section 5)
+change:
+  what: the target angles of the policy move from the starting posture to the pinch posture; before, they jumped
+  shape: "start + (end - start) * (10 x^3 - 15 x^4 + 6 x^5), x = time / arrival time, from 0 to 1"
+  shape_source: data/sources/finger_grasp_trajectory.yaml
+  setting: target_reached_at_s
+  arrival_time: >-
+    a task setting, not a measured time. No free closing time was found in the literature read. 0.5 s is tried first because the
+    task starts to press at 0.5 s, so the finger arrives and then presses, and no new number is needed
+  unchanged: [gains, damping term, update period, effort weight, wanted force and its timing, contact, friction, success criteria]
+candidates_s: [0.5, 0.75, 1.0]        # all are run and reported; the first in this order that meets every rule is used
+rules:
+  1_task: the task meets its unchanged criteria, is numerically healthy, and two runs are identical
+  2_course: "at every recorded moment each target joint is within 20 degrees of its moving target (the posture limit of the task)"
+  3_step: >-
+    the verdict is the same at 0.25 ms, and until the first contact no joint angle differs by more than 2 degrees (the limit of D4)
+  4_varied: >-
+    of the first 100 draws of data/experiments/uncertainty_v2.yaml at least as many meet the task's criteria as with the pinch of D4
+course_limit_rad: 0.35
+step_limit_deg: 2.0
+draws: 100
+if_none_meets_the_rules: the pinch stays as it is, and the result is reported
+after_adoption: >-
+  repeat for the pinch only: P5, P6, P8 sensitivity, the playback run, and all 400 runs of the uncertainty bands with the rules of
+  uncertainty_v2.yaml unchanged. The share of the 400 runs that also keep rule 2 is reported; it does not count for the verdict
+frozen: the pinch of D4 is kept in data/experiments/archive/d4/pinch.yaml. The D4 report and its evidence are not rewritten
+not_a_claim: the curve makes the start smooth. It does not make the pinch a measured or validated movement

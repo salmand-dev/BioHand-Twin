@@ -7,35 +7,37 @@ All joints are hinges. Values are stored in radians; degrees are for display onl
 
 Positive direction is *derived from the model* (kinematic perturbation and muscle moment-arm signs, both verified by `tests/test_p2_anatomy.py`), at qpos0 only. Hinge rotation sense is constant over the range; muscle moment-arm signs over the range are P4.
 
-**BioHand range** is the range of the BioHand reference model = upstream + patches wrist_rom_v1, muscle_fixes_v1, limit_stiffness_v1, thumb_intrinsics_v1, passive_stiffness_v1 (`data/patches/`). Upstream files are never modified.
+**BioHand range** is the range of the BioHand reference model = upstream + patches wrist_rom_v1, muscle_fixes_v1, limit_stiffness_v1, thumb_intrinsics_v1, passive_stiffness_v1, hypothenar_v1, finger_dynamics_v2, finger_timestep_v1 (`data/patches/`). Upstream files are never modified.
 
-| # | Joint | Canonical name | Body (rigid segment) | + direction | Upstream range (deg) | Upstream range provenance | BioHand range (deg) | Damping N·m·s/rad |
-|---|---|---|---|---|---|---|---|---|
-| 0 | `pro_sup_r` | forearm pronation-supination | `radius_r` (`radius_r`) | pronation | -90.0 … 90.0 | inherited (2nd-Hand) | -90.0 … 90.0 | 0.5 |
-| 1 | `deviation_r` | wrist radial-ulnar deviation | `lunate_r` (`lunate_r`) | radial deviation | -10.0 … 25.0 | inherited (2nd-Hand) — but sign **inverted** vs MoBL (gap T10) | **-25.0 … 10.0** (patched) | 0.25 |
-| 2 | `flexion_r` | wrist flexion-extension | `lunate_r` (`lunate_r`) | flexion (palmar) | -45.0 … 45.0 | **modified** (2nd-Hand: -70.0…70.0) | **-70.0 … 70.0** (patched) | 0.25 |
-| 3 | `cmc_flexion_r` | thumb carpometacarpal flexion-extension (MoBL axis) | `firstmc_r` (`firstmc_r`) | extension (MoBL convention) ⚠ muscle-only | -44.7 … 40.1 | **modified** (2nd-Hand: -15.0…45.0) | -44.7 … 40.1 | 0.05 |
-| 4 | `cmc_abduction_r` | thumb carpometacarpal abduction-adduction (MoBL axis) | `firstmc_r` (`firstmc_r`) | abduction (MoBL convention) ⚠ muscle-only | -28.6 … 44.7 | **modified** (2nd-Hand: -25.0…25.0) | -28.6 … 44.7 | 0.05 |
-| 5 | `mp_flexion_r` | thumb metacarpophalangeal flexion-extension | `proximal_thumb_r` (`proximal_thumb_r`) | extension ⚠ muscle-only | -45.0 … 40.0 | inherited (2nd-Hand) | -45.0 … 40.0 | 0.05 |
-| 6 | `ip_flexion_r` | thumb interphalangeal flexion-extension | `distal_thumb_r` (`distal_thumb_r`) | extension ⚠ muscle-only | -75.0 … 25.0 | inherited (2nd-Hand) | -75.0 … 25.0 | 0.05 |
-| 7 | `mcp2_flexion_r` | metacarpophalangeal flexion-extension, index finger (digit II) | `2proxph_r` (`2proxph_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 8 | `mcp2_abduction_r` | metacarpophalangeal radial-ulnar deviation, index finger (digit II) | `2proxph_r` (`2proxph_r`) | radial deviation | -15.0 … 15.0 | inherited (2nd-Hand) | -15.0 … 15.0 | 0.05 |
-| 9 | `pm2_flexion_r` | proximal interphalangeal flexion-extension, index finger (digit II) | `midph2_r` (`midph2_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 10 | `md2_flexion_r` | distal interphalangeal flexion-extension, index finger (digit II) | `distph2_r` (`distph2_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 11 | `mcp3_flexion_r` | metacarpophalangeal flexion-extension, middle finger (digit III) | `3proxph_r` (`3proxph_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 12 | `mcp3_abduction_r` | metacarpophalangeal radial-ulnar deviation, middle finger (digit III) | `3proxph_r` (`3proxph_r`) | radial deviation | -15.0 … 15.0 | inherited (2nd-Hand) | -15.0 … 15.0 | 0.05 |
-| 13 | `pm3_flexion_r` | proximal interphalangeal flexion-extension, middle finger (digit III) | `midph3_r` (`midph3_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 14 | `md3_flexion_r` | distal interphalangeal flexion-extension, middle finger (digit III) | `distph3_r` (`distph3_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 15 | `mcp4_flexion_r` | metacarpophalangeal flexion-extension, ring finger (digit IV) | `4proxph_r` (`4proxph_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 16 | `mcp4_abduction_r` | metacarpophalangeal radial-ulnar deviation, ring finger (digit IV) | `4proxph_r` (`4proxph_r`) | radial deviation | -15.0 … 15.0 | inherited (2nd-Hand) | -15.0 … 15.0 | 0.05 |
-| 17 | `pm4_flexion_r` | proximal interphalangeal flexion-extension, ring finger (digit IV) | `midph4_r` (`midph4_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 18 | `md4_flexion_r` | distal interphalangeal flexion-extension, ring finger (digit IV) | `distph4_r` (`distph4_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 19 | `mcp5_flexion_r` | metacarpophalangeal flexion-extension, little finger (digit V) | `5proxph_r` (`5proxph_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 20 | `mcp5_abduction_r` | metacarpophalangeal radial-ulnar deviation, little finger (digit V) | `5proxph_r` (`5proxph_r`) | radial deviation | -15.0 … 15.0 | inherited (2nd-Hand) | -15.0 … 15.0 | 0.05 |
-| 21 | `pm5_flexion_r` | proximal interphalangeal flexion-extension, little finger (digit V) | `midph5_r` (`midph5_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
-| 22 | `md5_flexion_r` | distal interphalangeal flexion-extension, little finger (digit V) | `distph5_r` (`distph5_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 |
+| # | Joint | Canonical name | Body (rigid segment) | + direction | Upstream range (deg) | Upstream range provenance | BioHand range (deg) | Upstream damping N·m·s/rad | BioHand damping N·m·s/rad | BioHand spring N·m/rad |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | `pro_sup_r` | forearm pronation-supination | `radius_r` (`radius_r`) | pronation | -90.0 … 90.0 | inherited (2nd-Hand) | -90.0 … 90.0 | 0.5 | 0.5 | 0.213 |
+| 1 | `deviation_r` | wrist radial-ulnar deviation | `lunate_r` (`lunate_r`) | radial deviation | -10.0 … 25.0 | inherited (2nd-Hand) — but sign **inverted** vs MoBL (gap T10) | **-25.0 … 10.0** (patched) | 0.25 | 0.25 | 1.48 |
+| 2 | `flexion_r` | wrist flexion-extension | `lunate_r` (`lunate_r`) | flexion (palmar) | -45.0 … 45.0 | **modified** (2nd-Hand: -70.0…70.0) | **-70.0 … 70.0** (patched) | 0.25 | 0.25 | 0.787 |
+| 3 | `cmc_flexion_r` | thumb carpometacarpal flexion-extension (MoBL axis) | `firstmc_r` (`firstmc_r`) | extension (MoBL convention) ⚠ muscle-only | -44.7 … 40.1 | **modified** (2nd-Hand: -15.0…45.0) | -44.7 … 40.1 | 0.05 | 0.05 | 0.15 |
+| 4 | `cmc_abduction_r` | thumb carpometacarpal abduction-adduction (MoBL axis) | `firstmc_r` (`firstmc_r`) | abduction (MoBL convention) ⚠ muscle-only | -28.6 … 44.7 | **modified** (2nd-Hand: -25.0…25.0) | -28.6 … 44.7 | 0.05 | 0.05 | 0.15 |
+| 5 | `mp_flexion_r` | thumb metacarpophalangeal flexion-extension | `proximal_thumb_r` (`proximal_thumb_r`) | extension ⚠ muscle-only | -45.0 … 40.0 | inherited (2nd-Hand) | -45.0 … 40.0 | 0.05 | 0.05 | 0.1 |
+| 6 | `ip_flexion_r` | thumb interphalangeal flexion-extension | `distal_thumb_r` (`distal_thumb_r`) | extension ⚠ muscle-only | -75.0 … 25.0 | inherited (2nd-Hand) | -75.0 … 25.0 | 0.05 | 0.05 | 0.05 |
+| 7 | `mcp2_flexion_r` | metacarpophalangeal flexion-extension, index finger (digit II) | `2proxph_r` (`2proxph_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 0.00103 | 0.0366 |
+| 8 | `mcp2_abduction_r` | metacarpophalangeal radial-ulnar deviation, index finger (digit II) | `2proxph_r` (`2proxph_r`) | radial deviation | -15.0 … 15.0 | inherited (2nd-Hand) | -15.0 … 15.0 | 0.05 | 0.00295 | 0.115 |
+| 9 | `pm2_flexion_r` | proximal interphalangeal flexion-extension, index finger (digit II) | `midph2_r` (`midph2_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 0.000394 | 0.0144 |
+| 10 | `md2_flexion_r` | distal interphalangeal flexion-extension, index finger (digit II) | `distph2_r` (`distph2_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 8e-05 | 0.0029 |
+| 11 | `mcp3_flexion_r` | metacarpophalangeal flexion-extension, middle finger (digit III) | `3proxph_r` (`3proxph_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 0.0012 | 0.0383 |
+| 12 | `mcp3_abduction_r` | metacarpophalangeal radial-ulnar deviation, middle finger (digit III) | `3proxph_r` (`3proxph_r`) | radial deviation | -15.0 … 15.0 | inherited (2nd-Hand) | -15.0 … 15.0 | 0.05 | 0.00356 | 0.122 |
+| 13 | `pm3_flexion_r` | proximal interphalangeal flexion-extension, middle finger (digit III) | `midph3_r` (`midph3_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 0.000524 | 0.0178 |
+| 14 | `md3_flexion_r` | distal interphalangeal flexion-extension, middle finger (digit III) | `distph3_r` (`distph3_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 8.63e-05 | 0.00309 |
+| 15 | `mcp4_flexion_r` | metacarpophalangeal flexion-extension, ring finger (digit IV) | `4proxph_r` (`4proxph_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 0.000815 | 0.0261 |
+| 16 | `mcp4_abduction_r` | metacarpophalangeal radial-ulnar deviation, ring finger (digit IV) | `4proxph_r` (`4proxph_r`) | radial deviation | -15.0 … 15.0 | inherited (2nd-Hand) | -15.0 … 15.0 | 0.05 | 0.00254 | 0.0997 |
+| 17 | `pm4_flexion_r` | proximal interphalangeal flexion-extension, ring finger (digit IV) | `midph4_r` (`midph4_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 0.000373 | 0.013 |
+| 18 | `md4_flexion_r` | distal interphalangeal flexion-extension, ring finger (digit IV) | `distph4_r` (`distph4_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 7.22e-05 | 0.00281 |
+| 19 | `mcp5_flexion_r` | metacarpophalangeal flexion-extension, little finger (digit V) | `5proxph_r` (`5proxph_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 0.000408 | 0.0127 |
+| 20 | `mcp5_abduction_r` | metacarpophalangeal radial-ulnar deviation, little finger (digit V) | `5proxph_r` (`5proxph_r`) | radial deviation | -15.0 … 15.0 | inherited (2nd-Hand) | -15.0 … 15.0 | 0.05 | 0.00103 | 0.0369 |
+| 21 | `pm5_flexion_r` | proximal interphalangeal flexion-extension, little finger (digit V) | `midph5_r` (`midph5_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 0.000126 | 0.00497 |
+| 22 | `md5_flexion_r` | distal interphalangeal flexion-extension, little finger (digit V) | `distph5_r` (`distph5_r`) | flexion | 0.0 … 90.0 | inherited (2nd-Hand) | 0.0 … 90.0 | 0.05 | 4.36e-05 | 0.00175 |
 
-All joints: stiffness 0, armature 1e-4 kg·m², frictionloss 0 (upstream values).
+Upstream, all joints: stiffness 0, armature 1e-4 kg·m², frictionloss 0.
+
+BioHand: step 0.5 ms; armature 1e-06 kg·m² for the 16 finger joints (digits II–V), 1e-4 kg·m² for the others. Springs and damping of the finger joints are means of 23 people (`data/sources/finger_passive_dynamics.yaml`). Springs of the wrist and forearm are measured, those of the thumb assumed (`data/sources/passive_joint_stiffness.yaml`). Damping outside the fingers is inherited, without a source.
 
 ## Notes per joint
 

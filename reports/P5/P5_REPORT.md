@@ -1,5 +1,7 @@
 # P5 — Dynamics and Functional Tasks: Report
 
+> **Note, 2026-12-26:** This report describes reference model v1 (six patches, 2 ms steps) and is left as it was written. Reference model v2 is described in `reports/D4/D4_REPORT.md`. `p5_tasks_summary.json` and `tasks/` now hold the runs of model v2: all 8 tasks pass, `pinch` with a new controller and friction setting, and since 2026-12-28 with a gradual start (`reports/D5/D5_REPORT.md`).
+
 - Date: 2026-10-31
 - Model: BioHand reference model = MyoHand fragment (MyoSim `93b0ca8f`) + `wrist_rom_v1` + `muscle_fixes_v1` + `limit_stiffness_v1`
 - Solver settings (upstream, unchanged): timestep 0.002 s; Euler integrator; Newton solver; 100 iterations

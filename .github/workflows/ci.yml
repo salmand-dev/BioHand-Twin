@@ -33,6 +33,6 @@ jobs:
       - name: Lint and types
         run: |
           python -m ruff check . --exclude third_party
-          python -m mypy simulation biomechanics --ignore-missing-imports
+          python -m mypy simulation biomechanics neuromuscular realdata livelink --ignore-missing-imports
       - name: Same results twice
         run: python scripts/p6_reproducibility.py

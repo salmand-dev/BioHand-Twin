@@ -1,11 +1,15 @@
 # Fixes Report: failed criteria and untested items
 
+> **Note, 2026-12-26:** This report describes reference model v1 (six patches, 2 ms steps) and is left as it was written. Reference model v2 is described in `reports/D4/D4_REPORT.md`. Its pinch and grip studies still run on model v1.
+
 - Date: 2026-11-01. Requested by the project owner after the P9 report.
 - Reference model is now MyoHand fragment + `wrist_rom_v1`, `muscle_fixes_v1`, `limit_stiffness_v1`, `thumb_intrinsics_v1`, `passive_stiffness_v1`.
 - Optional, not in the reference model: `moment_arm_calibration_v1`.
 - Evidence: `reports/fixes/*.json`, `reports/fixes/viewer_pinch_manual.jpg`, `reports/P7/viewer_pinch.png`, `reports/P9/test_run_output.txt`.
 
 This report states what changed and what the evidence supports. **No clinical validity is claimed.**
+
+> **Added on 2026-12-26 (D3):** `pinch` now has a posture criterion as well, and does not meet it. "Pass" for `pinch` in this report means its force criteria only. See `reports/D3/D3_REPORT.md`.
 
 ## 1. Correction of an earlier conclusion
 
@@ -106,12 +110,12 @@ Moving tendon paths until they match Garland et al. and then counting that as ag
 | Baseline, settled (8 s) | 272.34 N |
 | Hand inertia x0.1 / x10, settled | 340.03 / 244.1 N |
 | Inertia effect after settling | 95.93 N, so it is **not** a transient |
-| Same, absolute contact parameters | 4.67-10.93 N |
+| Same, much stiffer contact settings | 4.67-10.93 N |
 | Activation 0.25 / 0.5 / 0.75 / 1.0 | 127.22 / 272.32 / 486.52 / 658.41 N |
 | F_max x0.8 / x1.2 | 212.27 / 347.89 N |
 | Measured grip (Park 1998) | 266.7 N women, 467.8 N men |
 
-- **Cause found:** MuJoCo's default contact softness scales with effective mass. With absolute contact parameters, the inertia effect falls by about 90 %. The dependence is numerical, not physiological. The default contact settings were left as they are, because no measured contact stiffness was retrieved.
+- **Cause found:** MuJoCo's default contact softness scales with effective mass. With much stiffer contact settings, the inertia effect falls by about 90 %. The dependence is numerical, not physiological. *Corrected on 2026-12-26 (D2):* these settings were called "absolute" here, but their stiffness also follows the mass; they are only stiffer. The default contact settings were left as they are, because no measured contact stiffness was retrieved.
 - **The measured values are not comparable:** the output is a sum of contact normal forces on a fixed 40 mm cylinder; a dynamometer reads a single handle force. Full activation gives 658.41 N, above the male mean, which is another reason not to read this as grip strength. **Grip force remains unvalidated.**
 
 ## 6. Viewer: first real use

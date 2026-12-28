@@ -1,5 +1,7 @@
 # P4 — Muscle–Tendon Actuator Integration: Report
 
+> **Note, 2026-12-26:** Computed again with reference model v2 (`reports/D4/D4_REPORT.md`). Moment arms and forces are the same. Three parts of the evidence changed: the activation times, which are now read in finer steps (10 ms and 28.5 ms); the size of the motions when one muscle acts alone; and the ablation amounts. All 45 muscles still move their primary joint as expected. New: `FDP4_r` alone now tilts the ring finger to the other side at the MCP joint than its moment arm at rest predicts.
+
 - Date: 2026-10-31
 - Model: BioHand reference model = MyoHand fragment (MyoSim `93b0ca8f`) + patch `wrist_rom_v1`
 - Toolchain: MuJoCo 3.17.0, Python 3.11.4

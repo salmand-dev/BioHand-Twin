@@ -8,10 +8,13 @@
    "muscle_fixes_v1",
    "limit_stiffness_v1",
    "thumb_intrinsics_v1",
-   "passive_stiffness_v1"
+   "passive_stiffness_v1",
+   "hypothenar_v1",
+   "finger_dynamics_v2",
+   "finger_timestep_v1"
   ],
   "fixtures": [],
-  "timestep_s": 0.002,
+  "timestep_s": 0.0005,
   "solver": 2,
   "integrator": 0,
   "iterations": 100,
@@ -19,11 +22,11 @@
  },
  "metrics": {
   "finite": true,
-  "max_limit_violation_rad": 8e-05,
-  "max_kinetic_energy_J": 0.000583,
+  "max_limit_violation_rad": 0.00024,
+  "max_kinetic_energy_J": 0.003619,
   "warnings": {},
   "fraction_samples_outside_muscle_validity_envelope": 0.0,
-  "final_max_abs_qvel_rad_s": 0.02618,
+  "final_max_abs_qvel_rad_s": 0.02381,
   "hand_bodies_in_contact": []
  },
  "success": {
@@ -34,7 +37,7 @@
     "metric": "final_max_abs_qvel_rad_s",
     "op": "<",
     "value": 0.05,
-    "observed": 0.02618,
+    "observed": 0.02381,
     "passed": true
    }
   ]
@@ -42,23 +45,23 @@
  "deterministic_repeat": true,
  "timestep_sensitivity": {
   "max_limit_violation_rad": {
-   "dt_0p002": 8e-05,
-   "dt_0p001": 5e-05,
-   "abs_diff": 3e-05
+   "dt_0p0005": 0.00024,
+   "dt_0p00025": 0.00012,
+   "abs_diff": 0.00012
   },
   "max_kinetic_energy_J": {
-   "dt_0p002": 0.000583,
-   "dt_0p001": 0.000585,
-   "abs_diff": 2e-06
+   "dt_0p0005": 0.003619,
+   "dt_0p00025": 0.003625,
+   "abs_diff": 6e-06
   },
   "fraction_samples_outside_muscle_validity_envelope": {
-   "dt_0p002": 0.0,
-   "dt_0p001": 0.0,
+   "dt_0p0005": 0.0,
+   "dt_0p00025": 0.0,
    "abs_diff": 0.0
   },
   "final_max_abs_qvel_rad_s": {
-   "dt_0p002": 0.02618,
-   "dt_0p001": 0.02618,
+   "dt_0p0005": 0.02381,
+   "dt_0p00025": 0.02381,
    "abs_diff": 0.0
   }
  },

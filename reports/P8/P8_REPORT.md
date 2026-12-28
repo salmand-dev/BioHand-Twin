@@ -1,5 +1,7 @@
 # Validation Report P8 — Moment arms, sensitivity, reproducibility, performance
 
+> **Note, 2026-12-26:** This report describes the model of its date, with 2 ms steps. `sensitivity.json`, `performance.json` and `moment_arm_validation.json` are computed again with reference model v2; the moment arms are the same, and the new sensitivity and speed are in `reports/D4/D4_REPORT.md`. The pinch rows of `sensitivity.json` were computed again on 2026-12-28 (`reports/D5/D5_REPORT.md`).
+
 - Report ID: P8-2026-11-01
 - Date: 2026-11-01
 - Git commit: none (no repository yet)

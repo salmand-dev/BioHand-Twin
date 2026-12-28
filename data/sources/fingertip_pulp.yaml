@@ -1,0 +1,23 @@
+# Values copied from the cited table. Do not edit numbers. Use: simulation/contact.py.
+sources:
+  jindrich2003:
+    citation: "Jindrich DL, Zhou Y, Becker T, Dennerlein JT (2003). Non-linear viscoelastic models predict fingertip pulp
+      force-displacement characteristics during voluntary tapping. J Biomech 36(4):497-503. Table 2, equations 1-3."
+    doi: 10.1016/S0021-9290(02)00438-4
+    url: https://stacks.cdc.gov/view/cdc/214532
+    date_retrieved: 2026-12-26
+    licence: numeric facts cited; article text not stored
+    subjects: 8 adults (4 women, 4 men, 27 to 38 years), index finger tapping on a rigid force sensor
+    method: >-
+      compression = movement of the fingernail; force F = relaxation G applied to T(x) = b/m (exp(m x) - 1), with
+      G(t) = c0 + c1 exp(-v t). Forces up to about 4 N
+    agrees_with: >-
+      Pawluk and Howe 1999 (slow pressing): m 1.6 to 3.2 per mm, mean 2.1 (cited in the article). Perez-Gonzalez et al.
+      2013 (20 people, abstract only): stiffness of the fingertips rises linearly with force, as this formula implies
+conditions:   # mean and standard deviation; m per mm, b N/mm, v per s
+  relaxed_normal_speed:       {m: [2.48, 1.01], b: [0.25, 0.24], v: [243, 179], c0: [0.82, 0.23], c1: [0.18, 0.23]}
+  relaxed_high_speed:         {m: [2.46, 1.11], b: [0.24, 0.20], v: [413, 460], c0: [0.82, 0.06], c1: [0.18, 0.06]}
+  co_contracted_normal_speed: {m: [2.85, 0.95], b: [0.20, 0.20], v: [420, 774], c0: [0.81, 0.41], c1: [0.22, 0.24]}
+  co_contracted_high_speed:   {m: [2.89, 1.21], b: [0.20, 0.20], v: [569, 629], c0: [0.83, 0.31], c1: [0.19, 0.14]}
+used: relaxed_normal_speed   # the slowest and gentlest condition, closest to a held pinch
+thumb: same values as the index finger (estimate by analogy; no measurement of the thumb was found)

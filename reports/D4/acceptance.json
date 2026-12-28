@@ -1,0 +1,180 @@
+{
+ "rules": "data/experiments/reference_model_v2.yaml",
+ "decision": "project owner, 2026-12-26, after the D3 report: use the finger values, the 0.5 ms step and the new pinch, and record the runs and the N3 bands again",
+ "model_fingerprint_sha256": "4c7e788cac2ede40084b0c23c02e59e0811b98434b92e114c194f864c2064b21",
+ "1_tasks": {
+  "met": true,
+  "passed": [
+   "hand_closing",
+   "hand_opening",
+   "pinch",
+   "power_grip_proxy",
+   "rest_neutral",
+   "thumb_opposition",
+   "wrist_deviation",
+   "wrist_flexion_extension"
+  ]
+ },
+ "2_repeat": {
+  "met": true
+ },
+ "3_step": {
+  "pinch_start": {
+   "joints": [
+    "mcp2_flexion_r",
+    "pm2_flexion_r",
+    "md2_flexion_r"
+   ],
+   "most_closed_at_s": 0.16,
+   "angles_then_deg": [
+    90.0,
+    90.0,
+    90.0
+   ],
+   "target_deg": [
+    44.9,
+    53.0,
+    46.6
+   ],
+   "within_10_deg_of_target_from_s": 0.58
+  },
+  "compared_ms": [
+   0.5,
+   0.25
+  ],
+  "limit_deg_without_contact": 2.0,
+  "largest_without_contact_deg": 0.524,
+  "met": true,
+  "tasks": {
+   "hand_closing": {
+    "contact": false,
+    "largest_angle_change_deg": 0.442,
+    "joint": "md3_flexion_r",
+    "at_s": 0.18,
+    "largest_in_last_0p5s_deg": 0.0
+   },
+   "hand_opening": {
+    "contact": false,
+    "largest_angle_change_deg": 0.086,
+    "joint": "mcp2_flexion_r",
+    "at_s": 0.04,
+    "largest_in_last_0p5s_deg": 0.0
+   },
+   "pinch": {
+    "contact": true,
+    "largest_angle_change_deg": 74.561,
+    "joint": "mcp2_flexion_r",
+    "at_s": 0.14,
+    "largest_in_last_0p5s_deg": 0.209
+   },
+   "power_grip_proxy": {
+    "contact": true,
+    "largest_angle_change_deg": 9.197,
+    "joint": "mcp5_abduction_r",
+    "at_s": 2.0,
+    "largest_in_last_0p5s_deg": 9.197
+   },
+   "rest_neutral": {
+    "contact": false,
+    "largest_angle_change_deg": 0.029,
+    "joint": "mcp5_flexion_r",
+    "at_s": 0.04,
+    "largest_in_last_0p5s_deg": 0.001
+   },
+   "thumb_opposition": {
+    "contact": false,
+    "largest_angle_change_deg": 0.524,
+    "joint": "md2_flexion_r",
+    "at_s": 0.18,
+    "largest_in_last_0p5s_deg": 0.0
+   },
+   "wrist_deviation": {
+    "contact": false,
+    "largest_angle_change_deg": 0.043,
+    "joint": "mcp5_flexion_r",
+    "at_s": 0.12,
+    "largest_in_last_0p5s_deg": 0.003
+   },
+   "wrist_flexion_extension": {
+    "contact": false,
+    "largest_angle_change_deg": 0.062,
+    "joint": "mcp3_flexion_r",
+    "at_s": 0.1,
+    "largest_in_last_0p5s_deg": 0.025
+   }
+  },
+  "same_verdict_at_0p25ms": true
+ },
+ "4_live": {
+  "limit": 0.95,
+  "quiet_percent": 25.0,
+  "quiet_runs": 2,
+  "met": true,
+  "runs": [
+   {
+    "load_of_other_programs_percent": 44.7,
+    "met": true,
+    "modes": {
+     "muscle": {
+      "realtime_factor": 1.002,
+      "frames_per_s": 28.8,
+      "seconds": 12.0
+     },
+     "neural": {
+      "realtime_factor": 0.997,
+      "frames_per_s": 32.1,
+      "seconds": 12.0
+     },
+     "neural, everything on": {
+      "realtime_factor": 1.0,
+      "frames_per_s": 24.8,
+      "seconds": 12.0
+     }
+    }
+   },
+   {
+    "load_of_other_programs_percent": 21.4,
+    "met": true,
+    "modes": {
+     "muscle": {
+      "realtime_factor": 1.001,
+      "frames_per_s": 28.5,
+      "seconds": 12.0
+     },
+     "neural": {
+      "realtime_factor": 1.0,
+      "frames_per_s": 33.1,
+      "seconds": 12.0
+     },
+     "neural, everything on": {
+      "realtime_factor": 0.983,
+      "frames_per_s": 28.9,
+      "seconds": 12.0
+     }
+    }
+   },
+   {
+    "load_of_other_programs_percent": 6.7,
+    "met": true,
+    "modes": {
+     "muscle": {
+      "realtime_factor": 1.0,
+      "frames_per_s": 30.8,
+      "seconds": 12.0
+     },
+     "neural": {
+      "realtime_factor": 1.0,
+      "frames_per_s": 35.4,
+      "seconds": 12.0
+     },
+     "neural, everything on": {
+      "realtime_factor": 0.983,
+      "frames_per_s": 36.2,
+      "seconds": 12.0
+     }
+    }
+   }
+  ],
+  "note": "development computer; the verdict counts every run with little load by other programs"
+ }
+}

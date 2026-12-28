@@ -12,12 +12,12 @@ Every task configuration is in `data/experiments/tasks/`.
 |---|---|---|---|
 | `hand_closing` | Finger flexors close the fingers (wrist braced) | Pass | Activation levels are chosen, not measured |
 | `hand_opening` | Extensors open the fingers from 60° flexion | Pass | No extensor-hood mechanics |
-| `thumb_opposition` | Thumb tip approaches the index tip | Pass (distance falls 45 %) | The tips do not touch. This is not a pinch |
+| `thumb_opposition` | Thumb tip approaches the index tip | Pass (distance falls 80 %) | The tips do not touch. This is not a pinch |
 | `wrist_flexion_extension` | Wrist flexors, then extensors | Pass | Mostly outside the muscle validity envelope: use kinematics only, no forces |
 | `wrist_deviation` | Radial, then ulnar deviation | Pass | Same limit |
 | `power_grip_proxy` | Fingers around a static cylinder | Pass | Force depends on the fixture and is not grip strength |
-| `pinch` | Thumb–index pad contact with pose tracking | Pass, about 0.8 N | Small, unsteady and fragile force; optimizer-derived activations. Not a measure of pinch strength |
-| `rest_neutral` | No activation, gravity on, 4 s | Pass at 4 s; **fails at the original 2 s** | The forearm settles slowly and rotates about 28 degrees. Thumb stiffness is assumed, MCP 3–5 estimated |
+| `pinch` | Thumb–index pad contact with pose tracking | Pass: about 1.1 N, index finger within 8.5° of its target | The closing time of 0.5 s is chosen, not measured. The result depends on a friction setting without a measured source, and on a controller without delay. Optimizer-derived activations. Not a measure of pinch strength |
+| `rest_neutral` | No activation, gravity on, 4 s | Pass at 4 s; **fails at the original 2 s** | The forearm settles slowly and rotates about 26 degrees. Thumb stiffness is assumed |
 
 ## Things to try in the viewer
 
@@ -36,4 +36,4 @@ Every task configuration is in `data/experiments/tasks/`.
 
 ## Demo video
 
-`docs/media/biohand_demo.gif` shows real recorded runs, with no staged data; only the camera is scripted. Regenerate it with `godot_app/tools/demo_video.gd` (usage is in the file).
+`docs/media/biohand_demo.gif` shows simulations of version 0.2.0 (reference model v2), slowed down, with captions; no pose was edited. The nerve scene gives the same command (wrist extensors 0.4, finger extensors 0.2) to an intact wrist and to one without its radial nerve. The last scene draws the 400 varied pinches of `reports/N3/N3_REPORT.md`. The video of the release page is the same. `godot_app/tools/demo_video.gd` made the earlier one, of version 0.1.0.

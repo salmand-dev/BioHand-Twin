@@ -1,0 +1,59 @@
+{
+ "mapping": {
+  "palm_scale": 0.978,
+  "palm_rms_mm": 6.96,
+  "pp5_scale": 1.0219
+ },
+ "decisions": {
+  "ADM_r": {
+   "R1": {
+    "t_labelled_insertion": 0.288,
+    "t_labelled_origin": -1.939,
+    "result": "labels consistent"
+   },
+   "R2": {
+    "moment_arms_mm": {
+     "mcp5_flexion_r": 6.092,
+     "mcp5_abduction_r": -12.034
+    },
+    "expected": "mcp5_flexion_r > 0, mcp5_abduction_r < 0",
+    "result": "pass"
+   },
+   "R3": {
+    "UI_UB5_r_mm": {
+     "mcp5_flexion_r": 3.198,
+     "mcp5_abduction_r": -6.37
+    },
+    "ADM_r_mm": {
+     "mcp5_flexion_r": 6.092,
+     "mcp5_abduction_r": -12.034
+    },
+    "result": "UI_UB5 represents ADM: not added"
+   },
+   "added": false
+  },
+  "FDM_r": {
+   "R1": {
+    "t_labelled_insertion": -1.745,
+    "t_labelled_origin": 0.425,
+    "result": "labels swapped in Table 7; corrected"
+   },
+   "R2": {
+    "moment_arms_mm": {
+     "mcp5_flexion_r": 8.69,
+     "mcp5_abduction_r": -8.572
+    },
+    "expected": "mcp5_flexion_r > 0, mcp5_abduction_r < 0",
+    "result": "pass"
+   },
+   "added": true
+  },
+  "ODM_r": {
+   "R4": "inserts on metacarpal V, rigid with the palm in this model; crosses no joint",
+   "added": false
+  }
+ },
+ "added": [
+  "FDM_r"
+ ]
+}

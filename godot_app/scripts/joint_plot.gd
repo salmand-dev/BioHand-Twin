@@ -1,18 +1,22 @@
 ## Line plot of one joint angle over the loaded run: joint limits, muscle validity envelope, axes and a time cursor.
 ## Values are radians internally; axis labels are degrees and seconds (display only). Click or drag to seek.
+## An uncertainty band (N3) can lie behind the curve; its note says what it covers, or why there is none.
 extends Control
 
 signal seek_requested(time_s: float)
 
 const MARGIN_LEFT := 46.0
 const MARGIN_RIGHT := 10.0
-const MARGIN_TOP := 8.0
+const MARGIN_TOP := 22.0        # leaves one line for the band note, clear of the curve
 const MARGIN_BOTTOM := 22.0
 
 var times: PackedFloat32Array = PackedFloat32Array()
 var values: PackedFloat32Array = PackedFloat32Array()
 var range_rad := Vector2(-1.0, 1.0)
 var envelope_rad := Vector2.ZERO    # zero width: no separate envelope for this joint
+var band_lo: PackedFloat32Array = PackedFloat32Array()   # same times as the curve; empty: no band
+var band_hi: PackedFloat32Array = PackedFloat32Array()
+var band_note := ""
 var cursor_time := 0.0
 var hover_x := -1.0
 var _overlay: Control
@@ -35,6 +39,16 @@ func set_series(t: PackedFloat32Array, v: PackedFloat32Array, joint_range: Vecto
 	values = v
 	range_rad = joint_range
 	envelope_rad = envelope
+	queue_redraw()
+	_overlay.queue_redraw()
+
+
+func set_band(lo: PackedFloat32Array, hi: PackedFloat32Array, note: String) -> void:
+	## Call after set_series. A band whose length differs from the curve's is refused.
+	var fits := lo.size() == times.size() and hi.size() == times.size()
+	band_lo = lo if fits else PackedFloat32Array()
+	band_hi = hi if fits else PackedFloat32Array()
+	band_note = note
 	queue_redraw()
 	_overlay.queue_redraw()
 
@@ -74,11 +88,15 @@ func _time_at(px: float) -> float:
 
 
 func _value_at(t: float) -> float:
+	return _sample(values, t)
+
+
+func _sample(series: PackedFloat32Array, t: float) -> float:
 	for i in range(1, times.size()):
 		if times[i] >= t:
 			var span := maxf(1e-9, times[i] - times[i - 1])
-			return lerpf(values[i - 1], values[i], (t - times[i - 1]) / span)
-	return values[values.size() - 1] if values.size() > 0 else 0.0
+			return lerpf(series[i - 1], series[i], (t - times[i - 1]) / span)
+	return series[series.size() - 1] if series.size() > 0 else 0.0
 
 
 func _to_px(t: float, v: float) -> Vector2:
@@ -146,12 +164,37 @@ func _draw() -> void:
 	for lim in [range_rad.x, range_rad.y]:
 		var la := _to_px(_t0(), lim)
 		var lb := _to_px(_t1(), lim)
-		draw_dashed_line(la, lb, UiTheme.DANGER, 1.0, 5.0)
+		if la.distance_to(lb) >= 1.0:       # a zero-length dashed line crashes Godot 4.7 (live mode, paused)
+			draw_dashed_line(la, lb, UiTheme.DANGER, 1.0, 5.0)
+
+	if band_lo.size() == times.size():
+		_draw_band()
+	if band_note != "":
+		draw_string(font, Vector2(left, top - 7.0), band_note, HORIZONTAL_ALIGNMENT_LEFT, right - left, small, UiTheme.TEXT_MUTED)
 
 	var pts := PackedVector2Array()
 	for i in times.size():
 		pts.append(_to_px(times[i], values[i]))
 	draw_polyline(pts, UiTheme.PLOT_LINE, 2.0, true)
+
+
+func _draw_band() -> void:
+	## A triangle strip between the two edges: a polygon would fail where the band has no width.
+	var pts := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var lower := PackedVector2Array()
+	var upper := PackedVector2Array()
+	for i in times.size():
+		lower.append(_to_px(times[i], band_lo[i]))
+		upper.append(_to_px(times[i], band_hi[i]))
+		pts.append(lower[i])
+		pts.append(upper[i])
+		if i > 0:
+			var k := 2 * i
+			idx.append_array(PackedInt32Array([k - 2, k - 1, k, k - 1, k + 1, k]))
+	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), idx, pts, PackedColorArray([Color(UiTheme.PLOT_LINE, 0.24)]))
+	draw_polyline(lower, Color(UiTheme.PLOT_LINE, 0.55), 1.0)
+	draw_polyline(upper, Color(UiTheme.PLOT_LINE, 0.55), 1.0)
 
 
 func _draw_overlay() -> void:
@@ -177,6 +220,8 @@ func _draw_overlay() -> void:
 		var hp := _to_px(ht, hv)
 		_overlay.draw_line(Vector2(hover_x, top), Vector2(hover_x, bottom), Color(UiTheme.TEXT_MUTED, 0.5), 1.0)
 		var text := "%.3f s   %.1f°" % [ht, rad_to_deg(hv)]
+		if band_lo.size() == times.size():
+			text += "   band %.1f° to %.1f°" % [rad_to_deg(_sample(band_lo, ht)), rad_to_deg(_sample(band_hi, ht))]
 		var tw := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, small).x
 		var bx := clampf(hp.x + 8.0, left, right - tw - 10.0)
 		_overlay.draw_rect(Rect2(bx, top + 2.0, tw + 10.0, small + 7.0), UiTheme.SURFACE_RAISED)

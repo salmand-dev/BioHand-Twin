@@ -1,0 +1,33 @@
+# Adoption of the finger values into the reference model. Written on 2026-12-26, before anything was switched on or recorded again.
+id: reference_model_v2
+decision: >-
+  project owner, 2026-12-26, after the D3 report: use the finger values, the 0.5 ms step and the new pinch, and record the
+  runs and the N3 bands again
+replaces: reference_model_v1, kept as REFERENCE_V1 in simulation/patches.py with its pinch task in data/experiments/archive/
+patches_added:               # in this order, after the six patches of version 1
+  - {patch: finger_dynamics_v2, what: "measured stiffness and damping and published inertia of the fingers (D2)"}
+  - {patch: finger_timestep_v1, what: "step of 0.5 ms instead of 2 ms (D3)"}
+pinch_task:                  # nothing here is new; every value was tested in D3 as less_creep_elliptic_10_fast
+  touch: measured fingertip pulp on both sides (simulation/contact.py)
+  friction: {cone: elliptic, impratio: 10}
+  friction_choice: >-
+    the only setting that met the rule fixed before the D3 runs. It is a numerical setting that no source supports: stricter
+    settings of the same study gave 91 % and 76 % instead of 100 %, and MuJoCo's default gives 0 %
+  controller: {kp_Nm_per_rad: 0.06, kd_Nms_per_rad: 0.0012, control_dt_s: 0.002, lambda: 0.0001, pinch_force_N: 1.0}
+  criteria: unchanged (contact kept, mean force of at least 0.5 N, posture within 20 degrees)
+kept_in_seconds:             # settings that were counted in steps of 2 ms keep their length in time
+  neural_controller_update_s: 0.01
+  neural_feedback_delays_s: [0, 0.01, 0.02, 0.03, 0.05, 0.08, 0.12]
+  longest_live_delay_s: 0.12
+  sample_of_recordings_and_playback_s: 0.02
+accepted_if:
+  1_tasks: all 8 tasks meet their criteria and are numerically healthy
+  2_repeat: two runs of a task are identical
+  3_step: the verdict of every task is the same at 0.25 ms; tasks without contact change by at most 2 degrees
+  4_live: the live view still runs in real time on the development computer
+if_not_accepted: the failing point is reported to the owner as it is. No value is changed to make it pass
+frozen: >-
+  the studies D1, D2, D3, N3 version 1 and the fixes of November 2026 keep the old reference model, the old pinch task and the
+  old fingerprint. Their reports are not rewritten; they get a dated note
+recorded_again: [P2 to P6, P8, M1 catalog, M3, N1, viewer inventory, playback runs, N3 bands under uncertainty_v2]
+not_a_claim: adoption makes the fingers follow published values. It does not validate the model

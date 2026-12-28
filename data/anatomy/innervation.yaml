@@ -1,0 +1,87 @@
+# Nerve supply of the catalogued muscles (M1). Primary source: Gray's Anatomy, 20th edition (1918), the "Nerves"
+# paragraph of each muscle group. Every link carries its source page and a short extract in the source's own terms.
+# Modern cross-check: NOT DONE. The planned modern source (StatPearls on NCBI Bookshelf) is behind a reCAPTCHA, and no
+# open-access review was found on 2026-11-07. Treat these links as the 1918 description until checked.
+schema_version: 1
+sources:
+  gray1918: "see data/anatomy/muscle_catalog.yaml, sources.gray1918"
+  ta2: "see data/anatomy/muscle_catalog.yaml, sources.ta2"
+  roy2016:
+    citation: "Roy J, Henry BM, Pekala PA, Vikse J, Saganiak K, Walocha JA, Tomaszewski KA. Median and ulnar nerve anastomoses in the upper limb: a meta-analysis. Muscle Nerve 2016;54(1):36-47."
+    doi: 10.1002/mus.24993
+    retrieved: "2026-11-07; abstract figures via search results; full text not read"
+modern_crosscheck: not_done
+nerves:
+  - id: median
+    ta2: {id: 6459, en: median nerve}
+    branches:
+      - {id: median_anterior_interosseous, ta2: {id: 6460, en: anterior interosseous nerve of forearm}, gray1918_term: volar interosseous branch of the median}
+      - {id: median_recurrent, ta2: {id: 6464, en: recurrent branch of median nerve}, gray1918_term: null, note: "Named in TA2; Gray 1918 gives the thenar supply as 'through the median nerve' without naming this branch"}
+      - {id: median_common_palmar_digital, ta2: {id: 6465, en: common lateral palmar digital nerves}, gray1918_term: third and fourth digital branches of the median nerve}
+  - id: ulnar
+    ta2: {id: 6449, en: ulnar nerve}
+    branches:
+      - {id: ulnar_deep, ta2: {id: 6457, en: deep branch of ulnar nerve}, gray1918_term: deep palmar branch of the ulnar nerve}
+      - {id: ulnar_superficial, ta2: {id: 6454, en: superficial branch of ulnar nerve}, gray1918_term: null, note: "Listed for completeness; no muscle link uses it here"}
+  - id: radial
+    ta2: {id: 6431, en: radial nerve}
+    branches:
+      - {id: radial_deep, ta2: {id: 6436, en: deep branch of radial nerve}, gray1918_term: deep radial nerve}
+      - {id: radial_posterior_interosseous, ta2: {id: 6437, en: posterior interosseous nerve of forearm}, gray1918_term: null, note: "TA2 places it under the deep branch; Gray 1918 does not use the term in these paragraphs"}
+      - {id: radial_superficial, ta2: {id: 6438, en: superficial branch of radial nerve}, gray1918_term: null, note: "Sensory; listed for completeness; no muscle link uses it here"}
+# Gray 1918 nerve paragraphs (page = the page the paragraph is on, from the table of contents):
+#   p.450 volar antibrachial muscles; p.456 dorsal antibrachial muscles; p.462 lateral volar (thenar);
+#   p.464 medial volar (hypothenar); p.465 intermediate (lumbricals and interossei).
+links:
+  - {muscles: [pronator_teres, flexor_carpi_radialis, palmaris_longus], nerve: median, branch: null, roots: [C6], page: 450,
+     extract: "All the muscles of the superficial layer are supplied by the median nerve ... the Pronator teres, the Flexor carpi radialis, and the Palmaris longus derive their supply primarily from the sixth cervical nerve"}
+  - {muscles: [flexor_digitorum_superficialis], nerve: median, branch: null, roots: [C7, C8, T1], page: 450,
+     extract: "the Flexor digitorum sublimis from the seventh and eighth cervical and first thoracic nerves"}
+  - {muscles: [flexor_carpi_ulnaris], nerve: ulnar, branch: null, roots: [C8, T1], page: 450,
+     extract: "excepting the Flexor carpi ulnaris, which is supplied by the ulnar ... from the eighth cervical and first thoracic"}
+  - {muscles: [flexor_digitorum_profundus], nerve: ulnar, branch: null, roots: [C8, T1], page: 450, shared_with: median_anterior_interosseous,
+     extract: "the Flexor digitorum profundus is supplied by the eighth cervical and first thoracic through the ulnar, and the volar interosseous branch of the median",
+     note: "Dual supply. Gray 1918 does not say which digits each nerve supplies, so no part-level split is recorded"}
+  - {muscles: [flexor_digitorum_profundus], nerve: median, branch: median_anterior_interosseous, roots: [C8, T1], page: 450, shared_with: ulnar,
+     extract: "through the ulnar, and the volar interosseous branch of the median"}
+  - {muscles: [flexor_pollicis_longus, pronator_quadratus], nerve: median, branch: median_anterior_interosseous, roots: [C8, T1], page: 450,
+     extract: "The Flexor pollicis longus and Pronator quadratus are supplied by the eighth cervical and first thoracic through the volar interosseous branch of the median"}
+  - {muscles: [extensor_carpi_radialis_longus, extensor_carpi_radialis_brevis], nerve: radial, branch: null, roots: [C6, C7], page: 456,
+     extract: "the Extensores carpi radialis longus and brevis by the sixth and seventh ... cervical nerves, through the radial nerve"}
+  - {muscles: [extensor_digitorum, extensor_digiti_minimi, extensor_carpi_ulnaris, abductor_pollicis_longus, extensor_pollicis_brevis, extensor_pollicis_longus, extensor_indicis],
+     nerve: radial, branch: radial_deep, roots: [C7], page: 456,
+     extract: "the remaining muscles are innervated through the deep radial nerve ... all the other muscles by the seventh cervical"}
+  - {muscles: [abductor_pollicis_brevis, opponens_pollicis], nerve: median, branch: null, roots: [C6, C7], page: 462,
+     extract: "The Abductor brevis, Opponens, and lateral head of the Flexor pollicis brevis are supplied by the sixth and seventh cervical nerves through the median nerve"}
+  - {parts: [flexor_pollicis_brevis_superficial], nerve: median, branch: null, roots: [C6, C7], page: 462,
+     extract: "lateral head of the Flexor pollicis brevis ... through the median nerve"}
+  - {parts: [flexor_pollicis_brevis_deep], nerve: ulnar, branch: null, roots: [C8], page: 462,
+     extract: "the medial head of the Flexor brevis, and the Adductor, by the eighth cervical through the ulnar nerve"}
+  - {muscles: [adductor_pollicis], nerve: ulnar, branch: null, roots: [C8], page: 462,
+     extract: "the medial head of the Flexor brevis, and the Adductor, by the eighth cervical through the ulnar nerve"}
+  - {muscles: [palmaris_brevis, abductor_digiti_minimi, flexor_digiti_minimi_brevis, opponens_digiti_minimi], nerve: ulnar, branch: null, roots: [C8], page: 464,
+     extract: "All the muscles of this group are supplied by the eighth cervical nerve through the ulnar nerve"}
+  - {parts: [lumbrical_1, lumbrical_2], nerve: median, branch: median_common_palmar_digital, roots: [C6, C7], page: 465,
+     extract: "The two lateral Lumbricales are supplied by the sixth and seventh cervical nerves, through the third and fourth digital branches of the median nerve"}
+  - {parts: [lumbrical_3, lumbrical_4], nerve: ulnar, branch: ulnar_deep, roots: [C8], page: 465,
+     extract: "the two medial Lumbricales and all the Interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerve"}
+  - {muscles: [dorsal_interossei, palmar_interossei], nerve: ulnar, branch: ulnar_deep, roots: [C8], page: 465,
+     extract: "all the Interossei are supplied by the eighth cervical nerve, through the deep palmar branch of the ulnar nerve"}
+variations:
+  - id: lumbrical_3_median_twig
+    parts: [lumbrical_3]
+    description: "The third lumbrical frequently receives a twig from the median nerve"
+    source: gray1918
+    page: 465
+  - id: martin_gruber_anastomosis
+    description: "Martin-Gruber anastomosis, a median-ulnar nerve communication"
+    prevalence: {pooled_percent: 19.5, ci95_percent: [16.2, 23.1]}
+    effect_on_innervation: not_recorded
+    note: "Only the pooled prevalence was read (abstract). Its location and its effect on which muscles a nerve supplies were not taken from a retrieved source"
+    source: roy2016
+  - id: riche_cannieu_anastomosis
+    description: "Riche-Cannieu anastomosis, a median-ulnar nerve communication"
+    prevalence: {pooled_percent: 55.5, ci95_percent: [30.6, 79.1]}
+    effect_on_innervation: not_recorded
+    note: "Only the pooled prevalence was read (abstract). Its location and its effect on which muscles a nerve supplies were not taken from a retrieved source"
+    source: roy2016

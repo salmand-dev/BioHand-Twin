@@ -9,8 +9,11 @@ in the output metadata.
 
 from __future__ import annotations
 
+import copy
 import csv
+import hashlib
 import io
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -19,12 +22,14 @@ import mujoco
 import numpy as np
 import yaml
 
+from simulation.contact import apply_pulp_contact
 from simulation.kinematic_semantics import hand_frame
 from simulation.kinematics import FINGERTIP_SITES, qpos_from_angles
 from simulation.muscles import muscle_state
 from simulation.myosim_source import MYOSIM_PINNED_COMMIT, build_myohand
 from simulation.patches import (
     DEFAULT_PATCHES,
+    REFERENCE_V1,
     build_biohand_model,
     muscle_validity_envelope,
     outside_muscle_validity,
@@ -32,16 +37,43 @@ from simulation.patches import (
 
 ROOT = Path(__file__).resolve().parents[1]
 TASK_DIR = ROOT / "data" / "experiments" / "tasks"
+ARCHIVE_DIR = ROOT / "data" / "experiments" / "archive"
+CONES = {"pyramidal": mujoco.mjtCone.mjCONE_PYRAMIDAL, "elliptic": mujoco.mjtCone.mjCONE_ELLIPTIC}
 GROUPS = ROOT / "data" / "experiments" / "muscle_groups.yaml"
 OPS = {"<": np.less, "<=": np.less_equal, ">": np.greater, ">=": np.greater_equal}
 FINGER_FLEX = [(f"mcp{d}_flexion_r", f"pm{d}_flexion_r") for d in (2, 3, 4, 5)]
 
 
-def load_config(task_id: str) -> dict[str, Any]:
-    cfg = yaml.safe_load((TASK_DIR / f"{task_id}.yaml").read_text(encoding="utf-8"))
+def load_config(task_id: str, folder: Path = TASK_DIR) -> dict[str, Any]:
+    cfg = yaml.safe_load((folder / f"{task_id}.yaml").read_text(encoding="utf-8"))
     if cfg["id"] != task_id:
         raise ValueError(f"config id {cfg['id']!r} != file name {task_id!r}")
     return cfg
+
+
+def config_sha256(cfg: dict[str, Any]) -> str:
+    """Identity of a task's settings; the model fingerprint does not cover the controller."""
+    return hashlib.sha256(json.dumps(cfg, sort_keys=True, default=str).encode()).hexdigest()
+
+
+def load_config_d4(task_id: str) -> dict[str, Any]:
+    """The task as it was adopted with reference model v2 on 2026-12-26. Only the pinch has changed since (D5)."""
+    folder = ARCHIVE_DIR / "d4"
+    return load_config(task_id, folder if (folder / f"{task_id}.yaml").is_file() else TASK_DIR)
+
+
+def load_config_v1(task_id: str) -> dict[str, Any]:
+    """The task as it was with reference model v1 (until 2026-12-26), on that model. For the studies made with it."""
+    old = (ARCHIVE_DIR / f"{task_id}.yaml").is_file()
+    return {**load_config(task_id, ARCHIVE_DIR if old else TASK_DIR), "patches": list(REFERENCE_V1)}
+
+
+def apply_contact_model(model: mujoco.MjModel, settings: dict[str, Any]) -> None:
+    """The task's ``contact_model``: how its contact pairs give way and how strictly friction holds."""
+    if settings["pulp"] != "measured":
+        raise ValueError(f"unknown pulp model {settings['pulp']!r}")
+    apply_pulp_contact(model)
+    model.opt.cone, model.opt.impratio = CONES[settings["friction_cone"]], float(settings["impratio"])
 
 
 def _hand_frame_at_neutral(model: mujoco.MjModel) -> tuple[Any, mujoco.MjData]:
@@ -54,11 +86,14 @@ def build_task_model(cfg: dict[str, Any], timestep: float | None = None) -> tupl
     """BioHand reference model + scenario fixtures declared in the task config."""
     patches = tuple(cfg.get("patches", DEFAULT_PATCHES))
     built = build_biohand_model(patches=patches)
-    spec, fixtures = built.spec, []
+    spec, fixtures, touch = built.spec, [], cfg.get("contact_model")
+    params = "MuJoCo defaults (not validated)" if touch is None else (
+        f"measured fingertip pulp on both sides (simulation/contact.py); friction cone {touch['friction_cone']}, impratio "
+        f"{touch['impratio']:g}: numerical settings without a source")
     for pair in cfg.get("contact_pairs", []):
         p = spec.add_pair()
         p.name, p.geomname1, p.geomname2, p.condim = pair["name"], pair["geom1"], pair["geom2"], 3
-        fixtures.append({"type": "contact_pair", **pair, "contact_params": "MuJoCo defaults (not validated)"})
+        fixtures.append({"type": "contact_pair", **pair, "contact_params": params})
     initial = cfg.get("initial_angles_rad", {})
     for jn in cfg.get("brace_joints", []):
         eq = spec.add_equality()
@@ -94,6 +129,8 @@ def build_task_model(cfg: dict[str, Any], timestep: float | None = None) -> tupl
                                       "axis along the hand radial axis",
                          "status": "illustrative task fixture, not anatomy"})
     model = spec.compile()
+    if touch is not None:
+        apply_contact_model(model, touch)
     if timestep is not None:
         model.opt.timestep = timestep
     return model, {"patches": list(patches), "fixtures": fixtures, "timestep_s": float(model.opt.timestep),
@@ -156,15 +193,36 @@ class TaskResult:
         return buf.getvalue()
 
 
-def run_task(cfg: dict[str, Any], timestep: float | None = None, model_hook: Any = None) -> TaskResult:
-    """Run a task. ``model_hook(model)`` may perturb the compiled model (P8 sensitivity analysis only)."""
+@dataclass(frozen=True)
+class PreparedTask:
+    """Everything a task needs that does not change between runs. ``run_task`` works on a copy of the model."""
+
+    model: mujoco.MjModel
+    meta: dict[str, Any]
+    groups: dict[str, list[str]]
+    envelope: dict[str, tuple[float, float]]
+
+
+def prepare_task(cfg: dict[str, Any], timestep: float | None = None) -> PreparedTask:
     groups = yaml.safe_load(GROUPS.read_text(encoding="utf-8"))
     model, meta = build_task_model(cfg, timestep)
+    return PreparedTask(model, meta, groups, muscle_validity_envelope(build_myohand("fragment").model, model))
+
+
+def run_task(cfg: dict[str, Any], timestep: float | None = None, model_hook: Any = None,
+             prepared: PreparedTask | None = None) -> TaskResult:
+    """Run a task. ``model_hook(model)`` may perturb the compiled model (P8 sensitivity and N3 uncertainty only).
+
+    ``prepared`` (from ``prepare_task``) saves rebuilding the model for every run; ``timestep`` is then already set.
+    """
+    if prepared is not None and timestep is not None:
+        raise ValueError("give the timestep to prepare_task")
+    prep = prepared or prepare_task(cfg, timestep)
+    groups, meta, envelope = prep.groups, prep.meta, prep.envelope
+    model = copy.copy(prep.model)
     if model_hook is not None:
         model_hook(model)
     model.opt.enableflags |= int(mujoco.mjtEnableBit.mjENBL_ENERGY)
-    upstream = build_myohand("fragment").model
-    envelope = muscle_validity_envelope(upstream, model)
     data = mujoco.MjData(model)
     data.qpos[:] = qpos_from_angles(model, cfg.get("initial_angles_rad", {}))
     mujoco.mj_forward(model, data)
@@ -232,12 +290,23 @@ def run_task(cfg: dict[str, Any], timestep: float | None = None, model_hook: Any
     return res
 
 
+def target_share(time_s: float | np.ndarray, reached_at_s: float) -> np.ndarray:
+    """Share of the way from the starting posture to the target: minimum angular jerk, equation 12 of Friedman and Flash 2009
+    (data/sources/finger_grasp_trajectory.yaml). With ``reached_at_s`` = 0 the target is there at once."""
+    x = np.clip(np.asarray(time_s, dtype=float) / reached_at_s, 0.0, 1.0) if reached_at_s > 0 else np.ones(np.shape(time_s))
+    return np.asarray(x**3 * (10.0 - 15.0 * x + 6.0 * x**2))
+
+
 class PoseTracker:
     """Closed-loop muscle control: PD joint torques + gravity/bias compensation -> static optimization.
 
     Joints in ``target_angles_rad`` track their target (weight 1); other unbraced joints hold their initial
     angle with weight ``hold_weight``; braced joints get weight 0 (held by the brace). A new activation
     vector is solved every ``control_dt_s`` and held in between.
+
+    Optional: ``compensate: spring`` leaves the joint damping uncompensated, and ``pinch_force_N`` adds the joint torques
+    of two opposite forces that press the thumb and index fingertips together (data/experiments/pinch_control_v1.yaml).
+    ``target_reached_at_s`` moves the target gradually from the starting posture (data/experiments/pinch_start_v1.yaml).
     """
 
     def __init__(self, model: mujoco.MjModel, policy: dict[str, Any], cfg: dict[str, Any]) -> None:
@@ -245,9 +314,13 @@ class PoseTracker:
         self._solve = solve_activations
         self.model, self.kp, self.kd = model, float(policy["kp_Nm_per_rad"]), float(policy["kd_Nms_per_rad"])
         self.lam = float(policy.get("lambda", 1e-3))
+        self.spring_only = policy.get("compensate", "passive") == "spring"
+        self.force = float(policy.get("pinch_force_N", 0.0))
+        self.force_from, self.force_ramp = float(policy.get("pinch_force_from_s", 0.0)), float(policy.get("pinch_force_ramp_s", 0.0))
         self.period = max(1, round(policy.get("control_dt_s", 0.01) / model.opt.timestep))
         q_init = qpos_from_angles(model, cfg.get("initial_angles_rad", {}))
         self.q_target = qpos_from_angles(model, policy["target_angles_rad"], base=q_init)
+        self.q_start, self.reached_at = q_init, float(policy.get("target_reached_at_s", 0.0))
         self.weights = np.full(model.nv, float(policy.get("hold_weight", 0.2)))
         for jn in policy["target_angles_rad"]:
             self.weights[model.jnt_dofadr[model.joint(jn).id]] = 1.0
@@ -257,11 +330,28 @@ class PoseTracker:
         self.n_solves, self.max_residual = 0, 0.0
         self.residuals: list[float] = []
 
+    def _press_together(self, data: mujoco.MjData) -> np.ndarray:
+        """Joint torques of a unit force on the index tip towards the thumb tip and the opposite one on the thumb."""
+        m = self.model
+        thumb, index = (m.site(FINGERTIP_SITES[k]).id for k in ("thumb", "index"))
+        line = data.site_xpos[thumb] - data.site_xpos[index]
+        jac = np.zeros((2, 3, m.nv))
+        for k, site in enumerate((index, thumb)):
+            mujoco.mj_jacSite(m, data, jac[k], None, site)
+        return (jac[0] - jac[1]).T @ (line / np.linalg.norm(line))
+
     def control(self, data: mujoco.MjData) -> np.ndarray:
         if self.step % self.period == 0:
             m = self.model
-            err = self.q_target[m.jnt_qposadr] - data.qpos[m.jnt_qposadr]
-            tau = self.kp * err - self.kd * data.qvel + data.qfrc_bias - data.qfrc_passive
+            goal = self.q_target
+            if data.time < self.reached_at:
+                goal = self.q_start + float(target_share(data.time, self.reached_at)) * (self.q_target - self.q_start)
+            err = goal[m.jnt_qposadr] - data.qpos[m.jnt_qposadr]
+            passive = data.qfrc_spring if self.spring_only else data.qfrc_passive
+            tau = self.kp * err - self.kd * data.qvel + data.qfrc_bias - passive
+            if self.force > 0 and data.time >= self.force_from:
+                share = min(1.0, (data.time - self.force_from) / self.force_ramp) if self.force_ramp > 0 else 1.0
+                tau += share * self.force * self._press_together(data)
             res = self._solve(m, data, tau, dof_weights=self.weights, lam=self.lam)
             self.u = res.activation
             self.n_solves += 1
@@ -299,11 +389,24 @@ def task_metrics(res: TaskResult, model: mujoco.MjModel, cfg: dict[str, Any]) ->
             out[name] = round(float(res.column("contact_normal_N")[win].mean()), 4)
         elif kind == "contact_force_min":
             out[name] = round(float(res.column("contact_normal_N")[win].min()), 4)
+        elif kind == "largest_target_error":
+            target = cfg["policy"]["target_angles_rad"]
+            out[name] = round(max(float(np.abs(res.column(f"q_{j}_rad")[win] - q).max()) for j, q in target.items()), 5)
+        elif kind == "largest_course_error":            # against the moving target
+            share = target_share(t, cfg["policy"].get("target_reached_at_s", 0.0))
+            columns = {j: res.column(f"q_{j}_rad") for j in cfg["policy"]["target_angles_rad"]}
+            out[name] = round(max(float(np.abs(columns[j] - columns[j][0] - share * (q - columns[j][0]))[win].max())
+                                  for j, q in cfg["policy"]["target_angles_rad"].items()), 5)
         elif kind == "n_contact_bodies":
             out[name] = len(res.metrics.get("hand_bodies_in_contact", []))
         else:
             raise ValueError(f"unknown metric kind {kind!r}")
     return out
+
+
+def passed_without_posture(success: dict[str, Any]) -> bool:
+    """Verdict without the posture criterion of D3 (2026-12-26). P8, N3, D1, D2 and the fixes counted the other criteria only."""
+    return bool(success["numerically_healthy"] and all(c["passed"] for c in success["checks"] if not c.get("posture")))
 
 
 def evaluate(metrics: dict[str, Any], criteria: list[dict[str, Any]]) -> dict[str, Any]:

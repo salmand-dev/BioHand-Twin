@@ -1,0 +1,64 @@
+# M4 step 1: licence and content audit of the Ninapro data planned for the real-data pipeline.
+# Checked 2026-11-07. Nothing has been downloaded except the metadata and web pages listed here.
+checked: 2026-11-07
+sources_read:
+  - {what: "Zenodo record 3480074 (API)", url: "https://zenodo.org/api/records/3480074"}
+  - {what: "Zenodo record 1000116 (API)", url: "https://zenodo.org/api/records/1000116"}
+  - {what: "Ninapro DB1, DB2, DB5, DB9 pages", url: "https://ninapro.hevs.ch/instructions/", md5:
+      {DB1: 6507d1d4e20dd8c26ea2ba9a74032f74, DB2: ac8638af3622dd70a0714b3f683fbc85,
+       DB5: d2546e2868bd190f6630dd790125a7ef, DB9: 6a305a863783e60574b5670620b4c1b7}}
+  - {what: "Jarque-Bou et al. 2020, full text (Europe PMC PMC6952409)", md5: 7a844018890d7cae981cdcfdebc4eac8}
+
+datasets:
+  DB9_calibrated_kinematics:
+    citation: "Jarque-Bou NJ, Atzori M, Müller H (2020). A large calibrated database of hand movements and grasps kinematics. Sci Data 7: 12. doi:10.1038/s41597-019-0349-2"
+    data_doi: 10.5281/zenodo.3480074
+    licence: CC BY 4.0                     # Zenodo record metadata
+    licence_evidence: explicit
+    redistribution_of_derived_data: allowed with attribution
+    content: "77 subjects (DB1: 27, DB2: 40, DB5: 10), exercises B and C (40 movements + rest); 'angles' = 22 calibrated CyberGlove angles (sensor 11, MCP2-3_A, excluded for noise), deg; super-sampled to 100 Hz / 2 kHz / 200 Hz for DB1 / DB2 / DB5"
+    files:
+      zenodo: {"CALIBRATED_KINEMATIC_DB_v2.zip": {MB: 6502.9, md5: 385df7a88738aeee2ec64c1b89aef92c},
+               "Raw data.zip": {MB: 302.8, md5: 30c2dacf0b24e4703c677889c5883b77}}
+      ninapro_per_subject: "files/DB9/DB2/s_28_angles.zip ... s_67_angles.zip (DB2 subjects); s_28: 171.5 MB (HTTP HEAD)"
+    usage_notes_from_authors:
+      - "sensor gains valid only for the glove used in these experiments"
+      - "DIP angles unreliable for small hands"
+      - "calibration gains from 10 subjects applied to all (across-subject calibration)"
+
+  DB2_emg:
+    citation: "Atzori M et al. (2014). Electromyography data for non-invasive naturally-controlled robotic hand prostheses. Sci Data 1: 140053. doi:10.1038/sdata.2014.53"
+    hosted: https://ninapro.hevs.ch/instructions/DB2.html (not on Zenodo)
+    licence: NOT STATED                     # the DB2 page states no licence; no official Zenodo record found
+    licence_evidence: none
+    content: "40 subjects; 12 Delsys Trigno electrodes at 2 kHz: 1-8 equally spaced around the forearm at the radio-humeral joint, 9 flexor digitorum superficialis spot, 10 extensor digitorum spot, 11 biceps, 12 triceps; uncalibrated glove; exercises B, C, D"
+    files: {"DB2_Preproc/DB2_s1.zip": {MB: 470.3}}
+    consequence: "without a licence the default is all rights reserved; using it needs the owner's decision or the maintainers' confirmation"
+
+  DB1_emg:
+    hosted: https://ninapro.hevs.ch/instructions/DB1.html
+    licence: "CC BY-ND 4.0 (only inside an HTML comment, not displayed on the page)"
+    licence_evidence: weak
+    content: "27 subjects; 10 Otto Bock MyoBock 13E200 electrodes (100 Hz per the DB9 article): 1-8 equally spaced, 9 FDS spot, 10 ED spot"
+    files: {"DB1/Preprocessed/s1.zip": {MB: 20.7}}
+
+  DB5_emg:
+    data_doi: 10.5281/zenodo.1000116
+    licence: CC BY-ND 4.0                   # Zenodo record metadata
+    licence_evidence: explicit
+    content: "10 subjects; two Thalmic Myo armbands, 16 channels at 200 Hz, not placed on specific muscles"
+    files: {total_MB: 202}
+
+no_derivatives_meaning_for_this_project: >-
+  CC BY-ND allows downloading, processing locally and publishing results (numbers, comparisons, figures of
+  results). It does not allow sharing adapted material, so processed EMG or EMG-derived excitation signals
+  must never be committed or published. Raw data stay outside git in every case (plan, M4).
+
+do_not_use:
+  - "Zenodo 15801272 'NinaPro DB1 - Exercise A (Preprocessed for Academic Use)': a third-party re-upload with no licence"
+
+scientific_constraint: >-
+  In DB1 and DB2 only two electrodes are placed over named forearm muscles (flexor digitorum superficialis,
+  extensor digitorum); the other forearm electrodes are equally spaced, and DB5 uses armbands. The data cannot
+  give an excitation for each of the model's 45 muscles. "Drive the model with measured EMG" is possible only
+  for the muscles under those two electrodes, or through a mapping that would be an assumption.

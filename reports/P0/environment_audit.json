@@ -63,18 +63,18 @@
   "stderr": "fatal: not a git repository (or any of the parent directories): .git"
  },
  "mujoco_standalone": {
-  "dir": "<HOME>\\Downloads\\mujoco-3.17.0-windows-x86_64",
+  "dir": "<MUJOCO>",
   "exists": true,
   "mujoco_dll_exists": true,
   "dll_file_version": "3.17.0",
   "license_first_line": "Apache License"
  },
  "godot": {
-  "path": "<HOME>\\Downloads\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64_console.exe",
+  "path": "<GODOT>\\Godot_v4.7.2-stable_win64_console.exe",
   "exists": true,
   "version": {
    "cmd": [
-    "<HOME>\\Downloads\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64_console.exe",
+    "<GODOT>\\Godot_v4.7.2-stable_win64_console.exe",
     "--version"
    ],
    "returncode": 0,
@@ -83,7 +83,7 @@
   },
   "headless_project_open": {
    "cmd": [
-    "<HOME>\\Downloads\\Godot_v4.7.2-stable_win64.exe\\Godot_v4.7.2-stable_win64_console.exe",
+    "<GODOT>\\Godot_v4.7.2-stable_win64_console.exe",
     "--headless",
     "--path",
     "<PROJECT>\\godot_app",
@@ -124,11 +124,6 @@
     "Name": "AMD Radeon HD 8690M",
     "DriverVersion": "15.201.1101.0"
    }
-  ],
-  "disk_c": {
-   "total": 536315899904,
-   "used": 445815590912,
-   "free": 90500308992
-  }
+  ]
  }
 }

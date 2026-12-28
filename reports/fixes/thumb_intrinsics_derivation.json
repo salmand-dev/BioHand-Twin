@@ -200,6 +200,7 @@
   "muscle_fixes_v1",
   "limit_stiffness_v1",
   "thumb_intrinsics_v1",
-  "passive_stiffness_v1"
+  "passive_stiffness_v1",
+  "hypothenar_v1"
  ]
 }

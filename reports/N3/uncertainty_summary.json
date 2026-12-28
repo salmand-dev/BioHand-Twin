@@ -1,0 +1,4849 @@
+{
+ "study": "uncertainty_v2",
+ "study_sha256": "c47bf61bc2c0870b02366e035ec15825d397aa20fa6bb2de26f059c8942e7cc5",
+ "seed": 20261226,
+ "runs": 400,
+ "percentiles": [
+  5,
+  50,
+  95
+ ],
+ "scope": "Covers only the listed published spreads. Not a confidence interval of a real hand: geometry, muscle curves, the task's input and every parameter without a published spread are fixed.",
+ "parameters": {
+  "stiffness_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "flexion_r"
+   ],
+   "relative_sd": 0.349,
+   "shared_through_body_size": 0.0,
+   "own": 0.339,
+   "published": "0.554 ± 0.17, 1.021 ± 0.379 N m/rad (two directions)",
+   "source_file": "data/sources/passive_joint_stiffness.yaml"
+  },
+  "stiffness_deviation_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "deviation_r"
+   ],
+   "relative_sd": 0.346,
+   "shared_through_body_size": 0.0,
+   "own": 0.336,
+   "published": "1.71 ± 0.573, 1.245 ± 0.448 N m/rad (two directions)",
+   "source_file": "data/sources/passive_joint_stiffness.yaml"
+  },
+  "stiffness_pro_sup_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "pro_sup_r"
+   ],
+   "relative_sd": 0.554,
+   "shared_through_body_size": 0.0,
+   "own": 0.517,
+   "published": "0.24 ± 0.135, 0.186 ± 0.101 N m/rad (two directions)",
+   "source_file": "data/sources/passive_joint_stiffness.yaml"
+  },
+  "stiffness_mcp2_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "mcp2_flexion_r"
+   ],
+   "relative_sd": 0.347,
+   "shared_through_body_size": 0.0,
+   "own": 0.337,
+   "published": "0.0366 ± 0.013 N m/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_pm2_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "pm2_flexion_r"
+   ],
+   "relative_sd": 0.442,
+   "shared_through_body_size": 0.0,
+   "own": 0.423,
+   "published": "0.0144 ± 0.0064 N m/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_md2_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "md2_flexion_r"
+   ],
+   "relative_sd": 0.457,
+   "shared_through_body_size": 0.0,
+   "own": 0.435,
+   "published": "0.0029 ± 0.0013 N m/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_mcp2_abduction_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "mcp2_abduction_r"
+   ],
+   "relative_sd": 0.379,
+   "shared_through_body_size": 0.0,
+   "own": 0.367,
+   "published": "0.115 ± 0.044 N m/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_mcp3_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "mcp3_flexion_r"
+   ],
+   "relative_sd": 0.358,
+   "shared_through_body_size": 0.0,
+   "own": 0.347,
+   "published": "0.0383 ± 0.014 N m/rad (22 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_pm3_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "pm3_flexion_r"
+   ],
+   "relative_sd": 0.434,
+   "shared_through_body_size": 0.0,
+   "own": 0.416,
+   "published": "0.0178 ± 0.0077 N m/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_md3_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "md3_flexion_r"
+   ],
+   "relative_sd": 0.443,
+   "shared_through_body_size": 0.0,
+   "own": 0.423,
+   "published": "0.00309 ± 0.0014 N m/rad (22 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_mcp3_abduction_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "mcp3_abduction_r"
+   ],
+   "relative_sd": 0.52,
+   "shared_through_body_size": 0.0,
+   "own": 0.489,
+   "published": "0.122 ± 0.064 N m/rad (20 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_mcp4_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "mcp4_flexion_r"
+   ],
+   "relative_sd": 0.433,
+   "shared_through_body_size": 0.0,
+   "own": 0.415,
+   "published": "0.0261 ± 0.011 N m/rad (21 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_pm4_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "pm4_flexion_r"
+   ],
+   "relative_sd": 0.323,
+   "shared_through_body_size": 0.0,
+   "own": 0.315,
+   "published": "0.013 ± 0.0042 N m/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_md4_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "md4_flexion_r"
+   ],
+   "relative_sd": 0.427,
+   "shared_through_body_size": 0.0,
+   "own": 0.409,
+   "published": "0.00281 ± 0.0012 N m/rad (22 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_mcp4_abduction_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "mcp4_abduction_r"
+   ],
+   "relative_sd": 0.659,
+   "shared_through_body_size": 0.0,
+   "own": 0.6,
+   "published": "0.0997 ± 0.066 N m/rad (22 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_mcp5_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "mcp5_flexion_r"
+   ],
+   "relative_sd": 0.5,
+   "shared_through_body_size": 0.0,
+   "own": 0.472,
+   "published": "0.0127 ± 0.0064 N m/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_pm5_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "pm5_flexion_r"
+   ],
+   "relative_sd": 0.41,
+   "shared_through_body_size": 0.0,
+   "own": 0.394,
+   "published": "0.00497 ± 0.002 N m/rad (20 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_md5_flexion_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "md5_flexion_r"
+   ],
+   "relative_sd": 0.544,
+   "shared_through_body_size": 0.0,
+   "own": 0.509,
+   "published": "0.00174 ± 0.00095 N m/rad (21 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "stiffness_mcp5_abduction_r": {
+   "kind": "joint_stiffness",
+   "targets": [
+    "mcp5_abduction_r"
+   ],
+   "relative_sd": 0.581,
+   "shared_through_body_size": 0.0,
+   "own": 0.54,
+   "published": "0.0369 ± 0.021 N m/rad (21 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_mcp2_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "mcp2_flexion_r"
+   ],
+   "relative_sd": 0.332,
+   "shared_through_body_size": 0.0,
+   "own": 0.323,
+   "published": "0.00103 ± 0.00034 N m s/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_pm2_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "pm2_flexion_r"
+   ],
+   "relative_sd": 0.459,
+   "shared_through_body_size": 0.0,
+   "own": 0.438,
+   "published": "0.000394 ± 0.00018 N m s/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_md2_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "md2_flexion_r"
+   ],
+   "relative_sd": 0.451,
+   "shared_through_body_size": 0.0,
+   "own": 0.43,
+   "published": "8e-05 ± 3.6e-05 N m s/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_mcp2_abduction_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "mcp2_abduction_r"
+   ],
+   "relative_sd": 0.386,
+   "shared_through_body_size": 0.0,
+   "own": 0.372,
+   "published": "0.00295 ± 0.0011 N m s/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_mcp3_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "mcp3_flexion_r"
+   ],
+   "relative_sd": 0.341,
+   "shared_through_body_size": 0.0,
+   "own": 0.332,
+   "published": "0.0012 ± 0.00041 N m s/rad (22 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_pm3_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "pm3_flexion_r"
+   ],
+   "relative_sd": 0.386,
+   "shared_through_body_size": 0.0,
+   "own": 0.372,
+   "published": "0.000524 ± 0.0002 N m s/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_md3_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "md3_flexion_r"
+   ],
+   "relative_sd": 0.41,
+   "shared_through_body_size": 0.0,
+   "own": 0.394,
+   "published": "8.63e-05 ± 3.5e-05 N m s/rad (22 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_mcp3_abduction_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "mcp3_abduction_r"
+   ],
+   "relative_sd": 0.45,
+   "shared_through_body_size": 0.0,
+   "own": 0.429,
+   "published": "0.00356 ± 0.0016 N m s/rad (20 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_mcp4_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "mcp4_flexion_r"
+   ],
+   "relative_sd": 0.426,
+   "shared_through_body_size": 0.0,
+   "own": 0.409,
+   "published": "0.000815 ± 0.00035 N m s/rad (21 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_pm4_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "pm4_flexion_r"
+   ],
+   "relative_sd": 0.348,
+   "shared_through_body_size": 0.0,
+   "own": 0.338,
+   "published": "0.000373 ± 0.00013 N m s/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_md4_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "md4_flexion_r"
+   ],
+   "relative_sd": 0.464,
+   "shared_through_body_size": 0.0,
+   "own": 0.442,
+   "published": "7.22e-05 ± 3.3e-05 N m s/rad (22 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_mcp4_abduction_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "mcp4_abduction_r"
+   ],
+   "relative_sd": 0.552,
+   "shared_through_body_size": 0.0,
+   "own": 0.516,
+   "published": "0.00254 ± 0.0014 N m s/rad (22 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_mcp5_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "mcp5_flexion_r"
+   ],
+   "relative_sd": 0.45,
+   "shared_through_body_size": 0.0,
+   "own": 0.43,
+   "published": "0.000408 ± 0.00018 N m s/rad (23 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_pm5_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "pm5_flexion_r"
+   ],
+   "relative_sd": 0.388,
+   "shared_through_body_size": 0.0,
+   "own": 0.375,
+   "published": "0.000126 ± 4.9e-05 N m s/rad (20 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_md5_flexion_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "md5_flexion_r"
+   ],
+   "relative_sd": 0.445,
+   "shared_through_body_size": 0.0,
+   "own": 0.425,
+   "published": "4.36e-05 ± 1.9e-05 N m s/rad (21 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "damping_mcp5_abduction_r": {
+   "kind": "joint_damping",
+   "targets": [
+    "mcp5_abduction_r"
+   ],
+   "relative_sd": 0.421,
+   "shared_through_body_size": 0.0,
+   "own": 0.404,
+   "published": "0.00103 ± 0.00044 N m s/rad (21 people)",
+   "source_file": "data/sources/finger_passive_dynamics.yaml"
+  },
+  "force_PT": {
+   "kind": "peak_force",
+   "targets": [
+    "PT_r"
+   ],
+   "relative_sd": 0.338,
+   "shared_through_body_size": 0.285,
+   "own": 0.166,
+   "published": "PCSA 6.5 ± 2.2 cm2; share 3.0 ± 0.5 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_PQ": {
+   "kind": "peak_force",
+   "targets": [
+    "PQ_r"
+   ],
+   "relative_sd": 0.514,
+   "shared_through_body_size": 0.389,
+   "own": 0.288,
+   "published": "PCSA 3.7 ± 1.9 cm2; share 1.7 ± 0.5 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_ECRB": {
+   "kind": "peak_force",
+   "targets": [
+    "ECRB_r"
+   ],
+   "relative_sd": 0.28,
+   "shared_through_body_size": 0.219,
+   "own": 0.166,
+   "published": "PCSA 2.5 ± 0.7 cm2; share 1.2 ± 0.2 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_ECRL": {
+   "kind": "peak_force",
+   "targets": [
+    "ECRL_r"
+   ],
+   "relative_sd": 0.444,
+   "shared_through_body_size": 0.391,
+   "own": 0.166,
+   "published": "PCSA 2.7 ± 1.2 cm2; share 1.2 ± 0.2 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_ECU": {
+   "kind": "peak_force",
+   "targets": [
+    "ECU_r"
+   ],
+   "relative_sd": 0.391,
+   "shared_through_body_size": 0.332,
+   "own": 0.18,
+   "published": "PCSA 2.3 ± 0.9 cm2; share 1.1 ± 0.2 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_FCR": {
+   "kind": "peak_force",
+   "targets": [
+    "FCR_r"
+   ],
+   "relative_sd": 0.41,
+   "shared_through_body_size": 0.379,
+   "own": 0.111,
+   "published": "PCSA 3.9 ± 1.6 cm2; share 1.8 ± 0.2 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_FCU": {
+   "kind": "peak_force",
+   "targets": [
+    "FCU_r"
+   ],
+   "relative_sd": 0.303,
+   "shared_through_body_size": 0.226,
+   "own": 0.192,
+   "published": "PCSA 6.6 ± 2.0 cm2; share 3.1 ± 0.6 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_PL": {
+   "kind": "peak_force",
+   "targets": [
+    "PL_r"
+   ],
+   "relative_sd": 0.357,
+   "shared_through_body_size": 0.316,
+   "own": 0.142,
+   "published": "PCSA 1.4 ± 0.5 cm2; share 0.7 ± 0.1 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_EDC": {
+   "kind": "peak_force",
+   "targets": [
+    "EDC2_r",
+    "EDC3_r",
+    "EDC4_r",
+    "EDC5_r"
+   ],
+   "relative_sd": 0.32,
+   "shared_through_body_size": 0.265,
+   "own": 0.166,
+   "published": "PCSA 2.5 ± 0.8 cm2; share 1.2 ± 0.2 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_EDM": {
+   "kind": "peak_force",
+   "targets": [
+    "EDM_r"
+   ],
+   "relative_sd": 0.444,
+   "shared_through_body_size": 0.346,
+   "own": 0.246,
+   "published": "PCSA 0.9 ± 0.4 cm2; share 0.4 ± 0.1 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_EIP": {
+   "kind": "peak_force",
+   "targets": [
+    "EIP_r"
+   ],
+   "relative_sd": 0.25,
+   "shared_through_body_size": 0.0,
+   "own": 0.246,
+   "published": "PCSA 0.8 ± 0.2 cm2; share 0.4 ± 0.1 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_EPL": {
+   "kind": "peak_force",
+   "targets": [
+    "EPL_r"
+   ],
+   "relative_sd": 0.385,
+   "shared_through_body_size": 0.333,
+   "own": 0.166,
+   "published": "PCSA 1.3 ± 0.5 cm2; share 0.6 ± 0.1 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_EPB": {
+   "kind": "peak_force",
+   "targets": [
+    "EPB_r"
+   ],
+   "relative_sd": 0.333,
+   "shared_through_body_size": 0.0,
+   "own": 0.325,
+   "published": "PCSA 0.6 ± 0.2 cm2; share 0.3 ± 0.1 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_FDS": {
+   "kind": "peak_force",
+   "targets": [
+    "FDS2_r",
+    "FDS3_r",
+    "FDS4_r",
+    "FDS5_r"
+   ],
+   "relative_sd": 0.317,
+   "shared_through_body_size": 0.29,
+   "own": 0.107,
+   "published": "PCSA 6.0 ± 1.9 cm2; share 2.8 ± 0.3 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_FDP": {
+   "kind": "peak_force",
+   "targets": [
+    "FDP2_r",
+    "FDP3_r",
+    "FDP4_r",
+    "FDP5_r"
+   ],
+   "relative_sd": 0.381,
+   "shared_through_body_size": 0.353,
+   "own": 0.105,
+   "published": "PCSA 8.4 ± 3.2 cm2; share 3.8 ± 0.4 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_FPL": {
+   "kind": "peak_force",
+   "targets": [
+    "FPL_r"
+   ],
+   "relative_sd": 0.342,
+   "shared_through_body_size": 0.289,
+   "own": 0.166,
+   "published": "PCSA 3.8 ± 1.3 cm2; share 1.8 ± 0.3 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "force_APL": {
+   "kind": "peak_force",
+   "targets": [
+    "APL_r"
+   ],
+   "relative_sd": 0.353,
+   "shared_through_body_size": 0.319,
+   "own": 0.125,
+   "published": "PCSA 1.7 ± 0.6 cm2; share 0.8 ± 0.1 %",
+   "source_file": "data/sources/holzbaur2007_muscle_pcsa.yaml"
+  },
+  "specific_tension_added_muscles": {
+   "kind": "peak_force",
+   "targets": [
+    "APB_r",
+    "FPBs_r",
+    "FPBd_r",
+    "ADPo_r",
+    "ADPt_r",
+    "FDM_r"
+   ],
+   "relative_sd": 0.2,
+   "shared_through_body_size": 0.0,
+   "own": 0.198,
+   "published": "0.55 ± 0.11 N/mm2",
+   "source_file": "data/sources/mirakhorlo2016_thumb.yaml"
+  }
+ },
+ "fixed": [
+  {
+   "parameter": "muscle paths and moment arms",
+   "reason": "wrist moment arms have a published spread, but the model has no moment-arm parameter: they follow from path geometry, which no source gives a spread for"
+  },
+  {
+   "parameter": "peak force of the source model's hand muscles (OP, RI, LU, UI)",
+   "reason": "no range available in the retrieved sources"
+  },
+  {
+   "parameter": "PCSA of the added muscles",
+   "reason": "one specimen; no spread"
+  },
+  {
+   "parameter": "stiffness of the thumb joints",
+   "reason": "assumed in a published model; no measurement"
+  },
+  {
+   "parameter": "difference of wrist stiffness between directions",
+   "reason": "published, but the model's spring is linear and uses the mean"
+  },
+  {
+   "parameter": "muscle curves, optimal lengths and activation time constants",
+   "reason": "generic; no range available in the retrieved sources"
+  },
+  {
+   "parameter": "damping of the wrist, forearm and thumb joints",
+   "reason": "inherited; no source"
+  },
+  {
+   "parameter": "mass and inertia of the finger segments",
+   "reason": "parameters of a published model without a spread. The 23 people's inertia is a calculation from finger size, not a measurement"
+  },
+  {
+   "parameter": "mass and inertia of all other segments",
+   "reason": "inherited numerical floors; no source"
+  },
+  {
+   "parameter": "joint limits",
+   "reason": "source-model values without a spread"
+  },
+  {
+   "parameter": "contact, friction, joint-limit and solver settings",
+   "reason": "numerical settings, not properties of a hand. The friction setting decides whether the pinch keeps its posture (D3)"
+  },
+  {
+   "parameter": "muscle excitation of each task",
+   "reason": "a chosen input, not a measured quantity"
+  }
+ ],
+ "tasks": {
+  "hand_closing": {
+   "runs": 400,
+   "failed_runs": 0,
+   "band_shown": true,
+   "fingerprint_sha256": "1465f3c69ee2607cde229aa8c8cd36f52e2c9abb4b1e8a3d315157ffb55dfe20",
+   "success_criteria_met_share": 1.0,
+   "worst_edge_change_against_all_runs_deg": {
+    "50": 6.94,
+    "100": 6.21,
+    "200": 2.31,
+    "300": 2.14
+   },
+   "joints_without_converged_band": [],
+   "final_angles_deg_of_runs": {
+    "0": [
+     0.004,
+     0.01,
+     0.025,
+     -1.484,
+     2.559,
+     -0.349,
+     -0.105,
+     90.056,
+     15.001,
+     90.261,
+     90.19,
+     90.059,
+     1.343,
+     90.268,
+     90.15,
+     90.058,
+     14.693,
+     90.186,
+     90.193,
+     90.069,
+     -0.714,
+     90.319,
+     90.257
+    ],
+    "1": [
+     0.002,
+     0.005,
+     0.015,
+     -1.484,
+     2.559,
+     -0.349,
+     -0.105,
+     90.028,
+     15.0,
+     90.127,
+     90.091,
+     90.029,
+     1.182,
+     90.132,
+     90.072,
+     90.029,
+     15.0,
+     90.091,
+     90.092,
+     90.034,
+     -0.811,
+     90.157,
+     90.124
+    ]
+   },
+   "joints": {
+    "pro_sup_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.46,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true,
+     "other_shape_change_deg": 0.0
+    },
+    "deviation_r": {
+     "largest_width_deg": 0.01,
+     "at_time_s": 0.44,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.001,
+     "converged": true,
+     "other_shape_change_deg": 0.0
+    },
+    "flexion_r": {
+     "largest_width_deg": 0.02,
+     "at_time_s": 1.3,
+     "final_width_deg": 0.02,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.001,
+     "converged": true,
+     "other_shape_change_deg": 0.0
+    },
+    "cmc_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.16,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true,
+     "other_shape_change_deg": 0.0
+    },
+    "cmc_abduction_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true,
+     "other_shape_change_deg": 0.0
+    },
+    "mp_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.16,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true,
+     "other_shape_change_deg": 0.0
+    },
+    "ip_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.16,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true,
+     "other_shape_change_deg": 0.0
+    },
+    "mcp2_flexion_r": {
+     "largest_width_deg": 30.43,
+     "at_time_s": 0.12,
+     "final_width_deg": 0.07,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.309,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.76
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": -0.68
+      },
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": -0.5
+      }
+     ],
+     "other_shape_change_deg": 5.94
+    },
+    "mcp2_abduction_r": {
+     "largest_width_deg": 13.44,
+     "at_time_s": 0.16,
+     "final_width_deg": 0.45,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.749,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.69
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": -0.55
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.52
+      }
+     ],
+     "other_shape_change_deg": 2.11
+    },
+    "pm2_flexion_r": {
+     "largest_width_deg": 41.31,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.33,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.687,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.58
+      },
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.58
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.57
+      }
+     ],
+     "other_shape_change_deg": 4.89
+    },
+    "md2_flexion_r": {
+     "largest_width_deg": 31.2,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.25,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.297,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": 0.56
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": 0.55
+      },
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": 0.54
+      }
+     ],
+     "other_shape_change_deg": 6.84
+    },
+    "mcp3_flexion_r": {
+     "largest_width_deg": 25.1,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.07,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.17,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": -0.73
+      },
+      {
+       "draw": "stiffness_mcp3_flexion_r",
+       "rank_correlation": -0.72
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": -0.48
+      }
+     ],
+     "other_shape_change_deg": 3.62
+    },
+    "mcp3_abduction_r": {
+     "largest_width_deg": 4.99,
+     "at_time_s": 0.18,
+     "final_width_deg": 0.61,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.455,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.78
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.39
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.36
+      }
+     ],
+     "other_shape_change_deg": 3.82
+    },
+    "pm3_flexion_r": {
+     "largest_width_deg": 34.33,
+     "at_time_s": 0.12,
+     "final_width_deg": 0.33,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.96,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.45
+      },
+      {
+       "draw": "damping_pm3_flexion_r",
+       "rank_correlation": -0.45
+      },
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.4
+      }
+     ],
+     "other_shape_change_deg": 5.76
+    },
+    "md3_flexion_r": {
+     "largest_width_deg": 41.94,
+     "at_time_s": 0.16,
+     "final_width_deg": 0.2,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.314,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.44
+      },
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": 0.38
+      },
+      {
+       "draw": "stiffness_mcp3_flexion_r",
+       "rank_correlation": 0.38
+      }
+     ],
+     "other_shape_change_deg": 7.94
+    },
+    "mcp4_flexion_r": {
+     "largest_width_deg": 36.28,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.07,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.22,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -0.8
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.78
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": -0.5
+      }
+     ],
+     "other_shape_change_deg": 4.89
+    },
+    "mcp4_abduction_r": {
+     "largest_width_deg": 15.54,
+     "at_time_s": 0.14,
+     "final_width_deg": 1.74,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.724,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.66
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.64
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": -0.56
+      }
+     ],
+     "other_shape_change_deg": 5.82
+    },
+    "pm4_flexion_r": {
+     "largest_width_deg": 41.9,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.23,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.955,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": 0.64
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": 0.49
+      },
+      {
+       "draw": "stiffness_mcp5_abduction_r",
+       "rank_correlation": -0.41
+      }
+     ],
+     "other_shape_change_deg": 4.77
+    },
+    "md4_flexion_r": {
+     "largest_width_deg": 36.17,
+     "at_time_s": 0.12,
+     "final_width_deg": 0.25,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.683,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": 0.52
+      },
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": 0.49
+      },
+      {
+       "draw": "stiffness_mcp5_abduction_r",
+       "rank_correlation": -0.43
+      }
+     ],
+     "other_shape_change_deg": 10.27
+    },
+    "mcp5_flexion_r": {
+     "largest_width_deg": 40.15,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.09,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.539,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -0.89
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.78
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": -0.64
+      }
+     ],
+     "other_shape_change_deg": 6.05
+    },
+    "mcp5_abduction_r": {
+     "largest_width_deg": 14.36,
+     "at_time_s": 0.12,
+     "final_width_deg": 0.52,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.628,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -0.78
+      },
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -0.66
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.61
+      }
+     ],
+     "other_shape_change_deg": 2.44
+    },
+    "pm5_flexion_r": {
+     "largest_width_deg": 30.59,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.39,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.13,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": 0.64
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": 0.51
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": 0.5
+      }
+     ],
+     "other_shape_change_deg": 9.34
+    },
+    "md5_flexion_r": {
+     "largest_width_deg": 40.72,
+     "at_time_s": 0.12,
+     "final_width_deg": 0.34,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.118,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": 0.71
+      },
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": 0.57
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": 0.54
+      }
+     ],
+     "other_shape_change_deg": 5.66
+    }
+   }
+  },
+  "hand_opening": {
+   "runs": 400,
+   "failed_runs": 0,
+   "band_shown": true,
+   "fingerprint_sha256": "1465f3c69ee2607cde229aa8c8cd36f52e2c9abb4b1e8a3d315157ffb55dfe20",
+   "success_criteria_met_share": 1.0,
+   "worst_edge_change_against_all_runs_deg": {
+    "50": 3.68,
+    "100": 2.99,
+    "200": 1.94,
+    "300": 2.01
+   },
+   "joints_without_converged_band": [
+    "mcp5_abduction_r"
+   ],
+   "final_angles_deg_of_runs": {
+    "0": [
+     -0.0,
+     -0.005,
+     -0.01,
+     -1.483,
+     2.559,
+     -0.349,
+     -0.105,
+     -0.011,
+     13.957,
+     -0.063,
+     -0.072,
+     -0.009,
+     15.0,
+     -0.043,
+     -0.064,
+     -0.013,
+     15.003,
+     -0.046,
+     -0.131,
+     -0.015,
+     15.001,
+     -0.067,
+     -0.075
+    ],
+    "1": [
+     0.0,
+     -0.003,
+     -0.007,
+     -1.483,
+     2.559,
+     -0.349,
+     -0.105,
+     -0.013,
+     15.001,
+     -0.078,
+     -0.078,
+     -0.005,
+     15.0,
+     -0.024,
+     -0.036,
+     -0.007,
+     15.002,
+     -0.025,
+     -0.074,
+     -0.007,
+     15.0,
+     -0.033,
+     -0.036
+    ]
+   },
+   "joints": {
+    "pro_sup_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.44,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "deviation_r": {
+     "largest_width_deg": 0.01,
+     "at_time_s": 0.38,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "flexion_r": {
+     "largest_width_deg": 0.01,
+     "at_time_s": 0.5,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "cmc_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.08,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "cmc_abduction_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "mp_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "ip_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.08,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "mcp2_flexion_r": {
+     "largest_width_deg": 26.75,
+     "at_time_s": 0.06,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.898,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.98
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": -0.76
+      },
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -0.71
+      }
+     ]
+    },
+    "mcp2_abduction_r": {
+     "largest_width_deg": 12.66,
+     "at_time_s": 0.24,
+     "final_width_deg": 11.84,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.577,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "force_EIP",
+       "rank_correlation": 0.72
+      },
+      {
+       "draw": "stiffness_mcp2_abduction_r",
+       "rank_correlation": -0.53
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": -0.42
+      }
+     ]
+    },
+    "pm2_flexion_r": {
+     "largest_width_deg": 13.95,
+     "at_time_s": 0.02,
+     "final_width_deg": 0.04,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.308,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.9
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.82
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.8
+      }
+     ]
+    },
+    "md2_flexion_r": {
+     "largest_width_deg": 12.88,
+     "at_time_s": 0.04,
+     "final_width_deg": 0.05,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.341,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md2_flexion_r",
+       "rank_correlation": -0.57
+      },
+      {
+       "draw": "stiffness_mcp2_abduction_r",
+       "rank_correlation": -0.41
+      },
+      {
+       "draw": "stiffness_mcp4_abduction_r",
+       "rank_correlation": -0.35
+      }
+     ]
+    },
+    "mcp3_flexion_r": {
+     "largest_width_deg": 25.03,
+     "at_time_s": 0.08,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.367,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_flexion_r",
+       "rank_correlation": -0.94
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.74
+      },
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": -0.73
+      }
+     ]
+    },
+    "mcp3_abduction_r": {
+     "largest_width_deg": 12.34,
+     "at_time_s": 0.16,
+     "final_width_deg": 6.98,
+     "recorded_curve_inside_band_share": 0.987,
+     "half_vs_all_change_deg": 0.615,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.63
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": -0.58
+      },
+      {
+       "draw": "stiffness_mcp3_abduction_r",
+       "rank_correlation": -0.56
+      }
+     ]
+    },
+    "pm3_flexion_r": {
+     "largest_width_deg": 16.99,
+     "at_time_s": 0.04,
+     "final_width_deg": 0.05,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.48,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.85
+      },
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.66
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.64
+      }
+     ]
+    },
+    "md3_flexion_r": {
+     "largest_width_deg": 14.85,
+     "at_time_s": 0.04,
+     "final_width_deg": 0.07,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.66,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.44
+      },
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.37
+      },
+      {
+       "draw": "damping_pm4_flexion_r",
+       "rank_correlation": 0.25
+      }
+     ]
+    },
+    "mcp4_flexion_r": {
+     "largest_width_deg": 30.84,
+     "at_time_s": 0.06,
+     "final_width_deg": 0.02,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.936,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -0.98
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.64
+      },
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -0.57
+      }
+     ]
+    },
+    "mcp4_abduction_r": {
+     "largest_width_deg": 12.67,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.338,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.73
+      },
+      {
+       "draw": "force_EDC",
+       "rank_correlation": 0.39
+      },
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": 0.25
+      }
+     ]
+    },
+    "pm4_flexion_r": {
+     "largest_width_deg": 16.48,
+     "at_time_s": 0.04,
+     "final_width_deg": 0.05,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.863,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm4_flexion_r",
+       "rank_correlation": -0.66
+      },
+      {
+       "draw": "stiffness_mcp3_abduction_r",
+       "rank_correlation": -0.53
+      },
+      {
+       "draw": "damping_md4_flexion_r",
+       "rank_correlation": -0.53
+      }
+     ]
+    },
+    "md4_flexion_r": {
+     "largest_width_deg": 13.8,
+     "at_time_s": 0.04,
+     "final_width_deg": 0.15,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.769,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.5
+      },
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": 0.35
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": 0.3
+      }
+     ]
+    },
+    "mcp5_flexion_r": {
+     "largest_width_deg": 31.25,
+     "at_time_s": 0.06,
+     "final_width_deg": 0.02,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.7,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -0.97
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.62
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.6
+      }
+     ]
+    },
+    "mcp5_abduction_r": {
+     "largest_width_deg": 16.57,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.741,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "force_EDC",
+       "rank_correlation": 0.66
+      },
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.41
+      },
+      {
+       "draw": "force_EDM",
+       "rank_correlation": -0.4
+      }
+     ]
+    },
+    "pm5_flexion_r": {
+     "largest_width_deg": 19.46,
+     "at_time_s": 0.04,
+     "final_width_deg": 0.07,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.792,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm5_flexion_r",
+       "rank_correlation": -0.75
+      },
+      {
+       "draw": "damping_pm5_flexion_r",
+       "rank_correlation": -0.6
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.4
+      }
+     ]
+    },
+    "md5_flexion_r": {
+     "largest_width_deg": 19.85,
+     "at_time_s": 0.04,
+     "final_width_deg": 0.09,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.74,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.49
+      },
+      {
+       "draw": "stiffness_mcp5_abduction_r",
+       "rank_correlation": -0.43
+      },
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": -0.41
+      }
+     ]
+    }
+   }
+  },
+  "pinch": {
+   "runs": 400,
+   "failed_runs": 0,
+   "band_shown": true,
+   "fingerprint_sha256": "26375334c2bf6727a7896d6cf951c15b95213db01f30771f9fb355da67df8432",
+   "success_criteria_met_share": 0.9575,
+   "worst_edge_change_against_all_runs_deg": {
+    "50": 37.84,
+    "100": 36.17,
+    "200": 30.77,
+    "300": 12.07
+   },
+   "joints_without_converged_band": [
+    "cmc_flexion_r",
+    "cmc_abduction_r",
+    "mp_flexion_r",
+    "mcp2_flexion_r",
+    "mcp2_abduction_r",
+    "pm2_flexion_r",
+    "md2_flexion_r"
+   ],
+   "final_angles_deg_of_runs": {
+    "0": [
+     0.0,
+     0.001,
+     0.001,
+     -14.463,
+     0.822,
+     -17.522,
+     -12.032,
+     36.713,
+     -5.483,
+     48.021,
+     45.697,
+     1.373,
+     -0.583,
+     -0.0,
+     -0.002,
+     3.011,
+     -0.258,
+     -0.0,
+     -0.002,
+     3.343,
+     -2.525,
+     -0.001,
+     -0.001
+    ],
+    "1": [
+     0.0,
+     0.0,
+     0.001,
+     -14.446,
+     0.723,
+     -17.625,
+     -11.961,
+     36.729,
+     -5.567,
+     47.942,
+     45.689,
+     1.986,
+     -0.936,
+     -0.0,
+     -0.002,
+     4.035,
+     -0.082,
+     -0.0,
+     -0.002,
+     3.918,
+     -3.158,
+     -0.001,
+     -0.001
+    ]
+   },
+   "joints": {
+    "pro_sup_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 1.02,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "deviation_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.98,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 1.32,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "cmc_flexion_r": {
+     "largest_width_deg": 5.91,
+     "at_time_s": 1.28,
+     "final_width_deg": 2.72,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.937,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": 0.51
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": 0.44
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": 0.38
+      }
+     ]
+    },
+    "cmc_abduction_r": {
+     "largest_width_deg": 1.27,
+     "at_time_s": 0.9,
+     "final_width_deg": 0.53,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 6.147,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "force_EIP",
+       "rank_correlation": -0.25
+      },
+      {
+       "draw": "stiffness_mcp2_abduction_r",
+       "rank_correlation": 0.22
+      },
+      {
+       "draw": "damping_md4_flexion_r",
+       "rank_correlation": -0.21
+      }
+     ]
+    },
+    "mp_flexion_r": {
+     "largest_width_deg": 1.77,
+     "at_time_s": 1.54,
+     "final_width_deg": 1.34,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.536,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_abduction_r",
+       "rank_correlation": 0.71
+      },
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": 0.6
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": 0.56
+      }
+     ]
+    },
+    "ip_flexion_r": {
+     "largest_width_deg": 0.39,
+     "at_time_s": 1.48,
+     "final_width_deg": 0.34,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.378,
+     "converged": true
+    },
+    "mcp2_flexion_r": {
+     "largest_width_deg": 19.16,
+     "at_time_s": 0.64,
+     "final_width_deg": 0.4,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 20.643,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": 0.87
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": 0.83
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": 0.8
+      }
+     ]
+    },
+    "mcp2_abduction_r": {
+     "largest_width_deg": 10.42,
+     "at_time_s": 0.72,
+     "final_width_deg": 2.05,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 7.897,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_abduction_r",
+       "rank_correlation": -0.85
+      },
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.77
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": -0.77
+      }
+     ]
+    },
+    "pm2_flexion_r": {
+     "largest_width_deg": 13.96,
+     "at_time_s": 0.64,
+     "final_width_deg": 0.41,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 30.769,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": 0.92
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": 0.88
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": 0.83
+      }
+     ]
+    },
+    "md2_flexion_r": {
+     "largest_width_deg": 30.52,
+     "at_time_s": 0.7,
+     "final_width_deg": 0.32,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 18.271,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": 0.67
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": 0.66
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": 0.63
+      }
+     ]
+    },
+    "mcp3_flexion_r": {
+     "largest_width_deg": 1.23,
+     "at_time_s": 0.26,
+     "final_width_deg": 0.69,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.068,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.83
+      },
+      {
+       "draw": "force_EDC",
+       "rank_correlation": -0.45
+      }
+     ]
+    },
+    "mcp3_abduction_r": {
+     "largest_width_deg": 0.53,
+     "at_time_s": 0.18,
+     "final_width_deg": 0.52,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.043,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_abduction_r",
+       "rank_correlation": 0.83
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": 0.74
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": 0.6
+      }
+     ]
+    },
+    "pm3_flexion_r": {
+     "largest_width_deg": 0.52,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 0.99,
+     "half_vs_all_change_deg": 0.032,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.85
+      },
+      {
+       "draw": "force_EDC",
+       "rank_correlation": 0.45
+      }
+     ]
+    },
+    "md3_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "mcp4_flexion_r": {
+     "largest_width_deg": 2.45,
+     "at_time_s": 0.1,
+     "final_width_deg": 1.08,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.158,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -0.94
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.92
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": -0.69
+      }
+     ]
+    },
+    "mcp4_abduction_r": {
+     "largest_width_deg": 0.51,
+     "at_time_s": 0.12,
+     "final_width_deg": 0.28,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.06,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -0.93
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.69
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.5
+      }
+     ]
+    },
+    "pm4_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.02,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "md4_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "mcp5_flexion_r": {
+     "largest_width_deg": 1.56,
+     "at_time_s": 0.08,
+     "final_width_deg": 0.88,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.123,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -0.73
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.64
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.6
+      }
+     ]
+    },
+    "mcp5_abduction_r": {
+     "largest_width_deg": 1.8,
+     "at_time_s": 0.08,
+     "final_width_deg": 1.15,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.089,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "damping_mcp5_abduction_r",
+       "rank_correlation": 0.89
+      },
+      {
+       "draw": "stiffness_mcp5_abduction_r",
+       "rank_correlation": 0.87
+      },
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": 0.8
+      }
+     ]
+    },
+    "pm5_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "md5_flexion_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.06,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    }
+   },
+   "follow_up": {
+    "note": "Run after the main results were seen, to explain them.",
+    "missed_by_index_mcp_stiffness": [
+     {
+      "factor_from": 0.41,
+      "factor_to": 0.71,
+      "runs": 80,
+      "missed": 16
+     },
+     {
+      "factor_from": 0.72,
+      "factor_to": 0.87,
+      "runs": 80,
+      "missed": 1
+     },
+     {
+      "factor_from": 0.87,
+      "factor_to": 1.01,
+      "runs": 80,
+      "missed": 0
+     },
+     {
+      "factor_from": 1.01,
+      "factor_to": 1.27,
+      "runs": 80,
+      "missed": 0
+     },
+     {
+      "factor_from": 1.27,
+      "factor_to": 2.38,
+      "runs": 80,
+      "missed": 0
+     }
+    ],
+    "index_mcp_spring_and_damping_only": [
+     {
+      "factor": 0.5,
+      "mean_force_N": 1.02,
+      "lowest_force_N": 0.99,
+      "met": false,
+      "posture_error_deg": 38.9
+     },
+     {
+      "factor": 0.6,
+      "mean_force_N": 1.0,
+      "lowest_force_N": 0.97,
+      "met": false,
+      "posture_error_deg": 36.4
+     },
+     {
+      "factor": 0.7,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.1,
+      "met": true,
+      "posture_error_deg": 8.5
+     },
+     {
+      "factor": 0.8,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.1,
+      "met": true,
+      "posture_error_deg": 8.5
+     },
+     {
+      "factor": 0.9,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.5
+     },
+     {
+      "factor": 1.0,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.5
+     },
+     {
+      "factor": 1.25,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.5
+     },
+     {
+      "factor": 1.5,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.6
+     }
+    ],
+    "body_size_only": [
+     {
+      "body_size_sd": -2.0,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.3
+     },
+     {
+      "body_size_sd": -1.5,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.3
+     },
+     {
+      "body_size_sd": -1.0,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.4
+     },
+     {
+      "body_size_sd": -0.5,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.4
+     },
+     {
+      "body_size_sd": 0.0,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.4
+     },
+     {
+      "body_size_sd": 0.5,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.5
+     },
+     {
+      "body_size_sd": 1.0,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.5
+     },
+     {
+      "body_size_sd": 1.5,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.5
+     },
+     {
+      "body_size_sd": 2.0,
+      "mean_force_N": 1.11,
+      "lowest_force_N": 1.09,
+      "met": true,
+      "posture_error_deg": 8.5
+     }
+    ],
+    "runs_that_missed": {
+     "count": 17,
+     "with_contact_lost": 0,
+     "mean_force_N_min_median_max": [
+      0.6,
+      0.95,
+      1.05
+     ]
+    }
+   }
+  },
+  "power_grip_proxy": {
+   "runs": 400,
+   "failed_runs": 0,
+   "band_shown": true,
+   "fingerprint_sha256": "266bf27498c76936de142857365787e9fb3615d22cf08518493264fcd0f20e60",
+   "success_criteria_met_share": 1.0,
+   "worst_edge_change_against_all_runs_deg": {
+    "50": 27.19,
+    "100": 23.88,
+    "200": 23.86,
+    "300": 23.86
+   },
+   "joints_without_converged_band": [
+    "mp_flexion_r",
+    "pm2_flexion_r",
+    "md2_flexion_r",
+    "mcp3_flexion_r",
+    "md3_flexion_r",
+    "mcp4_abduction_r",
+    "pm4_flexion_r",
+    "md4_flexion_r",
+    "mcp5_flexion_r",
+    "mcp5_abduction_r",
+    "pm5_flexion_r"
+   ],
+   "final_angles_deg_of_runs": {
+    "0": [
+     0.003,
+     0.001,
+     -0.013,
+     -45.058,
+     44.791,
+     -45.113,
+     -75.212,
+     77.311,
+     15.001,
+     90.147,
+     90.146,
+     75.339,
+     7.328,
+     90.156,
+     90.117,
+     90.075,
+     15.018,
+     90.163,
+     90.158,
+     22.247,
+     -15.0,
+     90.294,
+     90.282
+    ],
+    "1": [
+     0.004,
+     0.006,
+     0.01,
+     -44.939,
+     44.746,
+     -45.041,
+     -75.084,
+     65.0,
+     15.001,
+     90.002,
+     90.033,
+     66.063,
+     7.089,
+     90.011,
+     90.022,
+     48.96,
+     3.212,
+     62.194,
+     65.478,
+     3.036,
+     -15.001,
+     90.163,
+     90.196
+    ]
+   },
+   "joints": {
+    "pro_sup_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.34,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.001,
+     "converged": true
+    },
+    "deviation_r": {
+     "largest_width_deg": 0.01,
+     "at_time_s": 0.62,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 0.97,
+     "half_vs_all_change_deg": 0.001,
+     "converged": true
+    },
+    "flexion_r": {
+     "largest_width_deg": 0.04,
+     "at_time_s": 0.72,
+     "final_width_deg": 0.03,
+     "recorded_curve_inside_band_share": 0.941,
+     "half_vs_all_change_deg": 0.008,
+     "converged": true
+    },
+    "cmc_flexion_r": {
+     "largest_width_deg": 7.33,
+     "at_time_s": 0.34,
+     "final_width_deg": 0.24,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.491,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.87
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.47
+      }
+     ]
+    },
+    "cmc_abduction_r": {
+     "largest_width_deg": 15.18,
+     "at_time_s": 0.26,
+     "final_width_deg": 0.09,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.009,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.87
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": 0.47
+      }
+     ]
+    },
+    "mp_flexion_r": {
+     "largest_width_deg": 22.63,
+     "at_time_s": 0.38,
+     "final_width_deg": 0.16,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.457,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.87
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.48
+      }
+     ]
+    },
+    "ip_flexion_r": {
+     "largest_width_deg": 36.77,
+     "at_time_s": 0.3,
+     "final_width_deg": 0.26,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.39,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.87
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.47
+      }
+     ]
+    },
+    "mcp2_flexion_r": {
+     "largest_width_deg": 28.76,
+     "at_time_s": 0.46,
+     "final_width_deg": 23.46,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.267,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.97
+      }
+     ]
+    },
+    "mcp2_abduction_r": {
+     "largest_width_deg": 6.08,
+     "at_time_s": 0.28,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.526,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.92
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.25
+      },
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.23
+      }
+     ]
+    },
+    "pm2_flexion_r": {
+     "largest_width_deg": 30.67,
+     "at_time_s": 0.08,
+     "final_width_deg": 0.34,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.187,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.67
+      },
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.67
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.65
+      }
+     ]
+    },
+    "md2_flexion_r": {
+     "largest_width_deg": 26.8,
+     "at_time_s": 0.18,
+     "final_width_deg": 0.24,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 5.04,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.71
+      },
+      {
+       "draw": "force_FDP",
+       "rank_correlation": 0.51
+      },
+      {
+       "draw": "force_FDS",
+       "rank_correlation": -0.35
+      }
+     ]
+    },
+    "mcp3_flexion_r": {
+     "largest_width_deg": 22.15,
+     "at_time_s": 0.44,
+     "final_width_deg": 19.59,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.175,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.97
+      }
+     ]
+    },
+    "mcp3_abduction_r": {
+     "largest_width_deg": 4.06,
+     "at_time_s": 0.16,
+     "final_width_deg": 0.83,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.375,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_abduction_r",
+       "rank_correlation": 0.75
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": 0.72
+      },
+      {
+       "draw": "stiffness_mcp3_flexion_r",
+       "rank_correlation": 0.55
+      }
+     ]
+    },
+    "pm3_flexion_r": {
+     "largest_width_deg": 26.1,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.33,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.566,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "damping_pm3_flexion_r",
+       "rank_correlation": -0.45
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.44
+      },
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.4
+      }
+     ]
+    },
+    "md3_flexion_r": {
+     "largest_width_deg": 44.75,
+     "at_time_s": 0.26,
+     "final_width_deg": 0.2,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 6.23,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.94
+      },
+      {
+       "draw": "force_FDP",
+       "rank_correlation": 0.2
+      }
+     ]
+    },
+    "mcp4_flexion_r": {
+     "largest_width_deg": 41.18,
+     "at_time_s": 0.46,
+     "final_width_deg": 39.33,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.766,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.97
+      }
+     ]
+    },
+    "mcp4_abduction_r": {
+     "largest_width_deg": 14.72,
+     "at_time_s": 0.4,
+     "final_width_deg": 11.12,
+     "recorded_curve_inside_band_share": 0.98,
+     "half_vs_all_change_deg": 1.878,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.88
+      },
+      {
+       "draw": "force_FDS",
+       "rank_correlation": 0.36
+      }
+     ]
+    },
+    "pm4_flexion_r": {
+     "largest_width_deg": 29.4,
+     "at_time_s": 0.3,
+     "final_width_deg": 25.83,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.766,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.96
+      }
+     ]
+    },
+    "md4_flexion_r": {
+     "largest_width_deg": 33.43,
+     "at_time_s": 0.26,
+     "final_width_deg": 18.45,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 6.371,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.91
+      },
+      {
+       "draw": "force_FDP",
+       "rank_correlation": 0.3
+      }
+     ]
+    },
+    "mcp5_flexion_r": {
+     "largest_width_deg": 84.61,
+     "at_time_s": 0.5,
+     "final_width_deg": 82.99,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 23.863,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.96
+      }
+     ]
+    },
+    "mcp5_abduction_r": {
+     "largest_width_deg": 23.76,
+     "at_time_s": 2.0,
+     "final_width_deg": 23.76,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.64,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.82
+      }
+     ]
+    },
+    "pm5_flexion_r": {
+     "largest_width_deg": 39.58,
+     "at_time_s": 0.18,
+     "final_width_deg": 0.29,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 9.864,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.9
+      },
+      {
+       "draw": "force_FDS",
+       "rank_correlation": 0.28
+      }
+     ]
+    },
+    "md5_flexion_r": {
+     "largest_width_deg": 27.15,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.19,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.156,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.74
+      },
+      {
+       "draw": "force_FDP",
+       "rank_correlation": 0.49
+      },
+      {
+       "draw": "force_FDS",
+       "rank_correlation": -0.35
+      }
+     ]
+    }
+   }
+  },
+  "rest_neutral": {
+   "runs": 400,
+   "failed_runs": 0,
+   "band_shown": true,
+   "fingerprint_sha256": "4c7e788cac2ede40084b0c23c02e59e0811b98434b92e114c194f864c2064b21",
+   "success_criteria_met_share": 0.8325,
+   "worst_edge_change_against_all_runs_deg": {
+    "50": 8.75,
+    "100": 7.82,
+    "200": 3.33,
+    "300": 3.09
+   },
+   "joints_without_converged_band": [
+    "mcp3_flexion_r",
+    "md3_flexion_r"
+   ],
+   "final_angles_deg_of_runs": {
+    "0": [
+     17.97,
+     1.808,
+     21.8,
+     -0.876,
+     1.947,
+     -0.178,
+     -0.072,
+     12.729,
+     0.607,
+     7.033,
+     3.864,
+     17.233,
+     -0.138,
+     6.534,
+     5.211,
+     10.741,
+     -0.809,
+     8.241,
+     8.918,
+     21.884,
+     -1.698,
+     10.58,
+     8.038
+    ],
+    "1": [
+     35.536,
+     4.873,
+     10.428,
+     0.149,
+     2.197,
+     0.294,
+     0.037,
+     17.337,
+     2.76,
+     6.559,
+     4.063,
+     25.78,
+     3.452,
+     7.697,
+     5.399,
+     32.605,
+     1.609,
+     9.938,
+     6.524,
+     49.75,
+     2.142,
+     12.859,
+     5.021
+    ]
+   },
+   "joints": {
+    "pro_sup_r": {
+     "largest_width_deg": 20.15,
+     "at_time_s": 4.0,
+     "final_width_deg": 20.15,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.76,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pro_sup_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "stiffness_flexion_r",
+       "rank_correlation": 0.28
+      }
+     ],
+     "other_shape_change_deg": 6.46
+    },
+    "deviation_r": {
+     "largest_width_deg": 4.4,
+     "at_time_s": 4.0,
+     "final_width_deg": 4.4,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.255,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_deviation_r",
+       "rank_correlation": -0.76
+      },
+      {
+       "draw": "stiffness_pro_sup_r",
+       "rank_correlation": -0.65
+      }
+     ],
+     "other_shape_change_deg": 2.04
+    },
+    "flexion_r": {
+     "largest_width_deg": 14.36,
+     "at_time_s": 3.98,
+     "final_width_deg": 14.36,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.75,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "stiffness_pro_sup_r",
+       "rank_correlation": 0.28
+      }
+     ],
+     "other_shape_change_deg": 3.94
+    },
+    "cmc_flexion_r": {
+     "largest_width_deg": 1.08,
+     "at_time_s": 4.0,
+     "final_width_deg": 1.08,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.034,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pro_sup_r",
+       "rank_correlation": -0.96
+      },
+      {
+       "draw": "stiffness_flexion_r",
+       "rank_correlation": 0.42
+      }
+     ],
+     "other_shape_change_deg": 0.31
+    },
+    "cmc_abduction_r": {
+     "largest_width_deg": 0.47,
+     "at_time_s": 2.42,
+     "final_width_deg": 0.44,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.018,
+     "converged": true,
+     "other_shape_change_deg": 0.15
+    },
+    "mp_flexion_r": {
+     "largest_width_deg": 0.47,
+     "at_time_s": 4.0,
+     "final_width_deg": 0.47,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.004,
+     "converged": true,
+     "other_shape_change_deg": 0.12
+    },
+    "ip_flexion_r": {
+     "largest_width_deg": 0.11,
+     "at_time_s": 4.0,
+     "final_width_deg": 0.11,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.004,
+     "converged": true,
+     "other_shape_change_deg": 0.03
+    },
+    "mcp2_flexion_r": {
+     "largest_width_deg": 21.73,
+     "at_time_s": 0.18,
+     "final_width_deg": 12.56,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.325,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": -0.88
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.73
+      }
+     ],
+     "other_shape_change_deg": 10.58
+    },
+    "mcp2_abduction_r": {
+     "largest_width_deg": 1.95,
+     "at_time_s": 4.0,
+     "final_width_deg": 1.95,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.209,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pro_sup_r",
+       "rank_correlation": -0.73
+      },
+      {
+       "draw": "stiffness_mcp2_abduction_r",
+       "rank_correlation": -0.59
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": -0.47
+      }
+     ],
+     "other_shape_change_deg": 0.72
+    },
+    "pm2_flexion_r": {
+     "largest_width_deg": 10.98,
+     "at_time_s": 0.16,
+     "final_width_deg": 5.64,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.632,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.96
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.87
+      }
+     ],
+     "other_shape_change_deg": 4.97
+    },
+    "md2_flexion_r": {
+     "largest_width_deg": 8.95,
+     "at_time_s": 0.16,
+     "final_width_deg": 3.8,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.746,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md2_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.93
+      },
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.84
+      }
+     ],
+     "other_shape_change_deg": 6.99
+    },
+    "mcp3_flexion_r": {
+     "largest_width_deg": 24.14,
+     "at_time_s": 0.18,
+     "final_width_deg": 15.11,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.333,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": -0.91
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.72
+      }
+     ],
+     "other_shape_change_deg": 6.42
+    },
+    "mcp3_abduction_r": {
+     "largest_width_deg": 3.02,
+     "at_time_s": 0.16,
+     "final_width_deg": 2.43,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.48,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_abduction_r",
+       "rank_correlation": 1.0
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": 0.85
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": 0.72
+      }
+     ],
+     "other_shape_change_deg": 3.79
+    },
+    "pm3_flexion_r": {
+     "largest_width_deg": 12.4,
+     "at_time_s": 0.18,
+     "final_width_deg": 6.22,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.341,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_pm3_flexion_r",
+       "rank_correlation": -0.87
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.81
+      }
+     ],
+     "other_shape_change_deg": 5.45
+    },
+    "md3_flexion_r": {
+     "largest_width_deg": 9.67,
+     "at_time_s": 0.18,
+     "final_width_deg": 4.06,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.035,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.92
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.81
+      }
+     ],
+     "other_shape_change_deg": 5.36
+    },
+    "mcp4_flexion_r": {
+     "largest_width_deg": 32.32,
+     "at_time_s": 0.2,
+     "final_width_deg": 21.32,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.722,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.79
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.61
+      }
+     ],
+     "other_shape_change_deg": 21.76
+    },
+    "mcp4_abduction_r": {
+     "largest_width_deg": 6.54,
+     "at_time_s": 0.14,
+     "final_width_deg": 2.27,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.785,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_abduction_r",
+       "rank_correlation": 1.0
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": 0.88
+      },
+      {
+       "draw": "damping_pm4_flexion_r",
+       "rank_correlation": 0.79
+      }
+     ],
+     "other_shape_change_deg": 9.53
+    },
+    "pm4_flexion_r": {
+     "largest_width_deg": 10.81,
+     "at_time_s": 0.18,
+     "final_width_deg": 6.25,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.55,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm4_flexion_r",
+       "rank_correlation": -0.98
+      },
+      {
+       "draw": "damping_pm4_flexion_r",
+       "rank_correlation": -0.9
+      },
+      {
+       "draw": "stiffness_mcp4_abduction_r",
+       "rank_correlation": -0.82
+      }
+     ],
+     "other_shape_change_deg": 3.23
+    },
+    "md4_flexion_r": {
+     "largest_width_deg": 11.77,
+     "at_time_s": 0.18,
+     "final_width_deg": 5.76,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.679,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md4_flexion_r",
+       "rank_correlation": -0.98
+      },
+      {
+       "draw": "damping_md4_flexion_r",
+       "rank_correlation": -0.86
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.83
+      }
+     ],
+     "other_shape_change_deg": 7.04
+    },
+    "mcp5_flexion_r": {
+     "largest_width_deg": 39.88,
+     "at_time_s": 0.2,
+     "final_width_deg": 26.12,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.529,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.76
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.7
+      }
+     ],
+     "other_shape_change_deg": 34.58
+    },
+    "mcp5_abduction_r": {
+     "largest_width_deg": 9.05,
+     "at_time_s": 0.16,
+     "final_width_deg": 3.63,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.64,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_abduction_r",
+       "rank_correlation": 0.97
+      },
+      {
+       "draw": "damping_mcp5_abduction_r",
+       "rank_correlation": 0.61
+      },
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": 0.61
+      }
+     ],
+     "other_shape_change_deg": 8.81
+    },
+    "pm5_flexion_r": {
+     "largest_width_deg": 19.32,
+     "at_time_s": 0.16,
+     "final_width_deg": 8.84,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.132,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm5_flexion_r",
+       "rank_correlation": -0.98
+      },
+      {
+       "draw": "damping_pm5_flexion_r",
+       "rank_correlation": -0.9
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.68
+      }
+     ],
+     "other_shape_change_deg": 9.29
+    },
+    "md5_flexion_r": {
+     "largest_width_deg": 20.15,
+     "at_time_s": 0.18,
+     "final_width_deg": 7.46,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.72,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.93
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.81
+      }
+     ],
+     "other_shape_change_deg": 24.64
+    }
+   }
+  },
+  "thumb_opposition": {
+   "runs": 400,
+   "failed_runs": 0,
+   "band_shown": true,
+   "fingerprint_sha256": "1465f3c69ee2607cde229aa8c8cd36f52e2c9abb4b1e8a3d315157ffb55dfe20",
+   "success_criteria_met_share": 1.0,
+   "worst_edge_change_against_all_runs_deg": {
+    "50": 9.19,
+    "100": 8.42,
+    "200": 3.69,
+    "300": 3.82
+   },
+   "joints_without_converged_band": [
+    "mcp3_flexion_r",
+    "md3_flexion_r"
+   ],
+   "final_angles_deg_of_runs": {
+    "0": [
+     0.001,
+     0.01,
+     0.009,
+     -45.138,
+     44.819,
+     -45.142,
+     -75.259,
+     90.028,
+     15.0,
+     90.129,
+     90.095,
+     19.188,
+     -4.018,
+     8.232,
+     7.053,
+     10.729,
+     -2.344,
+     8.763,
+     8.985,
+     22.042,
+     -6.588,
+     11.671,
+     9.298
+    ],
+    "1": [
+     0.001,
+     0.005,
+     0.005,
+     -44.996,
+     44.765,
+     -45.05,
+     -75.107,
+     90.013,
+     14.607,
+     90.062,
+     90.045,
+     28.04,
+     -4.125,
+     9.768,
+     7.092,
+     31.196,
+     -8.172,
+     10.422,
+     5.924,
+     47.747,
+     -6.504,
+     13.797,
+     5.896
+    ]
+   },
+   "joints": {
+    "pro_sup_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.46,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "deviation_r": {
+     "largest_width_deg": 0.01,
+     "at_time_s": 0.36,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.001,
+     "converged": true
+    },
+    "flexion_r": {
+     "largest_width_deg": 0.01,
+     "at_time_s": 0.34,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.001,
+     "converged": true
+    },
+    "cmc_flexion_r": {
+     "largest_width_deg": 8.14,
+     "at_time_s": 0.22,
+     "final_width_deg": 0.29,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.393,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.87
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.48
+      }
+     ]
+    },
+    "cmc_abduction_r": {
+     "largest_width_deg": 22.92,
+     "at_time_s": 0.32,
+     "final_width_deg": 0.11,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.072,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.87
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": 0.47
+      }
+     ]
+    },
+    "mp_flexion_r": {
+     "largest_width_deg": 20.88,
+     "at_time_s": 0.26,
+     "final_width_deg": 0.19,
+     "recorded_curve_inside_band_share": 0.987,
+     "half_vs_all_change_deg": 1.663,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.87
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.47
+      }
+     ]
+    },
+    "ip_flexion_r": {
+     "largest_width_deg": 37.43,
+     "at_time_s": 0.26,
+     "final_width_deg": 0.31,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.223,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.87
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.47
+      }
+     ]
+    },
+    "mcp2_flexion_r": {
+     "largest_width_deg": 34.42,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.03,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.133,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.76
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": -0.69
+      },
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": -0.5
+      }
+     ]
+    },
+    "mcp2_abduction_r": {
+     "largest_width_deg": 13.23,
+     "at_time_s": 0.18,
+     "final_width_deg": 2.47,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.866,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.7
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": -0.56
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": -0.54
+      }
+     ]
+    },
+    "pm2_flexion_r": {
+     "largest_width_deg": 43.64,
+     "at_time_s": 0.12,
+     "final_width_deg": 0.17,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.647,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.62
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.62
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.62
+      }
+     ]
+    },
+    "md2_flexion_r": {
+     "largest_width_deg": 34.33,
+     "at_time_s": 0.14,
+     "final_width_deg": 0.13,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.45,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": 0.57
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": 0.56
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": 0.54
+      }
+     ]
+    },
+    "mcp3_flexion_r": {
+     "largest_width_deg": 25.26,
+     "at_time_s": 0.18,
+     "final_width_deg": 16.06,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.695,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": -0.91
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.72
+      }
+     ]
+    },
+    "mcp3_abduction_r": {
+     "largest_width_deg": 3.37,
+     "at_time_s": 0.14,
+     "final_width_deg": 2.88,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.517,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_abduction_r",
+       "rank_correlation": 1.0
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": 0.86
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": 0.72
+      }
+     ]
+    },
+    "pm3_flexion_r": {
+     "largest_width_deg": 13.13,
+     "at_time_s": 0.18,
+     "final_width_deg": 7.69,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.332,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_pm3_flexion_r",
+       "rank_correlation": -0.86
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.8
+      }
+     ]
+    },
+    "md3_flexion_r": {
+     "largest_width_deg": 10.46,
+     "at_time_s": 0.16,
+     "final_width_deg": 5.12,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.165,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.93
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.81
+      }
+     ]
+    },
+    "mcp4_flexion_r": {
+     "largest_width_deg": 33.88,
+     "at_time_s": 0.2,
+     "final_width_deg": 21.33,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.765,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.78
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.61
+      }
+     ]
+    },
+    "mcp4_abduction_r": {
+     "largest_width_deg": 7.02,
+     "at_time_s": 0.14,
+     "final_width_deg": 6.04,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.778,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_abduction_r",
+       "rank_correlation": 1.0
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": 0.87
+      },
+      {
+       "draw": "damping_pm4_flexion_r",
+       "rank_correlation": 0.79
+      }
+     ]
+    },
+    "pm4_flexion_r": {
+     "largest_width_deg": 11.68,
+     "at_time_s": 0.16,
+     "final_width_deg": 6.35,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.73,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm4_flexion_r",
+       "rank_correlation": -0.97
+      },
+      {
+       "draw": "damping_pm4_flexion_r",
+       "rank_correlation": -0.91
+      },
+      {
+       "draw": "stiffness_mcp4_abduction_r",
+       "rank_correlation": -0.81
+      }
+     ]
+    },
+    "md4_flexion_r": {
+     "largest_width_deg": 12.72,
+     "at_time_s": 0.16,
+     "final_width_deg": 5.39,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.968,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md4_flexion_r",
+       "rank_correlation": -0.97
+      },
+      {
+       "draw": "damping_md4_flexion_r",
+       "rank_correlation": -0.88
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.83
+      }
+     ]
+    },
+    "mcp5_flexion_r": {
+     "largest_width_deg": 41.75,
+     "at_time_s": 0.2,
+     "final_width_deg": 24.96,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.337,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.76
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.7
+      }
+     ]
+    },
+    "mcp5_abduction_r": {
+     "largest_width_deg": 10.02,
+     "at_time_s": 0.14,
+     "final_width_deg": 8.96,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.785,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_abduction_r",
+       "rank_correlation": 0.98
+      },
+      {
+       "draw": "damping_mcp5_abduction_r",
+       "rank_correlation": 0.65
+      },
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": 0.64
+      }
+     ]
+    },
+    "pm5_flexion_r": {
+     "largest_width_deg": 20.43,
+     "at_time_s": 0.16,
+     "final_width_deg": 9.35,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.484,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm5_flexion_r",
+       "rank_correlation": -0.98
+      },
+      {
+       "draw": "damping_pm5_flexion_r",
+       "rank_correlation": -0.9
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.69
+      }
+     ]
+    },
+    "md5_flexion_r": {
+     "largest_width_deg": 21.42,
+     "at_time_s": 0.18,
+     "final_width_deg": 8.23,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.988,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.93
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.81
+      }
+     ]
+    }
+   }
+  },
+  "wrist_deviation": {
+   "runs": 400,
+   "failed_runs": 0,
+   "band_shown": true,
+   "fingerprint_sha256": "804d13bfb97e9ea771465757bd4ae106e51cf122a6babd90d463829f21dfbb5f",
+   "success_criteria_met_share": 1.0,
+   "worst_edge_change_against_all_runs_deg": {
+    "50": 8.71,
+    "100": 7.65,
+    "200": 3.68,
+    "300": 3.83
+   },
+   "joints_without_converged_band": [
+    "mcp3_flexion_r",
+    "mcp4_flexion_r",
+    "mcp4_abduction_r"
+   ],
+   "final_angles_deg_of_runs": {
+    "0": [
+     -0.0,
+     -17.157,
+     63.627,
+     -1.763,
+     -0.006,
+     -0.766,
+     -0.173,
+     6.352,
+     -1.521,
+     3.111,
+     1.339,
+     7.645,
+     -2.189,
+     2.559,
+     1.46,
+     4.809,
+     -0.616,
+     3.132,
+     3.431,
+     9.372,
+     0.009,
+     3.269,
+     3.17
+    ],
+    "1": [
+     0.0,
+     -25.021,
+     40.109,
+     -1.834,
+     1.029,
+     -0.679,
+     -0.167,
+     13.994,
+     -1.524,
+     5.508,
+     2.654,
+     17.421,
+     -3.273,
+     5.452,
+     3.366,
+     18.58,
+     -5.197,
+     5.732,
+     3.378,
+     24.767,
+     -3.133,
+     6.881,
+     3.508
+    ]
+   },
+   "joints": {
+    "pro_sup_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 0.26,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true
+    },
+    "deviation_r": {
+     "largest_width_deg": 7.87,
+     "at_time_s": 2.0,
+     "final_width_deg": 7.87,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.623,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "force_ECU",
+       "rank_correlation": -0.52
+      },
+      {
+       "draw": "stiffness_flexion_r",
+       "rank_correlation": -0.47
+      },
+      {
+       "draw": "stiffness_deviation_r",
+       "rank_correlation": 0.38
+      }
+     ]
+    },
+    "flexion_r": {
+     "largest_width_deg": 23.54,
+     "at_time_s": 2.0,
+     "final_width_deg": 23.54,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.255,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "force_FCU",
+       "rank_correlation": 0.65
+      },
+      {
+       "draw": "stiffness_flexion_r",
+       "rank_correlation": -0.57
+      },
+      {
+       "draw": "force_ECU",
+       "rank_correlation": -0.43
+      }
+     ]
+    },
+    "cmc_flexion_r": {
+     "largest_width_deg": 0.22,
+     "at_time_s": 0.1,
+     "final_width_deg": 0.09,
+     "recorded_curve_inside_band_share": 0.99,
+     "half_vs_all_change_deg": 0.014,
+     "converged": true
+    },
+    "cmc_abduction_r": {
+     "largest_width_deg": 1.03,
+     "at_time_s": 2.0,
+     "final_width_deg": 1.03,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.068,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "force_FCU",
+       "rank_correlation": -0.6
+      },
+      {
+       "draw": "stiffness_flexion_r",
+       "rank_correlation": 0.58
+      },
+      {
+       "draw": "force_ECU",
+       "rank_correlation": 0.4
+      }
+     ]
+    },
+    "mp_flexion_r": {
+     "largest_width_deg": 0.15,
+     "at_time_s": 1.18,
+     "final_width_deg": 0.08,
+     "recorded_curve_inside_band_share": 0.99,
+     "half_vs_all_change_deg": 0.009,
+     "converged": true
+    },
+    "ip_flexion_r": {
+     "largest_width_deg": 0.02,
+     "at_time_s": 1.2,
+     "final_width_deg": 0.01,
+     "recorded_curve_inside_band_share": 0.99,
+     "half_vs_all_change_deg": 0.001,
+     "converged": true
+    },
+    "mcp2_flexion_r": {
+     "largest_width_deg": 20.68,
+     "at_time_s": 0.18,
+     "final_width_deg": 7.47,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.428,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": -0.89
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.73
+      }
+     ]
+    },
+    "mcp2_abduction_r": {
+     "largest_width_deg": 6.2,
+     "at_time_s": 0.12,
+     "final_width_deg": 1.17,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.567,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.85
+      }
+     ]
+    },
+    "pm2_flexion_r": {
+     "largest_width_deg": 10.21,
+     "at_time_s": 0.18,
+     "final_width_deg": 3.14,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.759,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.98
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.94
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.87
+      }
+     ]
+    },
+    "md2_flexion_r": {
+     "largest_width_deg": 8.31,
+     "at_time_s": 0.18,
+     "final_width_deg": 1.88,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.168,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md2_flexion_r",
+       "rank_correlation": -0.98
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.92
+      },
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.82
+      }
+     ]
+    },
+    "mcp3_flexion_r": {
+     "largest_width_deg": 24.79,
+     "at_time_s": 0.2,
+     "final_width_deg": 8.85,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.573,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": -0.91
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.72
+      }
+     ]
+    },
+    "mcp3_abduction_r": {
+     "largest_width_deg": 7.47,
+     "at_time_s": 0.1,
+     "final_width_deg": 1.98,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.602,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_abduction_r",
+       "rank_correlation": 0.79
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": 0.72
+      },
+      {
+       "draw": "stiffness_pm4_flexion_r",
+       "rank_correlation": 0.54
+      }
+     ]
+    },
+    "pm3_flexion_r": {
+     "largest_width_deg": 11.9,
+     "at_time_s": 0.2,
+     "final_width_deg": 3.42,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.795,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_pm3_flexion_r",
+       "rank_correlation": -0.87
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.81
+      }
+     ]
+    },
+    "md3_flexion_r": {
+     "largest_width_deg": 9.35,
+     "at_time_s": 0.2,
+     "final_width_deg": 1.96,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.489,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.96
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.91
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.78
+      }
+     ]
+    },
+    "mcp4_flexion_r": {
+     "largest_width_deg": 34.85,
+     "at_time_s": 0.2,
+     "final_width_deg": 9.15,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.675,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -0.99
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.82
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": -0.62
+      }
+     ]
+    },
+    "mcp4_abduction_r": {
+     "largest_width_deg": 8.92,
+     "at_time_s": 0.1,
+     "final_width_deg": 2.58,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.157,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_abduction_r",
+       "rank_correlation": 0.79
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": 0.71
+      },
+      {
+       "draw": "damping_pm4_flexion_r",
+       "rank_correlation": 0.61
+      }
+     ]
+    },
+    "pm4_flexion_r": {
+     "largest_width_deg": 11.87,
+     "at_time_s": 0.2,
+     "final_width_deg": 3.25,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.68,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm4_flexion_r",
+       "rank_correlation": -0.96
+      },
+      {
+       "draw": "damping_pm4_flexion_r",
+       "rank_correlation": -0.89
+      },
+      {
+       "draw": "stiffness_mcp4_abduction_r",
+       "rank_correlation": -0.79
+      }
+     ]
+    },
+    "md4_flexion_r": {
+     "largest_width_deg": 15.24,
+     "at_time_s": 0.2,
+     "final_width_deg": 2.66,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.138,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md4_flexion_r",
+       "rank_correlation": -0.97
+      },
+      {
+       "draw": "damping_md4_flexion_r",
+       "rank_correlation": -0.89
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.82
+      }
+     ]
+    },
+    "mcp5_flexion_r": {
+     "largest_width_deg": 38.22,
+     "at_time_s": 0.22,
+     "final_width_deg": 9.28,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.855,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -1.0
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.75
+      },
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.69
+      }
+     ]
+    },
+    "mcp5_abduction_r": {
+     "largest_width_deg": 11.63,
+     "at_time_s": 0.12,
+     "final_width_deg": 2.71,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.783,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_abduction_r",
+       "rank_correlation": 0.71
+      },
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.59
+      },
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": 0.46
+      }
+     ]
+    },
+    "pm5_flexion_r": {
+     "largest_width_deg": 17.74,
+     "at_time_s": 0.2,
+     "final_width_deg": 4.44,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.447,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_pm5_flexion_r",
+       "rank_correlation": -0.97
+      },
+      {
+       "draw": "damping_pm5_flexion_r",
+       "rank_correlation": -0.89
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.63
+      }
+     ]
+    },
+    "md5_flexion_r": {
+     "largest_width_deg": 16.4,
+     "at_time_s": 0.2,
+     "final_width_deg": 3.54,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.656,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": -0.96
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.9
+      },
+      {
+       "draw": "damping_md2_flexion_r",
+       "rank_correlation": -0.81
+      }
+     ]
+    }
+   }
+  },
+  "wrist_flexion_extension": {
+   "runs": 400,
+   "failed_runs": 0,
+   "band_shown": true,
+   "fingerprint_sha256": "804d13bfb97e9ea771465757bd4ae106e51cf122a6babd90d463829f21dfbb5f",
+   "success_criteria_met_share": 1.0,
+   "worst_edge_change_against_all_runs_deg": {
+    "50": 17.59,
+    "100": 10.71,
+    "200": 5.4,
+    "300": 4.85
+   },
+   "joints_without_converged_band": [
+    "flexion_r",
+    "mcp4_flexion_r",
+    "mcp4_abduction_r",
+    "mcp5_flexion_r",
+    "mcp5_abduction_r"
+   ],
+   "final_angles_deg_of_runs": {
+    "0": [
+     -0.001,
+     -8.277,
+     -70.046,
+     -1.528,
+     2.6,
+     -2.673,
+     -3.972,
+     8.436,
+     0.342,
+     15.134,
+     29.129,
+     15.053,
+     -2.325,
+     15.566,
+     34.798,
+     12.58,
+     -1.803,
+     22.04,
+     6.074,
+     23.587,
+     -8.16,
+     27.204,
+     26.622
+    ],
+    "1": [
+     -0.0,
+     -6.532,
+     -65.46,
+     -0.714,
+     2.462,
+     -0.722,
+     -1.032,
+     13.906,
+     0.15,
+     12.996,
+     16.172,
+     23.249,
+     -2.666,
+     13.267,
+     17.677,
+     30.095,
+     -7.464,
+     13.419,
+     7.343,
+     82.612,
+     -4.196,
+     26.128,
+     9.674
+    ]
+   },
+   "joints": {
+    "pro_sup_r": {
+     "largest_width_deg": 0.0,
+     "at_time_s": 1.62,
+     "final_width_deg": 0.0,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.0,
+     "converged": true,
+     "other_shape_change_deg": 0.0
+    },
+    "deviation_r": {
+     "largest_width_deg": 18.65,
+     "at_time_s": 1.58,
+     "final_width_deg": 5.92,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.077,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.8
+      },
+      {
+       "draw": "force_ECU",
+       "rank_correlation": -0.46
+      }
+     ],
+     "other_shape_change_deg": 4.9
+    },
+    "flexion_r": {
+     "largest_width_deg": 37.33,
+     "at_time_s": 1.54,
+     "final_width_deg": 10.36,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 5.396,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.9
+      },
+      {
+       "draw": "force_ECU",
+       "rank_correlation": -0.25
+      }
+     ],
+     "other_shape_change_deg": 12.1
+    },
+    "cmc_flexion_r": {
+     "largest_width_deg": 1.6,
+     "at_time_s": 2.0,
+     "final_width_deg": 1.6,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.088,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.9
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.31
+      }
+     ],
+     "other_shape_change_deg": 0.08
+    },
+    "cmc_abduction_r": {
+     "largest_width_deg": 0.47,
+     "at_time_s": 1.94,
+     "final_width_deg": 0.46,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.028,
+     "converged": true,
+     "other_shape_change_deg": 0.11
+    },
+    "mp_flexion_r": {
+     "largest_width_deg": 4.17,
+     "at_time_s": 2.0,
+     "final_width_deg": 4.17,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.204,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.92
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.26
+      }
+     ],
+     "other_shape_change_deg": 0.16
+    },
+    "ip_flexion_r": {
+     "largest_width_deg": 6.78,
+     "at_time_s": 2.0,
+     "final_width_deg": 6.78,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.289,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": -0.92
+      },
+      {
+       "draw": "force_FPL",
+       "rank_correlation": -0.24
+      }
+     ],
+     "other_shape_change_deg": 0.31
+    },
+    "mcp2_flexion_r": {
+     "largest_width_deg": 15.92,
+     "at_time_s": 1.48,
+     "final_width_deg": 10.12,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.54,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_flexion_r",
+       "rank_correlation": -0.83
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": -0.73
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.61
+      }
+     ],
+     "other_shape_change_deg": 7.23
+    },
+    "mcp2_abduction_r": {
+     "largest_width_deg": 2.38,
+     "at_time_s": 1.06,
+     "final_width_deg": 0.35,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.165,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp2_abduction_r",
+       "rank_correlation": 0.97
+      },
+      {
+       "draw": "damping_mcp2_abduction_r",
+       "rank_correlation": 0.84
+      },
+      {
+       "draw": "damping_mcp2_flexion_r",
+       "rank_correlation": 0.68
+      }
+     ],
+     "other_shape_change_deg": 1.06
+    },
+    "pm2_flexion_r": {
+     "largest_width_deg": 12.27,
+     "at_time_s": 1.68,
+     "final_width_deg": 9.75,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.123,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.65
+      },
+      {
+       "draw": "damping_pm2_flexion_r",
+       "rank_correlation": -0.6
+      },
+      {
+       "draw": "stiffness_pm2_flexion_r",
+       "rank_correlation": -0.6
+      }
+     ],
+     "other_shape_change_deg": 4.03
+    },
+    "md2_flexion_r": {
+     "largest_width_deg": 35.88,
+     "at_time_s": 1.62,
+     "final_width_deg": 23.33,
+     "recorded_curve_inside_band_share": 0.99,
+     "half_vs_all_change_deg": 1.608,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.86
+      },
+      {
+       "draw": "stiffness_md2_flexion_r",
+       "rank_correlation": -0.27
+      },
+      {
+       "draw": "force_ECU",
+       "rank_correlation": 0.27
+      }
+     ],
+     "other_shape_change_deg": 7.52
+    },
+    "mcp3_flexion_r": {
+     "largest_width_deg": 16.81,
+     "at_time_s": 1.5,
+     "final_width_deg": 14.87,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.66,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_flexion_r",
+       "rank_correlation": -0.91
+      },
+      {
+       "draw": "damping_mcp3_flexion_r",
+       "rank_correlation": -0.81
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.62
+      }
+     ],
+     "other_shape_change_deg": 5.53
+    },
+    "mcp3_abduction_r": {
+     "largest_width_deg": 4.01,
+     "at_time_s": 1.08,
+     "final_width_deg": 1.83,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.65,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp3_abduction_r",
+       "rank_correlation": 0.99
+      },
+      {
+       "draw": "damping_mcp3_abduction_r",
+       "rank_correlation": 0.88
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": 0.71
+      }
+     ],
+     "other_shape_change_deg": 5.3
+    },
+    "pm3_flexion_r": {
+     "largest_width_deg": 14.61,
+     "at_time_s": 1.6,
+     "final_width_deg": 11.14,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 0.837,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.79
+      },
+      {
+       "draw": "stiffness_pm3_flexion_r",
+       "rank_correlation": -0.46
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.42
+      }
+     ],
+     "other_shape_change_deg": 4.76
+    },
+    "md3_flexion_r": {
+     "largest_width_deg": 40.44,
+     "at_time_s": 1.68,
+     "final_width_deg": 30.57,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 3.13,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.75
+      },
+      {
+       "draw": "stiffness_md3_flexion_r",
+       "rank_correlation": -0.33
+      },
+      {
+       "draw": "damping_md3_flexion_r",
+       "rank_correlation": -0.29
+      }
+     ],
+     "other_shape_change_deg": 9.15
+    },
+    "mcp4_flexion_r": {
+     "largest_width_deg": 25.89,
+     "at_time_s": 1.84,
+     "final_width_deg": 22.72,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 4.281,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -0.84
+      },
+      {
+       "draw": "damping_mcp4_flexion_r",
+       "rank_correlation": -0.62
+      },
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -0.49
+      }
+     ],
+     "other_shape_change_deg": 33.96
+    },
+    "mcp4_abduction_r": {
+     "largest_width_deg": 6.59,
+     "at_time_s": 1.74,
+     "final_width_deg": 5.15,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.125,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp4_abduction_r",
+       "rank_correlation": 0.96
+      },
+      {
+       "draw": "damping_mcp4_abduction_r",
+       "rank_correlation": 0.82
+      },
+      {
+       "draw": "damping_pm4_flexion_r",
+       "rank_correlation": 0.76
+      }
+     ],
+     "other_shape_change_deg": 9.16
+    },
+    "pm4_flexion_r": {
+     "largest_width_deg": 17.71,
+     "at_time_s": 1.7,
+     "final_width_deg": 16.15,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.166,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.71
+      },
+      {
+       "draw": "stiffness_pm4_flexion_r",
+       "rank_correlation": -0.52
+      },
+      {
+       "draw": "damping_md4_flexion_r",
+       "rank_correlation": -0.46
+      }
+     ],
+     "other_shape_change_deg": 2.99
+    },
+    "md4_flexion_r": {
+     "largest_width_deg": 10.68,
+     "at_time_s": 1.86,
+     "final_width_deg": 7.46,
+     "recorded_curve_inside_band_share": 0.98,
+     "half_vs_all_change_deg": 0.765,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_md4_flexion_r",
+       "rank_correlation": -0.75
+      },
+      {
+       "draw": "damping_md4_flexion_r",
+       "rank_correlation": -0.68
+      },
+      {
+       "draw": "damping_md5_flexion_r",
+       "rank_correlation": -0.64
+      }
+     ],
+     "other_shape_change_deg": 6.22
+    },
+    "mcp5_flexion_r": {
+     "largest_width_deg": 38.96,
+     "at_time_s": 2.0,
+     "final_width_deg": 38.96,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 4.587,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": -0.94
+      },
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": -0.61
+      },
+      {
+       "draw": "damping_mcp5_flexion_r",
+       "rank_correlation": -0.6
+      }
+     ],
+     "other_shape_change_deg": 45.6
+    },
+    "mcp5_abduction_r": {
+     "largest_width_deg": 12.62,
+     "at_time_s": 2.0,
+     "final_width_deg": 12.62,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 1.345,
+     "converged": false,
+     "drivers_at_largest_width": [
+      {
+       "draw": "stiffness_mcp5_abduction_r",
+       "rank_correlation": 0.9
+      },
+      {
+       "draw": "damping_mcp5_abduction_r",
+       "rank_correlation": 0.51
+      },
+      {
+       "draw": "stiffness_md5_flexion_r",
+       "rank_correlation": 0.51
+      }
+     ],
+     "other_shape_change_deg": 6.48
+    },
+    "pm5_flexion_r": {
+     "largest_width_deg": 23.15,
+     "at_time_s": 1.68,
+     "final_width_deg": 20.63,
+     "recorded_curve_inside_band_share": 0.99,
+     "half_vs_all_change_deg": 1.812,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.61
+      },
+      {
+       "draw": "damping_pm5_flexion_r",
+       "rank_correlation": -0.36
+      },
+      {
+       "draw": "stiffness_pm5_flexion_r",
+       "rank_correlation": -0.34
+      }
+     ],
+     "other_shape_change_deg": 4.81
+    },
+    "md5_flexion_r": {
+     "largest_width_deg": 26.61,
+     "at_time_s": 1.62,
+     "final_width_deg": 22.1,
+     "recorded_curve_inside_band_share": 1.0,
+     "half_vs_all_change_deg": 2.047,
+     "converged": true,
+     "drivers_at_largest_width": [
+      {
+       "draw": "body_size",
+       "rank_correlation": 0.53
+      },
+      {
+       "draw": "stiffness_mcp5_flexion_r",
+       "rank_correlation": 0.46
+      },
+      {
+       "draw": "stiffness_mcp4_flexion_r",
+       "rank_correlation": 0.42
+      }
+     ],
+     "other_shape_change_deg": 15.03
+    }
+   }
+  }
+ }
+}

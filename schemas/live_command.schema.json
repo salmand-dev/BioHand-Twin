@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "biohand-twin/live_command/1",
+  "title": "BioHand live link: command from the client (protocol 1)",
+  "description": "docs/LIVE_LINK.md. Semantic checks (actuator names, joint range, mode) are made by livelink.core. set_lesion (N1) was added to protocol 1 as an optional extension.",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "values"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_excitation"
+        },
+        "values": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 64,
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "group",
+        "value"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_group"
+        },
+        "group": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "mode"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_mode"
+        },
+        "mode": {
+          "enum": [
+            "muscle",
+            "neural"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "minProperties": 2,
+      "properties": {
+        "type": {
+          "const": "set_neural"
+        },
+        "target_flexion_rad": {
+          "type": "number"
+        },
+        "feedback": {
+          "type": "boolean"
+        },
+        "delay_steps": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 240
+        },
+        "stretch_reflex": {
+          "type": "boolean"
+        },
+        "reflex_gain_scale": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "motor_unit_pool": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "reset"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "paused"
+      ],
+      "properties": {
+        "type": {
+          "const": "pause"
+        },
+        "paused": {
+          "type": "boolean"
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "target"
+      ],
+      "properties": {
+        "type": {
+          "const": "set_lesion"
+        },
+        "target": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "shared": {
+          "enum": [
+            "keep",
+            "remove"
+          ]
+        }
+      }
+    }
+  ]
+}

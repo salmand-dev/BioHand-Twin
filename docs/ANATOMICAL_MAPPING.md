@@ -77,8 +77,6 @@ Only these units can move relative to each other. The UI contract is `simulation
 
 | Structure | Type | Gap |
 |---|---|---|
-| abductor digiti minimi | muscle | M2 |
-| flexor digiti minimi brevis | muscle | M2 |
 | opponens digiti minimi | muscle | M2 |
 | supinator | muscle | M3 (in MyoArm, pruned from hand) |
 | biceps brachii | muscle | M3 (in MyoArm, pruned from hand) |

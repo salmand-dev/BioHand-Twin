@@ -1,0 +1,29 @@
+# Does the pinch do better when its target arrives after 0.75 s instead of 0.5 s? (D6)
+# Written on 2026-12-28, before any run of 0.75 s on draws 100 to 399.
+study_id: pinch_start_v2
+decision: "project owner, 2026-12-28: fix 0.75 s and test it on 400 runs; adopt it only if it does better"
+follows: data/experiments/pinch_start_v1.yaml       # unchanged; its rules chose 0.5 s, and 0.75 s met them too
+candidate_s: 0.75                                    # fixed: no other time is tried in this study
+current_s: 0.5
+changed_setting: target_reached_at_s. Everything else is the same, also the draws, so each run of one time has its partner
+draws: {study: data/experiments/uncertainty_v2.yaml, runs: 400, seen_before: [0, 99], unseen: [100, 399]}
+known_when_this_was_written:
+  draws_0_to_99: {passed_at_0.5_s: 90, passed_at_0.75_s: 100}      # the reason for this study, so these runs cannot test it
+  draws_100_to_399: {passed_at_0.5_s: 293, passed_at_0.75_s: not run}
+passed: a run meets all unchanged success criteria of the task (contact held, force, posture)
+rules:                                               # 0.75 s is adopted only if it meets all of them
+  1_unseen: >-
+    of the 300 unseen draws more pass at 0.75 s than at 0.5 s, and the difference is not chance: exact one-sided sign test on the
+    draws that pass at one time only, p at most 0.05. With 7 misses at 0.5 s this needs at least 5 repaired and none newly missed,
+    or all 7 repaired and at most 1 newly missed
+  2_all: of all 400 draws more pass at 0.75 s than at 0.5 s
+  3_course: of all 400 draws at least as many pass and stay within 20 degrees of the moving target the whole time
+  4_healthy: no run at 0.75 s stops early or raises a solver warning
+sign_test_limit: 0.05
+course_limit_rad: 0.35
+reported_only: [mean force, posture error, runs in which an index joint goes beyond 88 degrees, joints without an uncertainty band]
+if_a_rule_fails: the pinch keeps 0.5 s, and the result is reported
+after_adoption: >-
+  repeat for the pinch only: P5, P6, P8 sensitivity, the playback run and the uncertainty band, with the rules of uncertainty_v2.yaml
+  unchanged. The pinch with 0.5 s is kept in data/experiments/archive/d5/pinch.yaml
+not_a_claim: neither time is measured. A higher share of passed runs does not make the closing time more human

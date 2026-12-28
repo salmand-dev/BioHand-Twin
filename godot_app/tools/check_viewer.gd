@@ -9,6 +9,10 @@ const PHYSICS_TYPES := ["PhysicsBody3D", "CollisionShape3D", "CollisionObject3D"
 func _initialize() -> void:
 	var main: Node3D = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
+	if not ("frames" in main):            # main.gd failed to load (e.g. a parse error): stop now, do not hang
+		print("CHECK_FAIL main.gd did not load")
+		quit(1)
+		return
 	await process_frame
 	await process_frame
 	var out := {"runs": {}, "physics_nodes": [], "visual_nodes": main.visual_nodes.size(),
@@ -71,6 +75,36 @@ func _initialize() -> void:
 	out["playback"] = {"frame_when_paused": idle_frame, "frame_after_0p5s": main.frame_index,
 		"time_after_0p5s": main.frames[main.frame_index]["time_s"]}
 	main.playing = false
+	# illustrative anatomy (N2): on by default where its local files exist, otherwise disabled
+	main.apply_frame(0)
+	out["shapes"] = {"available": main.shapes_available, "layer_disabled": main.layer_shapes.disabled,
+		"default_on": main.layer_shapes.button_pressed, "natural_colours_default_on": main.layer_natural.button_pressed,
+		"vertices": main.shape_vertices, "activation_legend_shown": main.activation_legend.visible}
+	main.layer_natural.button_pressed = false
+	out["shapes"]["activation_legend_shown_without_natural_colours"] = main.activation_legend.visible
+	main.layer_natural.button_pressed = true
+	out["nerves"] = {"available": main.nerves_available, "layer_disabled": main.layer_nerves.disabled,
+		"default_on": main.layer_nerves.button_pressed, "vertices": main.nerve_vertices}
+	main.layer_nerves.button_pressed = false
+	out["nerves"]["hidden_when_off"] = main.nerve_vertices == 0 and not main.nerve_instance.visible
+	main.layer_nerves.button_pressed = main.nerves_available
+	main.layer_shapes.button_pressed = false
+	# muscle tubes: built around the telemetry paths; radius follows the declared peak-force scale
+	main.apply_frame(0)
+	out["tubes"] = {"default_on": main.layer_tubes.button_pressed, "triangles": main.tube_triangles,
+		"radius_FDM_r": main.muscle_radius["FDM_r"], "radius_PT_r": main.muscle_radius["PT_r"]}
+	main.layer_tubes.button_pressed = false
+	out["tubes"]["lines_when_off"] = main.tube_triangles == 0 and main.muscle_instance.material_override == main.line_material
+	main.layer_tubes.button_pressed = true
+	main.layer_muscles.button_pressed = false
+	out["tubes"]["hidden_with_muscle_layer"] = main.tube_triangles == 0 and main.tube_mesh.get_surface_count() == 0
+	main.layer_muscles.button_pressed = true
+	# views: the forearm view stands farther back than the hand view
+	main.fit_view()
+	var near: float = main.camera.get("distance")
+	main.whole_button.button_pressed = true
+	out["forearm_view_distance_ratio"] = main.camera.get("distance") / near
+	main.whole_button.button_pressed = false
 	# layers: scaffold hidden by default
 	var hum: MeshInstance3D = main.visual_nodes["humerus_r__visual"]
 	out["scaffold_hidden_by_default"] = not hum.visible
@@ -160,6 +194,48 @@ func _initialize() -> void:
 	out["muscle_filter_pollicis_rows"] = shown
 	main.muscle_filter.text = ""
 	main._apply_muscle_filter()
+	# uncertainty band: shown for the matching model only, per joint, and refused otherwise
+	var band := {}
+	var joint_with_band := {}
+	for run_id in runs:
+		main.load_run(run_id)
+		var shown_joints := 0
+		var curve_ok := true
+		for i in main.joint_select.item_count:
+			main.joint_select.select(i)
+			main._refresh_plot()
+			var n: int = main.plot.band_lo.size()
+			if n > 0:
+				shown_joints += 1
+				joint_with_band[run_id] = i
+				curve_ok = curve_ok and n == main.plot.times.size()
+			elif main.plot.band_note.contains("not converged"):
+				out["band_missing_note"] = main.plot.band_note
+		band[run_id] = {"joints_with_band": shown_joints, "length_matches": curve_ok}
+	out["bands"] = band
+	# a joint that has a band, so that the next two checks can fail
+	var band_run: String = joint_with_band.keys()[0] if not joint_with_band.is_empty() else runs[0]
+	main.load_run(band_run)
+	main.joint_select.select(joint_with_band.get(band_run, 0))
+	main._refresh_plot()
+	out["band_shown_before_switching_off"] = not main.plot.band_lo.is_empty()
+	out["band_note"] = main.plot.band_note
+	main.band_toggle.button_pressed = false
+	out["band_hidden_when_off"] = main.plot.band_lo.is_empty() and main.plot.band_note == ""
+	main.band_toggle.button_pressed = true
+	main.run_meta["model"]["fingerprint_sha256"] = "another model"
+	main._load_band(main.current_run)
+	main._refresh_plot()
+	out["band_refused_for_other_model"] = main.plot.band_lo.is_empty()
+	out["band_refused_note"] = main.plot.band_note
+	# same model, other task settings: only the task's hash tells them apart
+	main.load_run("pinch")
+	out["pinch_band_before"] = not main.band_doc.is_empty()
+	main.run_meta["simulation"]["task"]["sha256"] = "another controller"
+	main._load_band("pinch")
+	out["pinch_band_refused_for_other_task"] = main.band_doc.is_empty()
+	out["pinch_band_refused_note"] = main.band_reason
+	main.load_run(runs[0])
 	# selection: a bone selects its joint in the plot; a muscle row shows its data
 	main.select_body("distal_thumb_r")
 	out["plot_follows_bone"] = main.joint_select.get_item_metadata(main.joint_select.selected)

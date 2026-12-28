@@ -2,49 +2,49 @@
  "settling": {
   "baseline": {
    "2 s": {
-    "force_N": 272.71,
-    "final_qvel_rad_s": 0.1035
+    "force_N": 272.72,
+    "final_qvel_rad_s": 0.1036
    },
    "4 s": {
-    "force_N": 272.32,
-    "final_qvel_rad_s": 0.0004
+    "force_N": 272.34,
+    "final_qvel_rad_s": 0.0005
    },
    "8 s": {
-    "force_N": 272.34,
+    "force_N": 272.35,
     "final_qvel_rad_s": 0.0001
    }
   },
   "hand inertia x0.1": {
    "2 s": {
-    "force_N": 338.58,
-    "final_qvel_rad_s": 0.0261
+    "force_N": 338.64,
+    "final_qvel_rad_s": 0.026
    },
    "4 s": {
-    "force_N": 340.03,
-    "final_qvel_rad_s": 0.0004
+    "force_N": 340.04,
+    "final_qvel_rad_s": 0.0003
    },
    "8 s": {
-    "force_N": 340.03,
-    "final_qvel_rad_s": 0.0002
+    "force_N": 340.04,
+    "final_qvel_rad_s": 0.0005
    }
   },
   "hand inertia x10": {
    "2 s": {
-    "force_N": 244.53,
-    "final_qvel_rad_s": 0.058
+    "force_N": 244.54,
+    "final_qvel_rad_s": 0.0579
    },
    "4 s": {
-    "force_N": 243.99,
+    "force_N": 244.0,
     "final_qvel_rad_s": 0.0166
    },
    "8 s": {
-    "force_N": 244.1,
+    "force_N": 244.11,
     "final_qvel_rad_s": 0.0015
    }
   }
  },
  "inertia_spread_N": {
-  "2 s": 94.05,
+  "2 s": 94.1,
   "4 s": 96.04,
   "8 s": 95.93
  },
@@ -52,54 +52,54 @@
   "k=20000 N/m, d=200 N s/m": {
    "rows": {
     "baseline": {
-     "force_N": 244.18,
+     "force_N": 244.19,
      "final_qvel_rad_s": 0.0
     },
     "hand inertia x0.1": {
-     "force_N": 251.29,
+     "force_N": 251.31,
      "final_qvel_rad_s": 0.0
     },
     "hand inertia x10": {
-     "force_N": 240.36,
+     "force_N": 240.37,
      "final_qvel_rad_s": 0.003
     }
    },
-   "inertia_spread_N": 10.93
+   "inertia_spread_N": 10.94
   },
   "k=100000 N/m, d=400 N s/m": {
    "rows": {
     "baseline": {
-     "force_N": 241.7,
+     "force_N": 241.71,
      "final_qvel_rad_s": 0.0
     },
     "hand inertia x0.1": {
-     "force_N": 244.23,
+     "force_N": 244.25,
      "final_qvel_rad_s": 0.0
     },
     "hand inertia x10": {
-     "force_N": 239.56,
+     "force_N": 239.57,
      "final_qvel_rad_s": 0.0093
     }
    },
-   "inertia_spread_N": 4.67
+   "inertia_spread_N": 4.68
   }
  },
  "activation_sweep_4s": {
   "0.10": {
-   "force_N": 45.99,
+   "force_N": 46.0,
    "final_qvel_rad_s": 0.1615
   },
   "0.25": {
-   "force_N": 127.22,
+   "force_N": 127.24,
    "final_qvel_rad_s": 0.0043
   },
   "0.50": {
-   "force_N": 272.32,
-   "final_qvel_rad_s": 0.0004
+   "force_N": 272.34,
+   "final_qvel_rad_s": 0.0005
   },
   "0.75": {
    "force_N": 486.52,
-   "final_qvel_rad_s": 0.0029
+   "final_qvel_rad_s": 0.0026
   },
   "1.00": {
    "force_N": 658.41,
@@ -108,15 +108,15 @@
  },
  "fmax_sweep_4s": {
   "F_max x0.8": {
-   "force_N": 212.27,
+   "force_N": 212.29,
    "final_qvel_rad_s": 0.0002
   },
   "F_max x1.0": {
-   "force_N": 272.32,
-   "final_qvel_rad_s": 0.0004
+   "force_N": 272.34,
+   "final_qvel_rad_s": 0.0005
   },
   "F_max x1.2": {
-   "force_N": 347.89,
+   "force_N": 347.88,
    "final_qvel_rad_s": 0.0001
   }
  },

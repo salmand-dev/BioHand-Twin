@@ -1,0 +1,1557 @@
+{
+ "description": "N2 step 2 (local): fit the extracted BodyParts3D meshes to the model and bind each muscle to its MuJoCo paths.",
+ "registration": {
+  "forearm": {
+   "bones": 2,
+   "scale": 0.001047252528545065,
+   "rms_mm": 3.336295172590847
+  },
+  "hand": {
+   "bones": 12,
+   "scale": 0.0008579245057562135,
+   "rms_mm": 1.5662887084730384
+  }
+ },
+ "muscles": {
+  "pronator_teres": {
+   "segment": "forearm",
+   "actuators": [
+    "PT_r"
+   ],
+   "vertices": 2302,
+   "faces": 4604,
+   "volumes": {
+    "solid_ml": 16.83,
+    "belly_ml": 13.94
+   },
+   "tendon_radius_mm": {
+    "measured": 1.87,
+    "used": 1.87
+   },
+   "belly": {
+    "PT_r": {
+     "belly_length_mm": 123.2,
+     "path_length_mm": 155.8
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 19.1,
+    "max": 25.6
+   }
+  },
+  "flexor_carpi_radialis": {
+   "segment": "forearm",
+   "actuators": [
+    "FCR_r"
+   ],
+   "vertices": 3042,
+   "faces": 6072,
+   "volumes": {
+    "solid_ml": 21.93,
+    "belly_ml": 18.28
+   },
+   "tendon_radius_mm": {
+    "measured": 1.9,
+    "used": 1.9
+   },
+   "belly": {
+    "FCR_r": {
+     "belly_length_mm": 182.4,
+     "path_length_mm": 311.0
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 8.1,
+    "max": 10.2
+   }
+  },
+  "palmaris_longus": {
+   "segment": "forearm",
+   "actuators": [
+    "PL_r"
+   ],
+   "vertices": 2240,
+   "faces": 4468,
+   "volumes": {
+    "solid_ml": 15.29,
+    "belly_ml": 8.84
+   },
+   "tendon_radius_mm": {
+    "measured": 1.79,
+    "used": 1.79
+   },
+   "belly": {
+    "PL_r": {
+     "belly_length_mm": 122.3,
+     "path_length_mm": 337.0
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 15.0,
+    "max": 15.7
+   }
+  },
+  "flexor_carpi_ulnaris": {
+   "segment": "forearm",
+   "actuators": [
+    "FCU_r"
+   ],
+   "vertices": 5623,
+   "faces": 11248,
+   "volumes": {
+    "solid_ml": 45.8,
+    "belly_ml": 40.94
+   },
+   "tendon_radius_mm": {
+    "measured": 1.34,
+    "used": 1.34
+   },
+   "belly": {
+    "FCU_r": {
+     "belly_length_mm": 227.2,
+     "path_length_mm": 313.3
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 27.0,
+    "max": 29.9
+   }
+  },
+  "flexor_digitorum_superficialis": {
+   "segment": "forearm",
+   "actuators": [
+    "FDS2_r",
+    "FDS3_r",
+    "FDS4_r",
+    "FDS5_r"
+   ],
+   "vertices": 8744,
+   "faces": 17468,
+   "volumes": {
+    "solid_ml": 62.94,
+    "belly_ml": 56.48
+   },
+   "tendon_radius_mm": {
+    "measured": 1.19,
+    "used": 1.19
+   },
+   "belly": {
+    "guide": {
+     "belly_length_mm": 235.5,
+     "path_length_mm": 247.3
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 7.5,
+    "max": 13.3
+   }
+  },
+  "flexor_digitorum_profundus": {
+   "segment": "forearm",
+   "actuators": [
+    "FDP2_r",
+    "FDP3_r",
+    "FDP4_r",
+    "FDP5_r"
+   ],
+   "vertices": 6713,
+   "faces": 13392,
+   "volumes": {
+    "solid_ml": 53.28,
+    "belly_ml": 48.16
+   },
+   "tendon_radius_mm": {
+    "measured": 1.29,
+    "used": 1.29
+   },
+   "belly": {
+    "guide": {
+     "belly_length_mm": 169.2,
+     "path_length_mm": 197.3
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 7.1,
+    "max": 12.5
+   }
+  },
+  "flexor_pollicis_longus": {
+   "segment": "forearm",
+   "actuators": [
+    "FPL_r"
+   ],
+   "vertices": 1214,
+   "faces": 2416,
+   "volumes": {
+    "solid_ml": 5.32,
+    "belly_ml": 2.24
+   },
+   "tendon_radius_mm": {
+    "measured": 0.96,
+    "used": 0.96
+   },
+   "belly": {
+    "FPL_r": {
+     "belly_length_mm": 79.3,
+     "path_length_mm": 264.1
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 4.5,
+    "max": 9.2
+   }
+  },
+  "pronator_quadratus": {
+   "segment": "forearm",
+   "actuators": [
+    "PQ_r"
+   ],
+   "vertices": 850,
+   "faces": 1692,
+   "volumes": {
+    "solid_ml": 6.47,
+    "belly_ml": 4.63
+   },
+   "tendon_radius_mm": {
+    "measured": 1.01,
+    "used": 1.01
+   },
+   "belly": {
+    "PQ_r": {
+     "belly_length_mm": 22.1,
+     "path_length_mm": 31.1
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 6.9,
+    "max": 14.2
+   }
+  },
+  "extensor_carpi_radialis_longus": {
+   "segment": "forearm",
+   "actuators": [
+    "ECRL_r"
+   ],
+   "vertices": 3020,
+   "faces": 6036,
+   "volumes": {
+    "solid_ml": 25.01,
+    "belly_ml": 21.84
+   },
+   "tendon_radius_mm": {
+    "measured": 1.92,
+    "used": 1.92
+   },
+   "belly": {
+    "ECRL_r": {
+     "belly_length_mm": 202.6,
+     "path_length_mm": 332.2
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 7.6,
+    "max": 12.1
+   }
+  },
+  "extensor_carpi_radialis_brevis": {
+   "segment": "forearm",
+   "actuators": [
+    "ECRB_r"
+   ],
+   "vertices": 2701,
+   "faces": 5396,
+   "volumes": {
+    "solid_ml": 19.57,
+    "belly_ml": 17.18
+   },
+   "tendon_radius_mm": {
+    "measured": 1.26,
+    "used": 1.26
+   },
+   "belly": {
+    "ECRB_r": {
+     "belly_length_mm": 185.9,
+     "path_length_mm": 285.6
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 12.1,
+    "max": 21.5
+   }
+  },
+  "extensor_digitorum": {
+   "segment": "forearm",
+   "actuators": [
+    "EDC2_r",
+    "EDC3_r",
+    "EDC4_r",
+    "EDC5_r"
+   ],
+   "vertices": 5310,
+   "faces": 10604,
+   "volumes": {
+    "solid_ml": 28.44,
+    "belly_ml": 21.86
+   },
+   "tendon_radius_mm": {
+    "measured": 1.34,
+    "used": 1.34
+   },
+   "belly": {
+    "guide": {
+     "belly_length_mm": 212.6,
+     "path_length_mm": 224.6
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 18.0,
+    "max": 21.2
+   }
+  },
+  "extensor_digiti_minimi": {
+   "segment": "forearm",
+   "actuators": [
+    "EDM_r"
+   ],
+   "vertices": 1694,
+   "faces": 3376,
+   "volumes": {
+    "solid_ml": 6.52,
+    "belly_ml": 2.98
+   },
+   "tendon_radius_mm": {
+    "measured": 1.37,
+    "used": 1.37
+   },
+   "belly": {
+    "EDM_r": {
+     "belly_length_mm": 141.0,
+     "path_length_mm": 390.6
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 11.4,
+    "max": 13.2
+   }
+  },
+  "extensor_carpi_ulnaris": {
+   "segment": "forearm",
+   "actuators": [
+    "ECU_r"
+   ],
+   "vertices": 2399,
+   "faces": 4784,
+   "volumes": {
+    "solid_ml": 16.11,
+    "belly_ml": 11.59
+   },
+   "tendon_radius_mm": {
+    "measured": 1.68,
+    "used": 1.68
+   },
+   "belly": {
+    "ECU_r": {
+     "belly_length_mm": 179.5,
+     "path_length_mm": 290.5
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 4.3,
+    "max": 7.8
+   }
+  },
+  "abductor_pollicis_longus": {
+   "segment": "forearm",
+   "actuators": [
+    "APL_r"
+   ],
+   "vertices": 2011,
+   "faces": 4016,
+   "volumes": {
+    "solid_ml": 15.76,
+    "belly_ml": 14.19
+   },
+   "tendon_radius_mm": {
+    "measured": 1.19,
+    "used": 1.19
+   },
+   "belly": {
+    "APL_r": {
+     "belly_length_mm": 120.9,
+     "path_length_mm": 202.2
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 14.3,
+    "max": 16.6
+   }
+  },
+  "extensor_pollicis_brevis": {
+   "segment": "forearm",
+   "actuators": [
+    "EPB_r"
+   ],
+   "vertices": 823,
+   "faces": 1640,
+   "volumes": {
+    "solid_ml": 3.48,
+    "belly_ml": 2.09
+   },
+   "tendon_radius_mm": {
+    "measured": 1.15,
+    "used": 1.15
+   },
+   "belly": {
+    "EPB_r": {
+     "belly_length_mm": 51.4,
+     "path_length_mm": 177.3
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 12.0,
+    "max": 12.5
+   }
+  },
+  "extensor_pollicis_longus": {
+   "segment": "forearm",
+   "actuators": [
+    "EPL_r"
+   ],
+   "vertices": 1261,
+   "faces": 2512,
+   "volumes": {
+    "solid_ml": 4.75,
+    "belly_ml": 2.86
+   },
+   "tendon_radius_mm": {
+    "measured": 1.18,
+    "used": 1.18
+   },
+   "belly": {
+    "EPL_r": {
+     "belly_length_mm": 69.9,
+     "path_length_mm": 286.9
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 6.4,
+    "max": 6.8
+   }
+  },
+  "extensor_indicis": {
+   "segment": "forearm",
+   "actuators": [
+    "EIP_r"
+   ],
+   "vertices": 990,
+   "faces": 1968,
+   "volumes": {
+    "solid_ml": 2.83,
+    "belly_ml": 1.53
+   },
+   "tendon_radius_mm": {
+    "measured": 1.06,
+    "used": 1.06
+   },
+   "belly": {
+    "EIP_r": {
+     "belly_length_mm": 32.6,
+     "path_length_mm": 258.4
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 2.8,
+    "max": 5.9
+   }
+  },
+  "abductor_pollicis_brevis": {
+   "segment": "hand",
+   "actuators": [
+    "APB_r"
+   ],
+   "vertices": 884,
+   "faces": 1764,
+   "volumes": {
+    "solid_ml": 1.74,
+    "belly_ml": 1.51
+   },
+   "tendon_radius_mm": {
+    "measured": 0.4,
+    "used": 0.5
+   },
+   "belly": {
+    "APB_r": {
+     "belly_length_mm": 38.6,
+     "path_length_mm": 51.0
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 10.0,
+    "max": 18.1
+   }
+  },
+  "opponens_pollicis": {
+   "segment": "hand",
+   "actuators": [
+    "OP_r"
+   ],
+   "vertices": 1076,
+   "faces": 2156,
+   "volumes": {
+    "solid_ml": 1.95,
+    "belly_ml": 1.71
+   },
+   "tendon_radius_mm": {
+    "measured": 0.39,
+    "used": 0.5
+   },
+   "belly": {
+    "OP_r": {
+     "belly_length_mm": 36.2,
+     "path_length_mm": 44.6
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 10.0,
+    "max": 12.0
+   }
+  },
+  "flexor_pollicis_brevis": {
+   "segment": "hand",
+   "actuators": [
+    "FPBs_r",
+    "FPBd_r"
+   ],
+   "vertices": 636,
+   "faces": 1268,
+   "volumes": {
+    "solid_ml": 0.8,
+    "belly_ml": 0.59
+   },
+   "tendon_radius_mm": {
+    "measured": 0.09,
+    "used": 0.5
+   },
+   "belly": {
+    "guide": {
+     "belly_length_mm": 43.7,
+     "path_length_mm": 42.6
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 9.0,
+    "max": 10.3
+   }
+  },
+  "adductor_pollicis": {
+   "segment": "hand",
+   "actuators": [
+    "ADPo_r",
+    "ADPt_r"
+   ],
+   "vertices": 1871,
+   "faces": 3764,
+   "volumes": {
+    "solid_ml": 4.08,
+    "belly_ml": 3.66
+   },
+   "tendon_radius_mm": {
+    "measured": 0.26,
+    "used": 0.5
+   },
+   "belly": {
+    "guide": {
+     "belly_length_mm": 49.1,
+     "path_length_mm": 43.3
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 7.2,
+    "max": 10.0
+   }
+  },
+  "abductor_digiti_minimi": {
+   "segment": "hand",
+   "actuators": [
+    "UI_UB5_r"
+   ],
+   "vertices": 1184,
+   "faces": 2388,
+   "volumes": {
+    "solid_ml": 1.74,
+    "belly_ml": 1.51
+   },
+   "tendon_radius_mm": {
+    "measured": 0.0,
+    "used": 0.5
+   },
+   "belly": {
+    "UI_UB5_r": {
+     "belly_length_mm": 47.2,
+     "path_length_mm": 96.9
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 5.2,
+    "max": 7.6
+   }
+  },
+  "flexor_digiti_minimi_brevis": {
+   "segment": "hand",
+   "actuators": [
+    "FDM_r"
+   ],
+   "vertices": 538,
+   "faces": 1064,
+   "volumes": {
+    "solid_ml": 0.6,
+    "belly_ml": 0.43
+   },
+   "tendon_radius_mm": {
+    "measured": 0.17,
+    "used": 0.5
+   },
+   "belly": {
+    "FDM_r": {
+     "belly_length_mm": 37.7,
+     "path_length_mm": 72.2
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 6.4,
+    "max": 8.9
+   }
+  },
+  "lumbricals": {
+   "segment": "hand",
+   "actuators": [
+    "LU_RB2_r",
+    "LU_RB3_r",
+    "LU_RB4_r",
+    "LU_RB5_r"
+   ],
+   "vertices": 1864,
+   "faces": 3704,
+   "volumes": {
+    "solid_ml": 1.89,
+    "belly_ml": 0.8
+   },
+   "tendon_radius_mm": {
+    "measured": 0.33,
+    "used": 0.5
+   },
+   "belly": {
+    "LU_RB4_r": {
+     "belly_length_mm": 33.5,
+     "path_length_mm": 77.1
+    },
+    "LU_RB3_r": {
+     "belly_length_mm": 38.2,
+     "path_length_mm": 93.3
+    },
+    "LU_RB5_r": {
+     "belly_length_mm": 26.7,
+     "path_length_mm": 97.6
+    },
+    "LU_RB2_r": {
+     "belly_length_mm": 27.9,
+     "path_length_mm": 97.3
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 4.2,
+    "max": 6.4
+   }
+  },
+  "dorsal_interossei": {
+   "segment": "hand",
+   "actuators": [
+    "RI2_r",
+    "RI3_r",
+    "UI_UB3_r",
+    "UI_UB4_r"
+   ],
+   "vertices": 2485,
+   "faces": 4948,
+   "volumes": {
+    "solid_ml": 3.89,
+    "belly_ml": 3.02
+   },
+   "tendon_radius_mm": {
+    "measured": 0.09,
+    "used": 0.5
+   },
+   "belly": {
+    "RI2_r": {
+     "belly_length_mm": 51.6,
+     "path_length_mm": 41.0
+    },
+    "UI_UB4_r": {
+     "belly_length_mm": 31.9,
+     "path_length_mm": 78.7
+    },
+    "UI_UB3_r": {
+     "belly_length_mm": 34.2,
+     "path_length_mm": 92.5
+    },
+    "RI3_r": {
+     "belly_length_mm": 33.4,
+     "path_length_mm": 49.2
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 9.7,
+    "max": 20.8
+   }
+  },
+  "palmar_interossei": {
+   "segment": "hand",
+   "actuators": [
+    "UI_UB2_r",
+    "RI4_r",
+    "RI5_r"
+   ],
+   "vertices": 947,
+   "faces": 1872,
+   "volumes": {
+    "solid_ml": 0.76,
+    "belly_ml": 0.34
+   },
+   "tendon_radius_mm": {
+    "measured": 0.54,
+    "used": 0.54
+   },
+   "belly": {
+    "RI4_r": {
+     "belly_length_mm": 23.3,
+     "path_length_mm": 56.8
+    },
+    "UI_UB2_r": {
+     "belly_length_mm": 29.8,
+     "path_length_mm": 97.4
+    },
+    "RI5_r": {
+     "belly_length_mm": 15.0,
+     "path_length_mm": 41.1
+    }
+   },
+   "belly_axis_to_path_mm": {
+    "median": 4.3,
+    "max": 11.7
+   }
+  }
+ },
+ "excluded": {},
+ "mirrored": {
+  "flexor_pollicis_brevis": "the source mesh lies on the left side (432 mm away); its mirror image lies 6 mm from the nearest hand bone and is used"
+ },
+ "source_pose": {
+  "angles_deg": {
+   "pro_sup_r": -90.0,
+   "flexion_r": 3.0,
+   "deviation_r": 4.0
+  },
+  "at_range_limit": [
+   "pro_sup_r"
+  ],
+  "forearm_rms_mm_by_pro_sup_deg": {
+   "-90": 3.34,
+   "-85": 3.34,
+   "-80": 3.37,
+   "-75": 3.58,
+   "-70": 3.64,
+   "-65": 3.72,
+   "-60": 3.82,
+   "-55": 3.95,
+   "-50": 4.12,
+   "-45": 4.25,
+   "-40": 4.57,
+   "-35": 4.65,
+   "-30": 4.73,
+   "-25": 4.83,
+   "-20": 4.96,
+   "-15": 5.01,
+   "-10": 5.15,
+   "-5": 5.26,
+   "0": 5.46,
+   "5": 5.63,
+   "10": 5.7,
+   "15": 5.92,
+   "20": 6.1,
+   "25": 6.25,
+   "30": 6.34,
+   "35": 6.5,
+   "40": 6.64,
+   "45": 6.77,
+   "50": 6.91,
+   "55": 7.05,
+   "60": 7.26,
+   "65": 7.57,
+   "70": 7.74,
+   "75": 7.85,
+   "80": 7.63,
+   "85": 7.72,
+   "90": 7.78
+  },
+  "residual_hand_forearm_rotation_deg": 11.1
+ },
+ "source_digits": {
+  "mean_distance_mm": {
+   "2": 3.56,
+   "3": 4.59,
+   "4": 4.35,
+   "5": 4.82,
+   "thumb": 4.44
+  },
+  "angles_deg": {
+   "mcp2_flexion_r": 11.2,
+   "mcp2_abduction_r": 4.5,
+   "pm2_flexion_r": 30.0,
+   "mcp3_flexion_r": 19.0,
+   "mcp3_abduction_r": -4.2,
+   "pm3_flexion_r": 5.1,
+   "mcp4_flexion_r": 9.2,
+   "mcp4_abduction_r": -8.3,
+   "pm4_flexion_r": 33.8,
+   "mcp5_flexion_r": -14.0,
+   "mcp5_abduction_r": -12.7,
+   "pm5_flexion_r": 40.7,
+   "cmc_flexion_r": 13.1,
+   "cmc_abduction_r": -24.0,
+   "mp_flexion_r": -26.7,
+   "ip_flexion_r": 44.1,
+   "md2_flexion_r": 20.0,
+   "md3_flexion_r": 3.4,
+   "md4_flexion_r": 22.5,
+   "md5_flexion_r": 27.1
+  },
+  "at_search_limit": [],
+  "outside_model_range": [
+   "mcp5_flexion_r",
+   "ip_flexion_r"
+  ]
+ },
+ "first_metacarpal": {
+  "from": "Z-Anatomy, First metacarpal bone.r",
+  "bones_used": 14,
+  "rms_mm": 0.71
+ },
+ "stretch_vs_neutral": {
+  "poses_deg": {
+   "pronation_89": {
+    "pro_sup_r": 89.0
+   },
+   "supination_89": {
+    "pro_sup_r": -89.0
+   },
+   "wrist_flexion_69": {
+    "flexion_r": 69.0
+   },
+   "wrist_extension_69": {
+    "flexion_r": -69.0
+   },
+   "ulnar_deviation_24": {
+    "deviation_r": -24.0
+   },
+   "fist_80": {
+    "mcp2_flexion_r": 80.0,
+    "mcp3_flexion_r": 80.0,
+    "mcp4_flexion_r": 80.0,
+    "mcp5_flexion_r": 80.0,
+    "pm2_flexion_r": 80.0,
+    "pm3_flexion_r": 80.0,
+    "pm4_flexion_r": 80.0,
+    "pm5_flexion_r": 80.0
+   }
+  },
+  "muscles": {
+   "pronator_teres": {
+    "pronation_89": {
+     "p99": 2.9,
+     "max": 5.5
+    },
+    "supination_89": {
+     "p99": 2.03,
+     "max": 2.5
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "flexor_carpi_radialis": {
+    "pronation_89": {
+     "p99": 1.05,
+     "max": 1.1
+    },
+    "supination_89": {
+     "p99": 1.06,
+     "max": 1.1
+    },
+    "wrist_flexion_69": {
+     "p99": 1.09,
+     "max": 1.9
+    },
+    "wrist_extension_69": {
+     "p99": 1.1,
+     "max": 1.3
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.01,
+     "max": 1.1
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "palmaris_longus": {
+    "pronation_89": {
+     "p99": 1.06,
+     "max": 1.4
+    },
+    "supination_89": {
+     "p99": 1.09,
+     "max": 1.1
+    },
+    "wrist_flexion_69": {
+     "p99": 1.19,
+     "max": 1.8
+    },
+    "wrist_extension_69": {
+     "p99": 1.18,
+     "max": 1.3
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.02,
+     "max": 1.1
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "flexor_carpi_ulnaris": {
+    "pronation_89": {
+     "p99": 1.17,
+     "max": 2.8
+    },
+    "supination_89": {
+     "p99": 1.22,
+     "max": 1.5
+    },
+    "wrist_flexion_69": {
+     "p99": 1.07,
+     "max": 3.8
+    },
+    "wrist_extension_69": {
+     "p99": 1.09,
+     "max": 1.3
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.02,
+     "max": 1.2
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "flexor_digitorum_superficialis": {
+    "pronation_89": {
+     "p99": 1.19,
+     "max": 1.5
+    },
+    "supination_89": {
+     "p99": 1.08,
+     "max": 1.2
+    },
+    "wrist_flexion_69": {
+     "p99": 1.07,
+     "max": 1.2
+    },
+    "wrist_extension_69": {
+     "p99": 1.16,
+     "max": 1.5
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.05,
+     "max": 1.1
+    },
+    "fist_80": {
+     "p99": 1.11,
+     "max": 1.5
+    }
+   },
+   "flexor_digitorum_profundus": {
+    "pronation_89": {
+     "p99": 1.17,
+     "max": 1.9
+    },
+    "supination_89": {
+     "p99": 1.09,
+     "max": 1.6
+    },
+    "wrist_flexion_69": {
+     "p99": 1.08,
+     "max": 1.2
+    },
+    "wrist_extension_69": {
+     "p99": 1.09,
+     "max": 1.2
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.06,
+     "max": 1.2
+    },
+    "fist_80": {
+     "p99": 1.17,
+     "max": 7.6
+    }
+   },
+   "flexor_pollicis_longus": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.12,
+     "max": 1.2
+    },
+    "wrist_extension_69": {
+     "p99": 1.16,
+     "max": 1.2
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.14,
+     "max": 1.2
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "pronator_quadratus": {
+    "pronation_89": {
+     "p99": 1.95,
+     "max": 2.5
+    },
+    "supination_89": {
+     "p99": 1.28,
+     "max": 1.3
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "extensor_carpi_radialis_longus": {
+    "pronation_89": {
+     "p99": 1.65,
+     "max": 2.7
+    },
+    "supination_89": {
+     "p99": 1.12,
+     "max": 1.7
+    },
+    "wrist_flexion_69": {
+     "p99": 1.52,
+     "max": 3.2
+    },
+    "wrist_extension_69": {
+     "p99": 1.51,
+     "max": 2.5
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.44,
+     "max": 2.8
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "extensor_carpi_radialis_brevis": {
+    "pronation_89": {
+     "p99": 1.07,
+     "max": 1.1
+    },
+    "supination_89": {
+     "p99": 1.07,
+     "max": 1.1
+    },
+    "wrist_flexion_69": {
+     "p99": 1.1,
+     "max": 1.2
+    },
+    "wrist_extension_69": {
+     "p99": 1.06,
+     "max": 1.2
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.05,
+     "max": 1.1
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "extensor_digitorum": {
+    "pronation_89": {
+     "p99": 1.14,
+     "max": 1.4
+    },
+    "supination_89": {
+     "p99": 1.18,
+     "max": 1.8
+    },
+    "wrist_flexion_69": {
+     "p99": 1.33,
+     "max": 1.5
+    },
+    "wrist_extension_69": {
+     "p99": 1.22,
+     "max": 1.9
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.06,
+     "max": 1.2
+    },
+    "fist_80": {
+     "p99": 1.26,
+     "max": 1.7
+    }
+   },
+   "extensor_digiti_minimi": {
+    "pronation_89": {
+     "p99": 1.09,
+     "max": 1.1
+    },
+    "supination_89": {
+     "p99": 1.03,
+     "max": 1.1
+    },
+    "wrist_flexion_69": {
+     "p99": 1.17,
+     "max": 1.4
+    },
+    "wrist_extension_69": {
+     "p99": 1.07,
+     "max": 1.1
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.03,
+     "max": 1.1
+    },
+    "fist_80": {
+     "p99": 1.12,
+     "max": 1.3
+    }
+   },
+   "extensor_carpi_ulnaris": {
+    "pronation_89": {
+     "p99": 1.15,
+     "max": 1.2
+    },
+    "supination_89": {
+     "p99": 1.09,
+     "max": 1.2
+    },
+    "wrist_flexion_69": {
+     "p99": 1.13,
+     "max": 1.9
+    },
+    "wrist_extension_69": {
+     "p99": 1.05,
+     "max": 1.3
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.04,
+     "max": 1.3
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "abductor_pollicis_longus": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.81,
+     "max": 2.6
+    },
+    "wrist_extension_69": {
+     "p99": 1.47,
+     "max": 1.8
+    },
+    "ulnar_deviation_24": {
+     "p99": 2.0,
+     "max": 3.5
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "extensor_pollicis_brevis": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.07,
+     "max": 1.1
+    },
+    "wrist_extension_69": {
+     "p99": 1.14,
+     "max": 1.3
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.48,
+     "max": 1.6
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "extensor_pollicis_longus": {
+    "pronation_89": {
+     "p99": 1.1,
+     "max": 1.1
+    },
+    "supination_89": {
+     "p99": 1.33,
+     "max": 1.9
+    },
+    "wrist_flexion_69": {
+     "p99": 1.55,
+     "max": 1.9
+    },
+    "wrist_extension_69": {
+     "p99": 1.32,
+     "max": 2.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.57,
+     "max": 1.9
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "extensor_indicis": {
+    "pronation_89": {
+     "p99": 1.1,
+     "max": 1.2
+    },
+    "supination_89": {
+     "p99": 1.04,
+     "max": 1.1
+    },
+    "wrist_flexion_69": {
+     "p99": 1.52,
+     "max": 2.2
+    },
+    "wrist_extension_69": {
+     "p99": 1.42,
+     "max": 1.4
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.1,
+     "max": 1.2
+    },
+    "fist_80": {
+     "p99": 1.55,
+     "max": 1.6
+    }
+   },
+   "abductor_pollicis_brevis": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "opponens_pollicis": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "flexor_pollicis_brevis": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "adductor_pollicis": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "abductor_digiti_minimi": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.39,
+     "max": 3.2
+    }
+   },
+   "flexor_digiti_minimi_brevis": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.42,
+     "max": 1.4
+    }
+   },
+   "lumbricals": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.33,
+     "max": 4.2
+    }
+   },
+   "dorsal_interossei": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 2.3,
+     "max": 3.0
+    }
+   },
+   "palmar_interossei": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.55,
+     "max": 1.9
+    }
+   }
+  }
+ },
+ "source_manifest": {
+  "attribution": "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "licence": "CC BY 4.0",
+  "source": "BodyParts3D 4.0 (2013-06-19)",
+  "zip": "isa_BP3D_4.0_obj_99.zip",
+  "zip_md5": "7ddd6612bc14266c6bc856e9a5852aa2",
+  "elements_md5": "5dd933b2e599cf437145704f153ba5ad",
+  "decimation_cell_mm": 2.0,
+  "units": "as in the OBJ files (BodyParts3D: mm)",
+  "missing": []
+ }
+}

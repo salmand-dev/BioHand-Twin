@@ -21,14 +21,14 @@ Sources compared: MoBL-ARMS bimanual (extrinsic muscles) and 2nd-Hand (intrinsic
 
 | Actuator | Canonical name | Name status | F_max (N) | F_max provenance | lengthrange (m) | L0 (normalisation, m) | Spans joints at qpos0 |
 |---|---|---|---|---|---|---|---|
-| `ECRL_r` | extensor carpi radialis longus | provisional | 337.3 | inherited (MoBL-ARMS `ECRL_r` = 337.3 N) | 0.3132–0.3411 | 0.0929 | pro_sup, deviation, flexion |
-| `ECRB_r` | extensor carpi radialis brevis | provisional | 252.2 | inherited (MoBL-ARMS `ECRB_r` = 252.5 N) | 0.2700–0.3015 | 0.1051 | pro_sup, deviation, flexion |
-| `ECU_r` | extensor carpi ulnaris | provisional | 192.9 | inherited (MoBL-ARMS `ECU_r` = 192.9 N) | 0.2790–0.3068 | 0.0924 | pro_sup, deviation, flexion |
-| `FCR_r` | flexor carpi radialis | provisional | 407.9 | inherited (MoBL-ARMS `FCR_r` = 407.9 N) | 0.2959–0.3315 | 0.1188 | pro_sup, deviation, flexion |
-| `FCU_r` | flexor carpi ulnaris | provisional | 479.8 | inherited (MoBL-ARMS `FCU_r` = 479.8 N) | 0.2934–0.3327 | 0.1312 | pro_sup, deviation, flexion |
-| `PL_r` | palmaris longus | provisional | 101 | inherited (MoBL-ARMS `PL_r` = 101 N) | 0.3116–0.3624 | 0.1693 | pro_sup, deviation, flexion |
-| `PT_r` | pronator teres | provisional | 557.2 | inherited (MoBL-ARMS `PT_r` = 557.2 N) | 0.1472–0.1702 | 0.0765 | pro_sup |
-| `PQ_r` | pronator quadratus | provisional | 284.7 | inherited (MoBL-ARMS `PQ_r` = 284.7 N) | 0.0221–0.0372 | 0.0503 | pro_sup |
+| `ECRL_r` | extensor carpi radialis longus | verified | 337.3 | inherited (MoBL-ARMS `ECRL_r` = 337.3 N) | 0.3132–0.3411 | 0.0929 | pro_sup, deviation, flexion |
+| `ECRB_r` | extensor carpi radialis brevis | verified | 252.2 | inherited (MoBL-ARMS `ECRB_r` = 252.5 N) | 0.2700–0.3015 | 0.1051 | pro_sup, deviation, flexion |
+| `ECU_r` | extensor carpi ulnaris | verified | 192.9 | inherited (MoBL-ARMS `ECU_r` = 192.9 N) | 0.2790–0.3068 | 0.0924 | pro_sup, deviation, flexion |
+| `FCR_r` | flexor carpi radialis | verified | 407.9 | inherited (MoBL-ARMS `FCR_r` = 407.9 N) | 0.2959–0.3315 | 0.1188 | pro_sup, deviation, flexion |
+| `FCU_r` | flexor carpi ulnaris | verified | 479.8 | inherited (MoBL-ARMS `FCU_r` = 479.8 N) | 0.2934–0.3327 | 0.1312 | pro_sup, deviation, flexion |
+| `PL_r` | palmaris longus | verified | 101 | inherited (MoBL-ARMS `PL_r` = 101 N) | 0.3116–0.3624 | 0.1693 | pro_sup, deviation, flexion |
+| `PT_r` | pronator teres | verified | 557.2 | inherited (MoBL-ARMS `PT_r` = 557.2 N) | 0.1472–0.1702 | 0.0765 | pro_sup |
+| `PQ_r` | pronator quadratus | verified | 284.7 | inherited (MoBL-ARMS `PQ_r` = 284.7 N) | 0.0221–0.0372 | 0.0503 | pro_sup |
 | `FDS5_r` | flexor digitorum superficialis, little finger (digit V) compartment | verified | 75.3 | inherited (MoBL-ARMS `FDSL_r` = 75.3 N) | 0.3549–0.4240 | 0.2303 | pro_sup, deviation, flexion, mcp5_flexion, mcp5_abduction, pm5_flexion |
 | `FDS4_r` | flexor digitorum superficialis, ring finger (digit IV) compartment | verified | 171.2 | inherited (MoBL-ARMS `FDSR_r` = 171.2 N) | 0.4221–0.4802 | 0.1938 | pro_sup, deviation, flexion, mcp4_flexion, mcp4_abduction, pm4_flexion |
 | `FDS3_r` | flexor digitorum superficialis, middle finger (digit III) compartment | verified | 258.8 | inherited (MoBL-ARMS `FDSM_r` = 258.8 N) | 0.3285–0.3906 | 0.2070 | pro_sup, deviation, flexion, mcp3_flexion, mcp3_abduction, pm3_flexion |
@@ -41,13 +41,13 @@ Sources compared: MoBL-ARMS bimanual (extrinsic muscles) and 2nd-Hand (intrinsic
 | `EDC4_r` | extensor digitorum (communis), ring finger (digit IV) slip | verified | 109.2 | inherited (MoBL-ARMS `EDCR_r` = 109.2 N) | 0.3917–0.4562 | 0.2148 | pro_sup, deviation, flexion, mcp4_flexion, mcp4_abduction, pm4_flexion, md4_flexion |
 | `EDC3_r` | extensor digitorum (communis), middle finger (digit III) slip | verified | 94.4 | inherited (MoBL-ARMS `EDCM_r` = 94.4 N) | 0.3998–0.4567 | 0.1898 | pro_sup, deviation, flexion, mcp3_flexion, mcp3_abduction, pm3_flexion, md3_flexion |
 | `EDC2_r` | extensor digitorum (communis), index finger (digit II) slip | verified | 48.8 | inherited (MoBL-ARMS `EDCI_r` = 48.8 N) | 0.3959–0.4555 | 0.1985 | pro_sup, deviation, flexion, mcp2_flexion, mcp2_abduction, pm2_flexion, md2_flexion |
-| `EDM_r` | extensor digiti minimi | provisional | 72.4 | inherited (MoBL-ARMS `EDM_r` = 72.4 N) | 0.3771–0.4175 | 0.1349 | pro_sup, deviation, flexion, mcp5_flexion, mcp5_abduction, pm5_flexion, md5_flexion |
-| `EIP_r` | extensor indicis (proprius) | provisional | 47.3 | inherited (MoBL-ARMS `EIP_r` = 47.3 N) | 0.2458–0.2910 | 0.1508 | pro_sup, deviation, flexion, mcp2_flexion, mcp2_abduction, pm2_flexion, md2_flexion |
-| `EPL_r` | extensor pollicis longus | provisional | 88.3 | inherited (MoBL-ARMS `EPL_r` = 88.3 N) | 0.2531–0.3275 | 0.2478 | pro_sup, deviation, flexion, cmc_flexion, cmc_abduction, mp_flexion, ip_flexion |
-| `EPB_r` | extensor pollicis brevis | provisional | 46 | inherited (MoBL-ARMS `EPB_r` = 46 N) | 0.1463–0.1993 | 0.1766 | deviation, flexion, cmc_flexion, cmc_abduction, mp_flexion |
-| `FPL_r` | flexor pollicis longus | provisional | 201 | inherited (MoBL-ARMS `FPL_r` = 201 N) | 0.2229–0.2797 | 0.1893 | deviation, flexion, cmc_flexion, cmc_abduction, mp_flexion, ip_flexion |
-| `APL_r` | abductor pollicis longus | provisional | 116.7 | inherited (MoBL-ARMS `APL_r` = 116.7 N) | 0.2048–0.2284 | 0.0788 | deviation, flexion, cmc_flexion, cmc_abduction |
-| `OP_r` | opponens pollicis | provisional | 180 | **added** | 0.0314–0.0519 | 0.0681 | cmc_flexion, cmc_abduction |
+| `EDM_r` | extensor digiti minimi | verified | 72.4 | inherited (MoBL-ARMS `EDM_r` = 72.4 N) | 0.3771–0.4175 | 0.1349 | pro_sup, deviation, flexion, mcp5_flexion, mcp5_abduction, pm5_flexion, md5_flexion |
+| `EIP_r` | extensor indicis (proprius) | verified | 47.3 | inherited (MoBL-ARMS `EIP_r` = 47.3 N) | 0.2458–0.2910 | 0.1508 | pro_sup, deviation, flexion, mcp2_flexion, mcp2_abduction, pm2_flexion, md2_flexion |
+| `EPL_r` | extensor pollicis longus | verified | 88.3 | inherited (MoBL-ARMS `EPL_r` = 88.3 N) | 0.2531–0.3275 | 0.2478 | pro_sup, deviation, flexion, cmc_flexion, cmc_abduction, mp_flexion, ip_flexion |
+| `EPB_r` | extensor pollicis brevis | verified | 46 | inherited (MoBL-ARMS `EPB_r` = 46 N) | 0.1463–0.1993 | 0.1766 | deviation, flexion, cmc_flexion, cmc_abduction, mp_flexion |
+| `FPL_r` | flexor pollicis longus | verified | 201 | inherited (MoBL-ARMS `FPL_r` = 201 N) | 0.2229–0.2797 | 0.1893 | deviation, flexion, cmc_flexion, cmc_abduction, mp_flexion, ip_flexion |
+| `APL_r` | abductor pollicis longus | verified | 116.7 | inherited (MoBL-ARMS `APL_r` = 116.7 N) | 0.2048–0.2284 | 0.0788 | deviation, flexion, cmc_flexion, cmc_abduction |
+| `OP_r` | opponens pollicis | verified | 180 | **added** | 0.0314–0.0519 | 0.0681 | cmc_flexion, cmc_abduction |
 | `RI2_r` | radial interosseous of index finger (digit II) | unresolved | 61.2 | inherited (2nd-Hand `RI2` = 61.24 N) | 0.0314–0.0424 | 0.0365 | mcp2_flexion, mcp2_abduction |
 | `LU_RB2_r` | lumbrical with radial band, index finger (digit II) (combined actuator) | unresolved | 61.2 | inherited (2nd-Hand `LU_RB2` = 61.24 N) | 0.0899–0.0998 | 0.0332 | mcp2_flexion, mcp2_abduction, pm2_flexion |
 | `UI_UB2_r` | ulnar interosseous with ulnar band, index finger (digit II) (combined actuator) | unresolved | 61.2 | inherited (2nd-Hand `UI_UB2` = 61.24 N) | 0.0913–0.1051 | 0.0460 | mcp2_flexion, mcp2_abduction, pm2_flexion |
@@ -131,8 +131,6 @@ Derivation check: on 31 healthy upstream muscles the same method reproduces the 
 
 ## Not represented
 
-- abductor digiti minimi (gap M2)
-- flexor digiti minimi brevis (gap M2)
 - opponens digiti minimi (gap M2)
 - supinator (gap M3 (in MyoArm, pruned from hand))
 - biceps brachii (gap M3 (in MyoArm, pruned from hand))

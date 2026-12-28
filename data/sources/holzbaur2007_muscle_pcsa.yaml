@@ -1,0 +1,38 @@
+# Values copied verbatim from the cited table. Do not edit numbers. Derived values live in the study that uses them.
+source:
+  citation: "Holzbaur KRS, Murray WM, Gold GE, Delp SL (2007). Upper limb muscle volumes in adult subjects.
+    J Biomech 40(4):742-749. Table 2."
+  doi: 10.1016/j.jbiomech.2006.11.011
+  url: https://mobl.wordpress.ncsu.edu/files/2018/06/Holzbaur2007b.pdf
+  pdf_md5: e4f720734dc48d4aba6d010771d3ea92
+  date_retrieved: 2026-12-25
+  subjects: "10 healthy adults (5 female, 5 male), 24-37 years, 158-188 cm; living, MRI. Palmaris longus: 4 of
+    the 10 subjects only (not identified in the other 6)"
+  plus_minus: one standard deviation between the subjects
+  method: "PCSA = muscle volume / muscle length x (muscle length / optimal fibre length). Volume and length measured by
+    MRI; the length ratio comes from cadaver studies. Pennation not included"
+  licence: numeric facts cited; article text not stored
+  transcription_check: "three text extractions agree; in every row PCSA / summed PCSA equals the printed fraction within
+    0.35 percentage points; the 32 PCSA fractions sum to 100.6 %"
+finding_used: "Muscle sizes scale together: predicted from total muscle volume and the mean volume fraction, individual
+  volumes were explained to 85 % on average. Strength therefore varies mostly with body size, not muscle by muscle"
+# pcsa_cm2: [mean, SD]; pcsa_fraction_percent: share of all 32 upper-limb muscles, [mean, SD]
+muscles:
+  PT: {name: pronator teres, pcsa_cm2: [6.5, 2.2], pcsa_fraction_percent: [3.0, 0.5]}
+  PQ: {name: pronator quadratus, pcsa_cm2: [3.7, 1.9], pcsa_fraction_percent: [1.7, 0.5]}
+  ECRB: {name: extensor carpi radialis brevis, pcsa_cm2: [2.5, 0.7], pcsa_fraction_percent: [1.2, 0.2]}
+  ECRL: {name: extensor carpi radialis longus, pcsa_cm2: [2.7, 1.2], pcsa_fraction_percent: [1.2, 0.2]}
+  ECU: {name: extensor carpi ulnaris, pcsa_cm2: [2.3, 0.9], pcsa_fraction_percent: [1.1, 0.2]}
+  FCR: {name: flexor carpi radialis, pcsa_cm2: [3.9, 1.6], pcsa_fraction_percent: [1.8, 0.2]}
+  FCU: {name: flexor carpi ulnaris, pcsa_cm2: [6.6, 2.0], pcsa_fraction_percent: [3.1, 0.6]}
+  PL: {name: palmaris longus, pcsa_cm2: [1.4, 0.5], pcsa_fraction_percent: [0.7, 0.1]}
+  EDC: {name: extensor digitorum, pcsa_cm2: [2.5, 0.8], pcsa_fraction_percent: [1.2, 0.2]}
+  EDM: {name: extensor digiti minimi, pcsa_cm2: [0.9, 0.4], pcsa_fraction_percent: [0.4, 0.1]}
+  EIP: {name: extensor indicis, pcsa_cm2: [0.8, 0.2], pcsa_fraction_percent: [0.4, 0.1]}
+  EPL: {name: extensor pollicis longus, pcsa_cm2: [1.3, 0.5], pcsa_fraction_percent: [0.6, 0.1]}
+  EPB: {name: extensor pollicis brevis, pcsa_cm2: [0.6, 0.2], pcsa_fraction_percent: [0.3, 0.1]}
+  FDS: {name: flexor digitorum superficialis, pcsa_cm2: [6.0, 1.9], pcsa_fraction_percent: [2.8, 0.3]}
+  FDP: {name: flexor digitorum profundus, pcsa_cm2: [8.4, 3.2], pcsa_fraction_percent: [3.8, 0.4]}
+  FPL: {name: flexor pollicis longus, pcsa_cm2: [3.8, 1.3], pcsa_fraction_percent: [1.8, 0.3]}
+  APL: {name: abductor pollicis longus, pcsa_cm2: [1.7, 0.6], pcsa_fraction_percent: [0.8, 0.1]}
+not_covered: The paper measured no muscle that lies in the hand.

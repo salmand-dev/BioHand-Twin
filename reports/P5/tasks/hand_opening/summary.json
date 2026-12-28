@@ -8,7 +8,10 @@
    "muscle_fixes_v1",
    "limit_stiffness_v1",
    "thumb_intrinsics_v1",
-   "passive_stiffness_v1"
+   "passive_stiffness_v1",
+   "hypothenar_v1",
+   "finger_dynamics_v2",
+   "finger_timestep_v1"
   ],
   "fixtures": [
    {
@@ -33,7 +36,7 @@
     "status": "experimental apparatus (forearm/wrist brace), not anatomy"
    }
   ],
-  "timestep_s": 0.002,
+  "timestep_s": 0.0005,
   "solver": 2,
   "integrator": 0,
   "iterations": 100,
@@ -41,13 +44,13 @@
  },
  "metrics": {
   "finite": true,
-  "max_limit_violation_rad": 0.01184,
-  "max_kinetic_energy_J": 0.042264,
+  "max_limit_violation_rad": 0.01612,
+  "max_kinetic_energy_J": 0.032821,
   "warnings": {},
   "fraction_samples_outside_muscle_validity_envelope": 0.0,
   "final_max_abs_qvel_rad_s": 0.00145,
   "hand_bodies_in_contact": [],
-  "flexion_fraction_final": -0.0007
+  "flexion_fraction_final": -0.0004
  },
  "success": {
   "all_passed": true,
@@ -57,7 +60,7 @@
     "metric": "flexion_fraction_final",
     "op": "<=",
     "value": 0.25,
-    "observed": -0.0007,
+    "observed": -0.0004,
     "passed": true
    }
   ]
@@ -65,28 +68,28 @@
  "deterministic_repeat": true,
  "timestep_sensitivity": {
   "max_limit_violation_rad": {
-   "dt_0p002": 0.01184,
-   "dt_0p001": 0.01013,
-   "abs_diff": 0.00171
+   "dt_0p0005": 0.01612,
+   "dt_0p00025": 0.01563,
+   "abs_diff": 0.00049
   },
   "max_kinetic_energy_J": {
-   "dt_0p002": 0.042264,
-   "dt_0p001": 0.042105,
-   "abs_diff": 0.000159
+   "dt_0p0005": 0.032821,
+   "dt_0p00025": 0.032943,
+   "abs_diff": 0.000122
   },
   "fraction_samples_outside_muscle_validity_envelope": {
-   "dt_0p002": 0.0,
-   "dt_0p001": 0.0,
+   "dt_0p0005": 0.0,
+   "dt_0p00025": 0.0,
    "abs_diff": 0.0
   },
   "final_max_abs_qvel_rad_s": {
-   "dt_0p002": 0.00145,
-   "dt_0p001": 0.00145,
+   "dt_0p0005": 0.00145,
+   "dt_0p00025": 0.00145,
    "abs_diff": 0.0
   },
   "flexion_fraction_final": {
-   "dt_0p002": -0.0007,
-   "dt_0p001": -0.0007,
+   "dt_0p0005": -0.0004,
+   "dt_0p00025": -0.0004,
    "abs_diff": 0.0
   }
  },

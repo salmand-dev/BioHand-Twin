@@ -1,0 +1,17 @@
+patch_id: finger_timestep_v1
+version: 1
+status: provisional
+classification: numerical setting
+approved_by: project owner (2026-12-26, after D3); part of the reference model since then
+rationale: >-
+  With the light, weakly damped fingers of finger_dynamics_v2 a step of 1 ms is too coarse at the moment a finger hits its
+  joint limit (hand_closing, 10.3 deg against 0.5 ms). List it after finger_dynamics_v2.
+evidence:
+- reports/D2/D2_REPORT.md
+- reports/D3/D3_REPORT.md
+limitations: Four times the steps of reference model v1. Strong co-activation of the finger muscles can need a smaller step still.
+changes:
+- field: timestep
+  evidence: numerical_setting
+  upstream_value_s: 0.002
+  patched_value_s: 0.0005

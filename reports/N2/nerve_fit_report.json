@@ -1,0 +1,1371 @@
+{
+ "description": "N2 step 2 (local): place the Z-Anatomy forearm and hand nerves on the model and bind them to its bones.",
+ "registration": {
+  "forearm": {
+   "scale": 0.984085732828819,
+   "rms_mm": 3.426197674718972
+  },
+  "hand": {
+   "scale": 0.8201142733823974,
+   "rms_mm": 1.6585039553966294
+  }
+ },
+ "objects": {
+  "Median nerve.r": {
+   "vertices_source": 2604,
+   "vertices_kept": 1296,
+   "faces_kept": 2568,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 15.0,
+    "p95": 22.9
+   },
+   "bodies": [
+    "capitate_r",
+    "lunate_r",
+    "radius_r",
+    "ulna_r"
+   ]
+  },
+  "Anterior interosseous nerve of forearm.r": {
+   "vertices_source": 732,
+   "vertices_kept": 720,
+   "faces_kept": 1416,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 7.0,
+    "p95": 12.3
+   },
+   "bodies": [
+    "radius_r",
+    "ulna_r"
+   ]
+  },
+  "Muscular branches of median nerve.r": {
+   "vertices_source": 624,
+   "vertices_kept": 624,
+   "faces_kept": 1152,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 15.5,
+    "p95": 33.5
+   },
+   "bodies": [
+    "radius_r",
+    "ulna_r"
+   ]
+  },
+  "Palmar branch of median nerve.r": {
+   "vertices_source": 588,
+   "vertices_kept": 588,
+   "faces_kept": 1152,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 5.2,
+    "p95": 14.8
+   },
+   "bodies": [
+    "radius_r",
+    "scaphoid_r",
+    "trapezium_r",
+    "ulna_r"
+   ]
+  },
+  "Common palmar digital branches of median nerve.r": {
+   "vertices_source": 1188,
+   "vertices_kept": 1188,
+   "faces_kept": 2304,
+   "normals_outward_share": 0.997,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 5.5,
+    "p95": 7.7
+   },
+   "bodies": [
+    "capitate_r",
+    "fourthmc_r",
+    "secondmc_r",
+    "thirdmc_r"
+   ]
+  },
+  "Proper palmar digital branches of median nerve.r": {
+   "vertices_source": 5556,
+   "vertices_kept": 5556,
+   "faces_kept": 10944,
+   "normals_outward_share": 0.999,
+   "faces_flipped": false,
+   "pieces_per_digit": {
+    "2": 2,
+    "thumb": 2,
+    "3": 2,
+    "4": 1
+   },
+   "distance_to_bone_mm": {
+    "median": 1.7,
+    "p95": 6.7
+   },
+   "bodies": [
+    "2proxph_r",
+    "3proxph_r",
+    "4proxph_r",
+    "firstmc_r",
+    "fourthmc_r",
+    "midph2_r",
+    "midph3_r",
+    "midph4_r",
+    "proximal_thumb_r",
+    "secondmc_r",
+    "thirdmc_r"
+   ]
+  },
+  "(Communicating branch of median nerve with ulnar nerve).r": {
+   "vertices_source": 300,
+   "vertices_kept": 300,
+   "faces_kept": 576,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 3.4,
+    "p95": 4.8
+   },
+   "bodies": [
+    "lunate_r",
+    "pisiform_r",
+    "radius_r",
+    "triquetrum_r"
+   ]
+  },
+  "Ulnar nerve.r": {
+   "vertices_source": 1596,
+   "vertices_kept": 828,
+   "faces_kept": 1632,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 16.7,
+    "p95": 31.1
+   },
+   "bodies": [
+    "ulna_r"
+   ]
+  },
+  "Muscular branches of ulnar nerve.r": {
+   "vertices_source": 312,
+   "vertices_kept": 312,
+   "faces_kept": 576,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 27.0,
+    "p95": 28.4
+   },
+   "bodies": [
+    "ulna_r"
+   ]
+  },
+  "Palmar branch of ulnar nerve.r": {
+   "vertices_source": 588,
+   "vertices_kept": 588,
+   "faces_kept": 1152,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 11.2,
+    "p95": 15.3
+   },
+   "bodies": [
+    "capitate_r",
+    "lunate_r",
+    "pisiform_r",
+    "radius_r",
+    "thirdmc_r",
+    "trapezoid_r",
+    "ulna_r"
+   ]
+  },
+  "Dorsal branch of ulnar nerve.r": {
+   "vertices_source": 744,
+   "vertices_kept": 744,
+   "faces_kept": 1440,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 3.8,
+    "p95": 7.8
+   },
+   "bodies": [
+    "fifthmc_r",
+    "fourthmc_r",
+    "hamate_r",
+    "triquetrum_r",
+    "ulna_r"
+   ]
+  },
+  "Dorsal digital branches of ulnar nerve.r": {
+   "vertices_source": 2484,
+   "vertices_kept": 2484,
+   "faces_kept": 4896,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "pieces_per_digit": {
+    "5": 2,
+    "4": 1
+   },
+   "distance_to_bone_mm": {
+    "median": 2.2,
+    "p95": 7.1
+   },
+   "bodies": [
+    "4proxph_r",
+    "5proxph_r",
+    "fifthmc_r",
+    "fourthmc_r",
+    "midph4_r",
+    "midph5_r"
+   ]
+  },
+  "Superficial branch of ulnar nerve.r": {
+   "vertices_source": 444,
+   "vertices_kept": 444,
+   "faces_kept": 864,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 2.5,
+    "p95": 7.8
+   },
+   "bodies": [
+    "pisiform_r",
+    "radius_r",
+    "triquetrum_r",
+    "ulna_r"
+   ]
+  },
+  "Deep branch of ulnar nerve.r": {
+   "vertices_source": 732,
+   "vertices_kept": 732,
+   "faces_kept": 1440,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 1.0,
+    "p95": 2.7
+   },
+   "bodies": [
+    "capitate_r",
+    "hamate_r",
+    "pisiform_r",
+    "trapezium_r",
+    "trapezoid_r"
+   ]
+  },
+  "Common palmar digital branches of ulnar nerve.r": {
+   "vertices_source": 900,
+   "vertices_kept": 900,
+   "faces_kept": 1728,
+   "normals_outward_share": 0.999,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 5.0,
+    "p95": 6.0
+   },
+   "bodies": [
+    "fifthmc_r",
+    "fourthmc_r",
+    "hamate_r",
+    "pisiform_r"
+   ]
+  },
+  "Proper palmar digital branches of ulnar nerve.r": {
+   "vertices_source": 2916,
+   "vertices_kept": 2916,
+   "faces_kept": 5760,
+   "normals_outward_share": 0.999,
+   "faces_flipped": false,
+   "pieces_per_digit": {
+    "5": 2,
+    "4": 1
+   },
+   "distance_to_bone_mm": {
+    "median": 1.5,
+    "p95": 5.8
+   },
+   "bodies": [
+    "4proxph_r",
+    "5proxph_r",
+    "fifthmc_r",
+    "fourthmc_r",
+    "hamate_r",
+    "midph4_r",
+    "midph5_r",
+    "pisiform_r"
+   ]
+  },
+  "Radial nerve.r": {
+   "vertices_source": 1164,
+   "vertices_kept": 24,
+   "faces_kept": 24,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 6.3,
+    "p95": 7.0
+   },
+   "bodies": [
+    "radius_r"
+   ]
+  },
+  "Muscular branches of radial nerve.r": {
+   "vertices_source": 1356,
+   "vertices_kept": 12,
+   "faces_kept": 0
+  },
+  "Deep branch of radial nerve.r": {
+   "vertices_source": 1020,
+   "vertices_kept": 1020,
+   "faces_kept": 2016,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 6.0,
+    "p95": 14.0
+   },
+   "bodies": [
+    "capitate_r",
+    "radius_r",
+    "scaphoid_r",
+    "ulna_r"
+   ]
+  },
+  "Posterior interosseous nerve of forearm.r": {
+   "vertices_source": 876,
+   "vertices_kept": 876,
+   "faces_kept": 1728,
+   "normals_outward_share": 1.0,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 6.5,
+    "p95": 11.4
+   },
+   "bodies": [
+    "radius_r",
+    "ulna_r"
+   ]
+  },
+  "Superficial branch of radial nerve.r": {
+   "vertices_source": 2208,
+   "vertices_kept": 2208,
+   "faces_kept": 4320,
+   "normals_outward_share": 0.999,
+   "faces_flipped": false,
+   "distance_to_bone_mm": {
+    "median": 6.6,
+    "p95": 17.0
+   },
+   "bodies": [
+    "firstmc_r",
+    "radius_r",
+    "scaphoid_r",
+    "secondmc_r",
+    "trapezium_r",
+    "trapezoid_r"
+   ]
+  },
+  "Dorsal digital branches of radial nerve.r": {
+   "vertices_source": 6852,
+   "vertices_kept": 6852,
+   "faces_kept": 13536,
+   "normals_outward_share": 0.999,
+   "faces_flipped": false,
+   "pieces_per_digit": {
+    "thumb": 2,
+    "2": 2,
+    "3": 2,
+    "4": 1
+   },
+   "distance_to_bone_mm": {
+    "median": 1.6,
+    "p95": 4.6
+   },
+   "bodies": [
+    "2proxph_r",
+    "3proxph_r",
+    "4proxph_r",
+    "firstmc_r",
+    "fourthmc_r",
+    "midph2_r",
+    "midph3_r",
+    "midph4_r",
+    "proximal_thumb_r",
+    "secondmc_r",
+    "thirdmc_r"
+   ]
+  }
+ },
+ "missing": [],
+ "constants_m": {
+  "segment_blend": 0.015,
+  "keep_within": 0.04,
+  "bone_blend": 0.01,
+  "radius_ulna_blend": 0.04
+ },
+ "source_pose": {
+  "angles_deg": {
+   "pro_sup_r": -85.0,
+   "flexion_r": 1.0,
+   "deviation_r": 8.0
+  },
+  "at_range_limit": [],
+  "forearm_rms_mm_by_pro_sup_deg": {
+   "-90": 3.45,
+   "-85": 3.43,
+   "-80": 3.45,
+   "-75": 3.5,
+   "-70": 3.58,
+   "-65": 3.7,
+   "-60": 3.85,
+   "-55": 4.04,
+   "-50": 4.27,
+   "-45": 4.3,
+   "-40": 4.41,
+   "-35": 4.54,
+   "-30": 4.67,
+   "-25": 4.91,
+   "-20": 4.93,
+   "-15": 5.01,
+   "-10": 5.14,
+   "-5": 5.22,
+   "0": 5.4,
+   "5": 5.52,
+   "10": 5.65,
+   "15": 5.79,
+   "20": 5.93,
+   "25": 6.07,
+   "30": 6.34,
+   "35": 6.38,
+   "40": 6.54,
+   "45": 6.71,
+   "50": 6.85,
+   "55": 7.02,
+   "60": 7.25,
+   "65": 7.42,
+   "70": 7.65,
+   "75": 7.77,
+   "80": 7.87,
+   "85": 7.97,
+   "90": 8.08
+  },
+  "residual_hand_forearm_rotation_deg": 3.6,
+  "digits_deg": {
+   "mcp2_flexion_r": 11.2,
+   "mcp2_abduction_r": 4.5,
+   "pm2_flexion_r": 30.0,
+   "mcp3_flexion_r": 19.0,
+   "mcp3_abduction_r": -4.2,
+   "pm3_flexion_r": 5.1,
+   "mcp4_flexion_r": 9.2,
+   "mcp4_abduction_r": -8.3,
+   "pm4_flexion_r": 33.8,
+   "mcp5_flexion_r": -14.0,
+   "mcp5_abduction_r": -12.7,
+   "pm5_flexion_r": 40.7,
+   "cmc_flexion_r": 13.1,
+   "cmc_abduction_r": -24.0,
+   "mp_flexion_r": -26.7,
+   "ip_flexion_r": 44.1,
+   "md2_flexion_r": 20.0,
+   "md3_flexion_r": 3.4,
+   "md4_flexion_r": 22.5,
+   "md5_flexion_r": 27.1
+  },
+  "digits_refined_deg": {
+   "mcp2_flexion_r": 22.7,
+   "mcp2_abduction_r": -0.8,
+   "pm2_flexion_r": 17.6,
+   "mcp3_flexion_r": 26.6,
+   "mcp3_abduction_r": -8.8,
+   "pm3_flexion_r": 7.4,
+   "mcp4_flexion_r": 16.0,
+   "mcp4_abduction_r": -12.9,
+   "pm4_flexion_r": 26.9,
+   "mcp5_flexion_r": -13.1,
+   "mcp5_abduction_r": -18.7,
+   "pm5_flexion_r": 44.2,
+   "cmc_flexion_r": 13.1,
+   "cmc_abduction_r": -24.0,
+   "mp_flexion_r": -26.9,
+   "ip_flexion_r": 43.6,
+   "md2_flexion_r": 11.7,
+   "md3_flexion_r": 4.9,
+   "md4_flexion_r": 17.9,
+   "md5_flexion_r": 29.5
+  }
+ },
+ "digital_nerve_check": {
+  "digits_at_qpos0": {
+   "median_of_pieces_mm": 11.9,
+   "pieces": {
+    "Proper palmar digital branches of median nerve.r": [
+     [
+      "2",
+      11.9
+     ],
+     [
+      "thumb",
+      8.5
+     ],
+     [
+      "thumb",
+      15.0
+     ],
+     [
+      "2",
+      17.0
+     ],
+     [
+      "3",
+      18.0
+     ],
+     [
+      "4",
+      13.6
+     ],
+     [
+      "5",
+      11.5
+     ]
+    ],
+    "Dorsal digital branches of ulnar nerve.r": [
+     [
+      "5",
+      4.4
+     ],
+     [
+      "5",
+      12.2
+     ],
+     [
+      "5",
+      5.8
+     ]
+    ],
+    "Proper palmar digital branches of ulnar nerve.r": [
+     [
+      "5",
+      5.0
+     ],
+     [
+      "5",
+      14.1
+     ],
+     [
+      "5",
+      3.2
+     ]
+    ],
+    "Dorsal digital branches of radial nerve.r": [
+     [
+      "thumb",
+      11.2
+     ],
+     [
+      "2",
+      12.7
+     ],
+     [
+      "2",
+      11.9
+     ],
+     [
+      "3",
+      16.5
+     ],
+     [
+      "4",
+      14.3
+     ],
+     [
+      "4",
+      11.5
+     ],
+     [
+      "thumb",
+      6.9
+     ]
+    ]
+   }
+  },
+  "digits_from_tendons": {
+   "median_of_pieces_mm": 3.9,
+   "pieces": {
+    "Proper palmar digital branches of median nerve.r": [
+     [
+      "2",
+      4.5
+     ],
+     [
+      "thumb",
+      3.2
+     ],
+     [
+      "thumb",
+      2.2
+     ],
+     [
+      "2",
+      9.8
+     ],
+     [
+      "3",
+      5.8
+     ],
+     [
+      "3",
+      8.8
+     ],
+     [
+      "4",
+      4.8
+     ]
+    ],
+    "Dorsal digital branches of ulnar nerve.r": [
+     [
+      "5",
+      1.0
+     ],
+     [
+      "5",
+      3.2
+     ],
+     [
+      "4",
+      3.6
+     ]
+    ],
+    "Proper palmar digital branches of ulnar nerve.r": [
+     [
+      "5",
+      2.7
+     ],
+     [
+      "5",
+      8.4
+     ],
+     [
+      "4",
+      4.8
+     ]
+    ],
+    "Dorsal digital branches of radial nerve.r": [
+     [
+      "thumb",
+      1.5
+     ],
+     [
+      "2",
+      2.5
+     ],
+     [
+      "2",
+      6.8
+     ],
+     [
+      "3",
+      4.1
+     ],
+     [
+      "3",
+      7.0
+     ],
+     [
+      "4",
+      2.9
+     ],
+     [
+      "thumb",
+      2.6
+     ]
+    ]
+   }
+  },
+  "digits_refined_on_nerves": {
+   "median_of_pieces_mm": 1.9,
+   "pieces": {
+    "Proper palmar digital branches of median nerve.r": [
+     [
+      "2",
+      0.7
+     ],
+     [
+      "thumb",
+      3.1
+     ],
+     [
+      "thumb",
+      2.2
+     ],
+     [
+      "2",
+      3.0
+     ],
+     [
+      "3",
+      1.3
+     ],
+     [
+      "3",
+      1.9
+     ],
+     [
+      "4",
+      1.7
+     ]
+    ],
+    "Dorsal digital branches of ulnar nerve.r": [
+     [
+      "5",
+      1.5
+     ],
+     [
+      "5",
+      1.9
+     ],
+     [
+      "4",
+      2.8
+     ]
+    ],
+    "Proper palmar digital branches of ulnar nerve.r": [
+     [
+      "5",
+      2.3
+     ],
+     [
+      "5",
+      8.0
+     ],
+     [
+      "4",
+      2.1
+     ]
+    ],
+    "Dorsal digital branches of radial nerve.r": [
+     [
+      "thumb",
+      1.5
+     ],
+     [
+      "2",
+      2.7
+     ],
+     [
+      "2",
+      1.2
+     ],
+     [
+      "3",
+      1.9
+     ],
+     [
+      "3",
+      1.8
+     ],
+     [
+      "4",
+      1.7
+     ],
+     [
+      "thumb",
+      2.6
+     ]
+    ]
+   }
+  }
+ },
+ "stretch_vs_neutral": {
+  "poses_deg": {
+   "pronation_89": {
+    "pro_sup_r": 89.0
+   },
+   "supination_89": {
+    "pro_sup_r": -89.0
+   },
+   "wrist_flexion_69": {
+    "flexion_r": 69.0
+   },
+   "wrist_extension_69": {
+    "flexion_r": -69.0
+   },
+   "ulnar_deviation_24": {
+    "deviation_r": -24.0
+   },
+   "fist_80": {
+    "mcp2_flexion_r": 80.0,
+    "mcp3_flexion_r": 80.0,
+    "mcp4_flexion_r": 80.0,
+    "mcp5_flexion_r": 80.0,
+    "pm2_flexion_r": 80.0,
+    "pm3_flexion_r": 80.0,
+    "pm4_flexion_r": 80.0,
+    "pm5_flexion_r": 80.0
+   }
+  },
+  "objects": {
+   "Median nerve.r": {
+    "pronation_89": {
+     "p99": 1.19,
+     "max": 1.5
+    },
+    "supination_89": {
+     "p99": 2.39,
+     "max": 2.5
+    },
+    "wrist_flexion_69": {
+     "p99": 1.06,
+     "max": 1.6
+    },
+    "wrist_extension_69": {
+     "p99": 1.71,
+     "max": 2.1
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.04,
+     "max": 1.1
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Anterior interosseous nerve of forearm.r": {
+    "pronation_89": {
+     "p99": 1.02,
+     "max": 1.4
+    },
+    "supination_89": {
+     "p99": 2.12,
+     "max": 2.5
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Muscular branches of median nerve.r": {
+    "pronation_89": {
+     "p99": 1.37,
+     "max": 1.4
+    },
+    "supination_89": {
+     "p99": 2.32,
+     "max": 2.5
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Palmar branch of median nerve.r": {
+    "pronation_89": {
+     "p99": 1.55,
+     "max": 1.6
+    },
+    "supination_89": {
+     "p99": 1.73,
+     "max": 1.9
+    },
+    "wrist_flexion_69": {
+     "p99": 1.69,
+     "max": 2.3
+    },
+    "wrist_extension_69": {
+     "p99": 3.04,
+     "max": 3.1
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.67,
+     "max": 1.7
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Common palmar digital branches of median nerve.r": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Proper palmar digital branches of median nerve.r": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.49,
+     "max": 4.6
+    }
+   },
+   "(Communicating branch of median nerve with ulnar nerve).r": {
+    "pronation_89": {
+     "p99": 1.53,
+     "max": 1.5
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.4
+    },
+    "wrist_flexion_69": {
+     "p99": 1.98,
+     "max": 2.4
+    },
+    "wrist_extension_69": {
+     "p99": 2.73,
+     "max": 2.8
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.06,
+     "max": 1.1
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.17,
+     "max": 1.2
+    },
+    "supination_89": {
+     "p99": 1.75,
+     "max": 1.9
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Muscular branches of ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.11,
+     "max": 1.1
+    },
+    "supination_89": {
+     "p99": 1.86,
+     "max": 1.9
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Palmar branch of ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.53,
+     "max": 1.5
+    },
+    "supination_89": {
+     "p99": 1.67,
+     "max": 1.8
+    },
+    "wrist_flexion_69": {
+     "p99": 1.37,
+     "max": 1.4
+    },
+    "wrist_extension_69": {
+     "p99": 2.98,
+     "max": 3.1
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.05,
+     "max": 1.1
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Dorsal branch of ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.08,
+     "max": 1.2
+    },
+    "supination_89": {
+     "p99": 1.47,
+     "max": 1.5
+    },
+    "wrist_flexion_69": {
+     "p99": 2.91,
+     "max": 3.8
+    },
+    "wrist_extension_69": {
+     "p99": 2.59,
+     "max": 3.3
+    },
+    "ulnar_deviation_24": {
+     "p99": 3.32,
+     "max": 4.3
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Dorsal digital branches of ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.9,
+     "max": 2.2
+    }
+   },
+   "Superficial branch of ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.58,
+     "max": 1.6
+    },
+    "supination_89": {
+     "p99": 1.76,
+     "max": 1.9
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.58,
+     "max": 1.6
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Deep branch of ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Common palmar digital branches of ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Proper palmar digital branches of ulnar nerve.r": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.85,
+     "max": 2.2
+    }
+   },
+   "Radial nerve.r": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 2.04,
+     "max": 2.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Deep branch of radial nerve.r": {
+    "pronation_89": {
+     "p99": 1.39,
+     "max": 1.4
+    },
+    "supination_89": {
+     "p99": 1.47,
+     "max": 1.8
+    },
+    "wrist_flexion_69": {
+     "p99": 2.27,
+     "max": 2.4
+    },
+    "wrist_extension_69": {
+     "p99": 1.32,
+     "max": 2.1
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.41,
+     "max": 1.4
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Posterior interosseous nerve of forearm.r": {
+    "pronation_89": {
+     "p99": 1.02,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.43,
+     "max": 1.5
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Superficial branch of radial nerve.r": {
+    "pronation_89": {
+     "p99": 1.5,
+     "max": 2.0
+    },
+    "supination_89": {
+     "p99": 1.89,
+     "max": 2.2
+    },
+    "wrist_flexion_69": {
+     "p99": 1.88,
+     "max": 3.7
+    },
+    "wrist_extension_69": {
+     "p99": 1.98,
+     "max": 3.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 2.5,
+     "max": 3.9
+    },
+    "fist_80": {
+     "p99": 1.0,
+     "max": 1.0
+    }
+   },
+   "Dorsal digital branches of radial nerve.r": {
+    "pronation_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "supination_89": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_flexion_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "wrist_extension_69": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "ulnar_deviation_24": {
+     "p99": 1.0,
+     "max": 1.0
+    },
+    "fist_80": {
+     "p99": 1.62,
+     "max": 3.4
+    }
+   }
+  }
+ },
+ "source_manifest": {
+  "blender": "4.2.0",
+  "exported": 228,
+  "nerve_like_names": 323
+ }
+}

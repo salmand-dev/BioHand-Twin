@@ -4,6 +4,7 @@ import importlib.util
 import json
 import os
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -15,9 +16,7 @@ from biomechanics.frames import mujoco_to_godot_pos
 
 ROOT = Path(__file__).resolve().parents[1]
 GODOT_APP = ROOT / "godot_app"
-GODOT = Path(os.environ.get(
-    "BIOHAND_GODOT",
-    Path.home() / "Downloads" / "Godot_v4.7.2-stable_win64.exe" / "Godot_v4.7.2-stable_win64_console.exe"))
+GODOT = Path(os.environ.get("BIOHAND_GODOT") or shutil.which("godot") or "godot")
 PHYSICS_PATTERN = re.compile(r"\b(RigidBody3D|StaticBody3D|CharacterBody3D|AnimatableBody3D|CollisionShape3D|"
                              r"CollisionPolygon3D|Area3D|PhysicalBone3D|SoftBody3D|VehicleBody3D|\w*Joint3D|"
                              r"PhysicsServer3D|PhysicsDirectSpaceState3D|intersect_ray)\b")
@@ -42,12 +41,8 @@ def test_godot_inventory_is_current():
     spec = importlib.util.spec_from_file_location("cli", ROOT / "scripts" / "biohand.py")
     cli = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(cli)
-    # The fingerprint hashes compiled floats, which differ in the last bits between Linux and Windows builds of
-    # MuJoCo. It identifies a model on one platform; test_cross_platform.py compares results across platforms.
     fresh = cli.godot_inventory()
     committed = json.loads((GODOT_APP / "data" / "biohand_inventory.json").read_text(encoding="utf-8"))
-    fresh.pop("model_fingerprint_sha256")
-    committed.pop("model_fingerprint_sha256")
     assert json.loads(json.dumps(fresh)) == committed
 
 
@@ -81,6 +76,7 @@ def test_viewer_scene_has_no_physics_nodes_and_loads_runs(godot_check):
     assert out["body_nodes"] == 38 and out["visual_nodes"] == 32
     assert len(out["runs"]) >= 1 and all(r["loaded"] for r in out["runs"].values())
     assert "SCRIPT ERROR" not in log
+    assert "String formatting error" not in log
 
 
 @needs_godot
@@ -177,3 +173,56 @@ def test_filters_and_selection_links(godot_check):
 def test_free_view_stays_usable(godot_check):
     for w, h in godot_check[0]["free_view_size_by_window_size"].values():
         assert w >= 300 and h >= 200
+
+
+@needs_godot
+def test_muscle_tubes_follow_the_declared_scale(godot_check):
+    """Tubes are on by default and drawn when the anatomical shapes are off; the radius is 0.3 mm + 0.12 mm * sqrt(peak force) (M6, option A)."""
+    out, _ = godot_check
+    t = out["tubes"]
+    assert t["default_on"] and t["triangles"] > 1000 and t["lines_when_off"] and t["hidden_with_muscle_layer"]
+    inv = json.loads((GODOT_APP / "data" / "biohand_inventory.json").read_text(encoding="utf-8"))
+    force = {a["name"]: a["peak_force_N"] for a in inv["actuators"]}
+    for m in ("FDM_r", "PT_r"):
+        assert t[f"radius_{m}"] == pytest.approx(0.0003 + 0.00012 * force[m] ** 0.5, rel=1e-6)
+    assert t["radius_PT_r"] > t["radius_FDM_r"]
+
+
+@needs_godot
+def test_anatomical_shapes_layer_only_when_built(godot_check):
+    """N2: each illustrative layer is on when its local file exists; without the file it is disabled and off."""
+    out, _ = godot_check
+    for layer, name in (("shapes", "anatomy_shapes.json"), ("nerves", "anatomy_nerves.json")):
+        got, built = out[layer], (GODOT_APP / "local_assets" / name).is_file()
+        assert got["available"] == got["default_on"] == built and got["layer_disabled"] == (not built), layer
+        assert (got["vertices"] > 0) == built, layer
+    assert out["nerves"]["hidden_when_off"]
+    # the activation colour scale is shown exactly when activation colours are
+    assert out["shapes"]["activation_legend_shown"] == (not out["shapes"]["available"])
+    assert out["shapes"]["activation_legend_shown_without_natural_colours"]
+
+
+@needs_godot
+def test_forearm_view_frames_more_than_the_hand(godot_check):
+    assert godot_check[0]["forearm_view_distance_ratio"] > 1.3
+
+
+@needs_godot
+def test_uncertainty_band_only_for_the_model_it_was_computed_with(godot_check):
+    """N3: a converged band per joint for every recorded run; none when switched off or for another model."""
+    out, _ = godot_check
+    for run, r in out["bands"].items():
+        path = GODOT_APP / "data" / "uncertainty" / f"{run}.json"
+        band = json.loads(path.read_text(encoding="utf-8"))
+        playback = json.loads((GODOT_APP / "local_assets" / "runs" / run / "playback.json").read_text(encoding="utf-8"))
+        same = playback["metadata"]["model"]["fingerprint_sha256"] == band["fingerprint_sha256"]
+        if "task_sha256" in band:
+            same = same and playback["metadata"]["simulation"]["task"]["sha256"] == band["task_sha256"]
+        assert r["joints_with_band"] == (len(band["joints"]) if same else 0), run
+        assert r["length_matches"], run
+    assert out["band_shown_before_switching_off"] and out["band_hidden_when_off"] and out["band_refused_for_other_model"]
+    assert "not converged for this joint" in out["band_missing_note"]
+    assert "another model" in out["band_refused_note"]
+    # the controller of a task is not part of the model: the pinch of D4 and the one of D5 have the same fingerprint
+    assert out["pinch_band_before"] and out["pinch_band_refused_for_other_task"] and "other task settings" in out["pinch_band_refused_note"]
+    assert "everything else fixed" in out["band_note"].lower()

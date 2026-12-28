@@ -61,3 +61,6 @@ func _update() -> void:
 	var world_per_height := 2.0 * distance * tan(deg_to_rad(fov) * 0.5)
 	h_offset = -_view_shift.x * world_per_height
 	v_offset = _view_shift.y * world_per_height
+	for light in get_children():                    # the shadow map covers what is in view: sharper when close
+		if light is DirectionalLight3D and (light as DirectionalLight3D).shadow_enabled:
+			(light as DirectionalLight3D).directional_shadow_max_distance = distance + 0.45

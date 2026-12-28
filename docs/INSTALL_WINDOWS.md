@@ -69,4 +69,27 @@ Copy `build/visual/myohand_fragment.glb` into `godot_app/local_assets/`. Then re
 .venv/Scripts/python.exe scripts/reproduce_all.py --with-visual
 ```
 
-Open `godot_app/project.godot` in Godot 4.7 and run it. If Godot is not in the default location, set the `BIOHAND_GODOT` environment variable for the tests.
+Open `godot_app/project.godot` in Godot 4.7 and run it. The viewer tests look for `godot` on PATH. If it is elsewhere, set the `BIOHAND_GODOT` environment variable to the console executable; without it those tests skip.
+
+## 6. Muscle and nerve shapes (optional)
+
+Without this step the viewer draws the muscles as tubes on their computed paths and shows no nerves. The shapes come from BodyParts3D (CC BY 4.0) and Z-Anatomy (CC BY-SA 4.0). They are illustrative and not in this repository.
+
+1. Make the code bundle:
+
+```bash
+.venv/Scripts/python.exe scripts/make_colab_bundle.py
+```
+
+2. Open `notebooks/N2_anatomical_meshes_colab.ipynb` in Google Colab, run all cells and upload `build/colab/biohand_bundle.zip` when asked. The notebook downloads the sources there and returns `n2_results.zip`.
+3. Unpack that file into `build/`, then fit the shapes to the model:
+
+```bash
+.venv/Scripts/python.exe scripts/n2_fit_meshes.py --meshes build/N2/n2_meshes.npz --nerves build/N2/n2_nerves.npz
+```
+
+```bash
+.venv/Scripts/python.exe scripts/n2_fit_nerves.py --nerves build/N2/n2_nerves.npz
+```
+
+The two scripts write to `godot_app/local_assets/` (not tracked by git) and renew their number-only reports in `reports/N2/`.

@@ -1,0 +1,228 @@
+/usr/local/lib/python3.13/dist-packages/numpy/lib/_nanfunctions_impl.py:1997: RuntimeWarning: Degrees of freedom <= 0 for slice.
+  var = nanvar(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+/usr/local/lib/python3.13/dist-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+subject 10 (DB1): 2 files, 94541 samples
+subject 11 (DB1): 2 files, 90787 samples
+subject 12 (DB1): 2 files, 89518 samples
+subject 13 (DB1): 2 files, 79264 samples
+subject 14 (DB1): 2 files, 96248 samples
+subject 15 (DB1): 2 files, 91597 samples
+subject 16 (DB1): 2 files, 77564 samples
+subject 17 (DB1): 2 files, 90574 samples
+subject 18 (DB1): 2 files, 92827 samples
+subject 19 (DB1): 2 files, 95572 samples
+subject 1 (DB1): 2 files, 86399 samples
+subject 20 (DB1): 2 files, 88681 samples
+subject 21 (DB1): 2 files, 89869 samples
+subject 22 (DB1): 2 files, 90507 samples
+subject 23 (DB1): 2 files, 96455 samples
+subject 24 (DB1): 2 files, 86205 samples
+subject 25 (DB1): 2 files, 91752 samples
+subject 26 (DB1): 2 files, 78324 samples
+subject 27 (DB1): 2 files, 93804 samples
+subject 28 (DB2): 2 files, 92609 samples
+subject 29 (DB2): 2 files, 113859 samples
+subject 2 (DB1): 2 files, 88013 samples
+subject 30 (DB2): 2 files, 123151 samples
+subject 31 (DB2): 2 files, 139646 samples
+subject 32 (DB2): 2 files, 88518 samples
+subject 33 (DB2): 2 files, 104521 samples
+subject 34 (DB2): 2 files, 138591 samples
+subject 35 (DB2): 2 files, 105918 samples
+subject 36 (DB2): 2 files, 110048 samples
+subject 37 (DB2): 2 files, 122269 samples
+subject 38 (DB2): 2 files, 148361 samples
+subject 39 (DB2): 2 files, 129707 samples
+subject 3 (DB1): 2 files, 88281 samples
+subject 40 (DB2): 2 files, 99974 samples
+subject 41 (DB2): 2 files, 136489 samples
+subject 42 (DB2): 2 files, 103007 samples
+subject 43 (DB2): 2 files, 114087 samples
+subject 44 (DB2): 2 files, 137507 samples
+subject 45 (DB2): 2 files, 133061 samples
+subject 46 (DB2): 2 files, 136358 samples
+subject 47 (DB2): 2 files, 110881 samples
+subject 48 (DB2): 2 files, 102936 samples
+subject 49 (DB2): 2 files, 103446 samples
+subject 4 (DB1): 2 files, 100206 samples
+subject 50 (DB2): 2 files, 117933 samples
+subject 51 (DB2): 2 files, 131189 samples
+subject 52 (DB2): 2 files, 104627 samples
+subject 53 (DB2): 2 files, 141697 samples
+subject 54 (DB2): 2 files, 112582 samples
+subject 55 (DB2): 2 files, 144297 samples
+subject 56 (DB2): 2 files, 107722 samples
+subject 57 (DB2): 2 files, 115296 samples
+subject 58 (DB2): 2 files, 136633 samples
+subject 59 (DB2): 2 files, 128261 samples
+subject 5 (DB1): 2 files, 97620 samples
+subject 60 (DB2): 2 files, 111403 samples
+subject 61 (DB2): 2 files, 112632 samples
+subject 62 (DB2): 2 files, 141330 samples
+subject 63 (DB2): 2 files, 105082 samples
+subject 64 (DB2): 2 files, 116244 samples
+subject 65 (DB2): 2 files, 134212 samples
+subject 66 (DB2): 2 files, 144561 samples
+subject 67 (DB2): 2 files, 76662 samples
+subject 68 (DB5): 2 files, 92115 samples
+subject 69 (DB5): 2 files, 88489 samples
+subject 6 (DB1): 2 files, 96779 samples
+subject 70 (DB5): 2 files, 84377 samples
+subject 71 (DB5): 2 files, 90586 samples
+subject 72 (DB5): 2 files, 95589 samples
+subject 73 (DB5): 2 files, 99533 samples
+subject 74 (DB5): 2 files, 96322 samples
+subject 75 (DB5): 2 files, 91756 samples
+subject 76 (DB5): 2 files, 85574 samples
+subject 77 (DB5): 2 files, 91091 samples
+subject 7 (DB1): 2 files, 89681 samples
+subject 8 (DB1): 2 files, 88961 samples
+subject 9 (DB1): 2 files, 88162 samples
+{
+ "n_subjects": 77,
+ "subjects": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49,
+  50,
+  51,
+  52,
+  53,
+  54,
+  55,
+  56,
+  57,
+  58,
+  59,
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77
+ ],
+ "angle_name_orders_seen": [
+  [
+   "CMC1_F",
+   "CMC1_A",
+   "MCP1_F",
+   "IP1_F",
+   "MCP2_F",
+   "MCP2-3_A",
+   "PIP2_F",
+   "MCP3_F",
+   "PIP3_F",
+   "MCP4_F",
+   "MCP3-4_A",
+   "PIP4_F",
+   "CMC5_F",
+   "MCP5_F",
+   "MCP4-5_A",
+   "PIP5_F",
+   "DIP2_F",
+   "DIP3_F",
+   "DIP4_F",
+   "DIP5_F",
+   "WRIST_F",
+   "WRIST_D"
+  ]
+ ],
+ "angle_names_as_spelled_in_files": [
+  [
+   "1:CMC1_f",
+   "2:CMC1_a",
+   "3:MCP1",
+   "4:IP1",
+   "5:MCP2_f",
+   "6:MCP2_a",
+   "7:PIP2",
+   "8:MCP3_f",
+   "9:PIP3",
+   "10:MCP4_f",
+   "11:MCP4_a",
+   "12:PIP4",
+   "13:CMC5",
+   "14:MCP5_f",
+   "15:MCP5_a",
+   "16:PIP5",
+   "17:DIP2",
+   "18:DIP3",
+   "19:DIP4",
+   "20:DIP5",
+   "21:WRIST_F",
+   "22:WRIST_A"
+  ]
+ ],
+ "unused_columns_max_std_deg": {
+  "CMC1_A": 8.435489314772338,
+  "CMC1_F": 43.132152847068774,
+  "CMC5_F": 9.961667178229927,
+  "MCP2-3_A": 0.0
+ },
+ "unused_columns_note": "MCP2-3_A (file label MCP2_a, inferred) should be constant if the label reading is right: the authors excluded sensor 11",
+ "file_subject_numbers_match_db9_numbering": false,
+ "all_units_plausible_degrees": false,
+ "every_subject_in_exactly_one_split": true
+}
+
+exit code: 0
+peak memory of child processes: 4.08 GB

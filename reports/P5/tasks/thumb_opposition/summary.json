@@ -8,7 +8,10 @@
    "muscle_fixes_v1",
    "limit_stiffness_v1",
    "thumb_intrinsics_v1",
-   "passive_stiffness_v1"
+   "passive_stiffness_v1",
+   "hypothenar_v1",
+   "finger_dynamics_v2",
+   "finger_timestep_v1"
   ],
   "fixtures": [
    {
@@ -33,7 +36,7 @@
     "status": "experimental apparatus (forearm/wrist brace), not anatomy"
    }
   ],
-  "timestep_s": 0.002,
+  "timestep_s": 0.0005,
   "solver": 2,
   "integrator": 0,
   "iterations": 100,
@@ -41,15 +44,15 @@
  },
  "metrics": {
   "finite": true,
-  "max_limit_violation_rad": 0.01469,
-  "max_kinetic_energy_J": 0.02501,
+  "max_limit_violation_rad": 0.01656,
+  "max_kinetic_energy_J": 0.006893,
   "warnings": {},
   "fraction_samples_outside_muscle_validity_envelope": 0.0,
-  "final_max_abs_qvel_rad_s": 0.02577,
+  "final_max_abs_qvel_rad_s": 7e-05,
   "hand_bodies_in_contact": [],
-  "thumb_index_min_distance": 0.05238,
+  "thumb_index_min_distance": 0.01871,
   "thumb_index_min_distance_initial": 0.09454,
-  "thumb_index_min_distance_ratio": 0.5541
+  "thumb_index_min_distance_ratio": 0.1979
  },
  "success": {
   "all_passed": true,
@@ -59,7 +62,7 @@
     "metric": "thumb_index_min_distance_ratio",
     "op": "<=",
     "value": 0.6,
-    "observed": 0.5541,
+    "observed": 0.1979,
     "passed": true
    }
   ]
@@ -67,39 +70,39 @@
  "deterministic_repeat": true,
  "timestep_sensitivity": {
   "max_limit_violation_rad": {
-   "dt_0p002": 0.01469,
-   "dt_0p001": 0.01411,
-   "abs_diff": 0.00058
+   "dt_0p0005": 0.01656,
+   "dt_0p00025": 0.02803,
+   "abs_diff": 0.01147
   },
   "max_kinetic_energy_J": {
-   "dt_0p002": 0.02501,
-   "dt_0p001": 0.024991,
-   "abs_diff": 1.9e-05
+   "dt_0p0005": 0.006893,
+   "dt_0p00025": 0.006901,
+   "abs_diff": 8e-06
   },
   "fraction_samples_outside_muscle_validity_envelope": {
-   "dt_0p002": 0.0,
-   "dt_0p001": 0.0,
+   "dt_0p0005": 0.0,
+   "dt_0p00025": 0.0,
    "abs_diff": 0.0
   },
   "final_max_abs_qvel_rad_s": {
-   "dt_0p002": 0.02577,
-   "dt_0p001": 0.02576,
-   "abs_diff": 1e-05
+   "dt_0p0005": 7e-05,
+   "dt_0p00025": 7e-05,
+   "abs_diff": 0.0
   },
   "thumb_index_min_distance": {
-   "dt_0p002": 0.05238,
-   "dt_0p001": 0.05236,
-   "abs_diff": 2e-05
+   "dt_0p0005": 0.01871,
+   "dt_0p00025": 0.01877,
+   "abs_diff": 6e-05
   },
   "thumb_index_min_distance_initial": {
-   "dt_0p002": 0.09454,
-   "dt_0p001": 0.09454,
+   "dt_0p0005": 0.09454,
+   "dt_0p00025": 0.09454,
    "abs_diff": 0.0
   },
   "thumb_index_min_distance_ratio": {
-   "dt_0p002": 0.5541,
-   "dt_0p001": 0.5538,
-   "abs_diff": 0.0003
+   "dt_0p0005": 0.1979,
+   "dt_0p00025": 0.1985,
+   "abs_diff": 0.0006
   }
  },
  "fine_dt_success": true

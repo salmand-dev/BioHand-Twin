@@ -10,20 +10,36 @@ contact_pairs:
   - {name: pinch_b, geom1: distal_thumb_coll_r, geom2: distph2_coll_2_r}
   - {name: pinch_c, geom1: distal_thumb_coll_2_r, geom2: distph2_coll_r}
   - {name: pinch_d, geom1: distal_thumb_coll_2_r, geom2: distph2_coll_2_r}
+# How the two fingertips touch (reference model v2, 2026-12-26). The pulp is measured. The friction settings are numerical and
+# have no source: MuJoCo's default friction lets the tips creep and the index finger buckles (reports/D3/D3_REPORT.md). Of the
+# settings tested in D3 this is the only one that met the rule fixed beforehand; stricter ones gave 91 % and 76 % of the runs.
+contact_model: {pulp: measured, friction_cone: elliptic, impratio: 10}
 # Policy history (reports/P5/P5_REPORT.md, reports/fixes/FIXES_REPORT.md):
 #  v1 open loop FPL+FDS2+FDP2 -> no contact; v2 open loop OP+FDS2 -> no contact (OP drives full CMC abduction);
 #  v3 pose tracking + static optimization -> no contact (no FPB/APB/ADP, gap M1);
 #  v4 forward-dynamics optimization over 12 muscles -> best gap 16.5 mm, no contact;
 #  v5 same as v4 with patch thumb_intrinsics_v1 -> nominal pass, rejected: posture at limits, tips 6.4 cm apart, fragile;
-#  v6 (this policy) same as v3 with patch thumb_intrinsics_v1. Control without that patch: reports/fixes/pinch_evidence.json.
+#  v6 same as v3 with patch thumb_intrinsics_v1. Control without that patch: reports/fixes/pinch_evidence.json. It met the force
+#     but not the posture: archive/pinch.yaml;
+#  v7 soft posture tracking for the light, weakly damped fingers, plus a wanted force of 1 N along the line between
+#     the tips; a new solution every 2 ms, and less weight on low effort (lambda). Tested in D2 and D3 before it was used here.
+#     Its target jumped, so the index finger first closed to its limits: archive/d4/pinch.yaml;
+#  v8 (this policy) v7 with a target that moves from the starting posture and arrives after 0.5 s (reports/D5/D5_REPORT.md).
 # The activations are computed by static optimization; they are not measured or validated muscle patterns.
 policy:
   type: pose_tracking_static_opt
-  kp_Nm_per_rad: 20.0
-  kd_Nms_per_rad: 0.4
+  kp_Nm_per_rad: 0.06
+  kd_Nms_per_rad: 0.0012
+  compensate: spring
+  pinch_force_N: 1.0           # wanted force, twice the threshold below; not tuned
+  pinch_force_from_s: 0.5
+  pinch_force_ramp_s: 0.5
   hold_weight: 0.2
-  lambda: 0.001
-  control_dt_s: 0.01
+  lambda: 0.0001
+  control_dt_s: 0.002
+  # Minimum angular jerk (data/sources/finger_grasp_trajectory.yaml). The shape is published; the time is a task setting: the
+  # finger arrives when pressing begins. It is not a measured closing time.
+  target_reached_at_s: 0.5
   target_angles_rad:    # reports/P5/pinch_target_pad.json (kinematic target; not an anatomical posture claim)
     cmc_flexion_r: -0.15915
     cmc_abduction_r: -0.08581
@@ -38,6 +54,11 @@ metrics:
   - {kind: contact_force_mean, name: pinch_force_mean_last_0p5s, from_s: 1.5, to_s: 2.0}
   - {kind: contact_force_min, name: pinch_force_min_last_0p5s, from_s: 1.5, to_s: 2.0}
   - {kind: tip_distance, name: thumb_index_final_distance, tips: [thumb, index]}
+  - {kind: largest_target_error, name: posture_error_last_0p5s, from_s: 1.5, to_s: 2.0}
+  # largest distance of a target joint from its moving target over the whole run; reported, not a criterion (D5)
+  - {kind: largest_course_error, name: course_error}
 success:
   - {metric: pinch_force_min_last_0p5s, op: ">", value: 0.0}     # contact sustained
   - {metric: pinch_force_mean_last_0p5s, op: ">=", value: 0.5}   # >= 0.5 N (task definition, not physiology)
+  # Added on 2026-12-26 (D3): force alone also passes with a collapsed finger. rad, 20 deg (task definition, not physiology).
+  - {metric: posture_error_last_0p5s, op: "<=", value: 0.35, posture: true}

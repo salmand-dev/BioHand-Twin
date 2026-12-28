@@ -714,64 +714,64 @@ actuators:
   canonical_name: extensor carpi radialis longus
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2497 (extensor carpi radialis longus)
   aliases:
   - ECRL
 - model_name: ECRB_r
   canonical_name: extensor carpi radialis brevis
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2499 (extensor carpi radialis brevis)
   aliases:
   - ECRB
 - model_name: ECU_r
   canonical_name: extensor carpi ulnaris
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2507 (extensor carpi ulnaris)
   aliases:
   - ECU
 - model_name: FCR_r
   canonical_name: flexor carpi radialis
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2481 (flexor carpi radialis)
   aliases:
   - FCR
 - model_name: FCU_r
   canonical_name: flexor carpi ulnaris
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2483 (flexor carpi ulnaris)
   aliases:
   - FCU
 - model_name: PL_r
   canonical_name: palmaris longus
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2482 (palmaris longus muscle)
   aliases:
   - PL
 - model_name: PT_r
   canonical_name: pronator teres
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2478 (pronator teres)
   aliases:
   - PT
 - model_name: PQ_r
   canonical_name: pronator quadratus
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2493 (pronator quadratus)
   aliases:
   - PQ
 - model_name: FDS5_r
@@ -879,56 +879,56 @@ actuators:
   canonical_name: extensor digiti minimi
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2506 (extensor digiti minimi)
   aliases:
   - EDM
 - model_name: EIP_r
   canonical_name: extensor indicis (proprius)
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2515 (extensor indicis)
   aliases:
   - EIP
 - model_name: EPL_r
   canonical_name: extensor pollicis longus
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2516 (extensor pollicis longus)
   aliases:
   - EPL
 - model_name: EPB_r
   canonical_name: extensor pollicis brevis
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2518 (extensor pollicis brevis)
   aliases:
   - EPB
 - model_name: FPL_r
   canonical_name: flexor pollicis longus
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2492 (flexor pollicis longus)
   aliases:
   - FPL
 - model_name: APL_r
   canonical_name: abductor pollicis longus
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MoBL-ARMS abbreviation; full name is a standard anatomical term - citation pending (Holzbaur 2005)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2517 (abductor pollicis longus)
   aliases:
   - APL
 - model_name: OP_r
   canonical_name: opponens pollicis
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: MyoSuite paper, arXiv:2205.13600 sec. 3.1 (added by MyoSuite authors)
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2525 (opponens pollicis muscle)
   aliases:
   - OP
   notes: not present in the MoBL-ARMS or 2nd-Hand source files
@@ -936,8 +936,8 @@ actuators:
   canonical_name: abductor pollicis brevis
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: Mirakhorlo et al. 2016, doi:10.1080/23335432.2016.1191373, Table 2
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2521 (abductor pollicis brevis)
   aliases:
   - APB
   - AbPB
@@ -946,8 +946,8 @@ actuators:
   canonical_name: flexor pollicis brevis, superficial head
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: Mirakhorlo et al. 2016, doi:10.1080/23335432.2016.1191373, Table 2
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2523 (superficial head of flexor pollicis brevis)
   aliases:
   - FPBs
   notes: added by patch thumb_intrinsics_v1; not present in MyoHand, MoBL-ARMS or 2nd-Hand
@@ -955,8 +955,8 @@ actuators:
   canonical_name: flexor pollicis brevis, deep head
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: Mirakhorlo et al. 2016, doi:10.1080/23335432.2016.1191373, Table 2
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2524 (deep head of flexor pollicis brevis)
   aliases:
   - FPBd
   notes: added by patch thumb_intrinsics_v1; not present in MyoHand, MoBL-ARMS or 2nd-Hand
@@ -964,8 +964,8 @@ actuators:
   canonical_name: adductor pollicis, oblique head
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: Mirakhorlo et al. 2016, doi:10.1080/23335432.2016.1191373, Table 2
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2527 (oblique head of adductor pollicis)
   aliases:
   - AdPo
   notes: added by patch thumb_intrinsics_v1; not present in MyoHand, MoBL-ARMS or 2nd-Hand
@@ -973,11 +973,20 @@ actuators:
   canonical_name: adductor pollicis, transverse head
   structure_type: muscle
   representation: simulated_actuator
-  status: provisional
-  name_source: Mirakhorlo et al. 2016, doi:10.1080/23335432.2016.1191373, Table 2
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2528 (transverse head of adductor pollicis)
   aliases:
   - AdPt
   notes: added by patch thumb_intrinsics_v1; not present in MyoHand, MoBL-ARMS or 2nd-Hand
+- model_name: FDM_r
+  canonical_name: flexor digiti minimi brevis
+  structure_type: muscle
+  representation: simulated_actuator
+  status: verified
+  name_source: Terminologia Anatomica 2 (FIPAT, v2.07), term 2530 (flexor digiti minimi of hand)
+  aliases:
+  - FDM
+  notes: added by patch hypothenar_v1; not present in MyoHand, MoBL-ARMS or 2nd-Hand
 - model_name: RI2_r
   canonical_name: radial interosseous of index finger (digit II)
   structure_type: muscle
@@ -1097,20 +1106,10 @@ actuators:
     there)
   aliases:
   - UI_UB5
-  notes: 'Lee 2015: UI = ''palmar interosseous or ulnar interosseous''; UB combination inferred from name'
+  notes: 'Lee 2015: UI = ''palmar interosseous or ulnar interosseous''; UB combination inferred from name. No ulnar
+    interosseus exists in digit V (Gray 1918, p. 465). M2 rule R3: acts like abductor digiti minimi (same signs, about
+    half the moment arm), so it stands for that muscle in this model; identity remains unverified'
 not_represented:
-- canonical_name: abductor digiti minimi
-  structure_type: muscle
-  representation: not_represented
-  gap_id: M2
-  status: provisional
-  name_source: standard English anatomical term - citation pending (P2 decision 0.4)
-- canonical_name: flexor digiti minimi brevis
-  structure_type: muscle
-  representation: not_represented
-  gap_id: M2
-  status: provisional
-  name_source: standard English anatomical term - citation pending (P2 decision 0.4)
 - canonical_name: opponens digiti minimi
   structure_type: muscle
   representation: not_represented

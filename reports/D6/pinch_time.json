@@ -1,0 +1,102 @@
+{
+ "rules": {
+  "1_unseen": false,
+  "2_all": true,
+  "3_course": true,
+  "4_healthy": true
+ },
+ "decision": "project owner, 2026-12-28: fix 0.75 s and test it on 400 runs; adopt it only if it does better",
+ "rules_sha256": "60892a79dc3aee800f2f459231d2dac434d16361fef0430a2d5ca06c593c24a4",
+ "times": [
+  {
+   "target_reached_at_s": 0.5,
+   "runs": 400,
+   "passed": 383,
+   "passed_of_first_100": 90,
+   "passed_and_course_kept": 283,
+   "passed_and_course_kept_unseen": 209,
+   "an_index_joint_beyond_88_deg": 2,
+   "unhealthy": 0,
+   "missed_draws": [
+    23,
+    26,
+    36,
+    38,
+    41,
+    58,
+    67,
+    72,
+    75,
+    77,
+    129,
+    151,
+    247,
+    268,
+    275,
+    319,
+    338
+   ],
+   "course_error_deg_median_95th_max": [
+    19.4,
+    41.7,
+    53.5
+   ],
+   "joints_without_a_band": [
+    "cmc_flexion_r",
+    "cmc_abduction_r",
+    "mp_flexion_r",
+    "mcp2_flexion_r",
+    "mcp2_abduction_r",
+    "pm2_flexion_r",
+    "md2_flexion_r"
+   ]
+  },
+  {
+   "target_reached_at_s": 0.75,
+   "runs": 400,
+   "passed": 398,
+   "passed_of_first_100": 100,
+   "passed_and_course_kept": 393,
+   "passed_and_course_kept_unseen": 294,
+   "an_index_joint_beyond_88_deg": 0,
+   "unhealthy": 0,
+   "missed_draws": [
+    162,
+    275
+   ],
+   "course_error_deg_median_95th_max": [
+    17.1,
+    17.5,
+    53.0
+   ],
+   "joints_without_a_band": [
+    "md2_flexion_r"
+   ]
+  }
+ ],
+ "unseen_draws": {
+  "runs": 300,
+  "passed_now": 293,
+  "passed_candidate": 298,
+  "only_candidate_passes": 6,
+  "only_now_passes": 1,
+  "sign_test_p": 0.0625
+ },
+ "adopted": false,
+ "missed_at_candidate": [
+  {
+   "draw": 162,
+   "index_mcp_stiffness_factor": 0.98,
+   "mean_force_N": 1.22,
+   "lowest_force_N": 0.97,
+   "posture_error_deg": 28.2
+  },
+  {
+   "draw": 275,
+   "index_mcp_stiffness_factor": 0.77,
+   "mean_force_N": 0.93,
+   "lowest_force_N": 0.92,
+   "posture_error_deg": 38.0
+  }
+ ]
+}

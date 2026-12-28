@@ -1,0 +1,34 @@
+# Finger dynamics (D1): rules fixed on 2026-12-26, before the first run with the new values.
+id: finger_dynamics_v1
+question: >-
+  The model's finger inertias are a numerical floor (1e-4 kg m2) and its finger joint damping (0.05 N m s/rad) has no
+  source. What changes, above all in pinch, when both come from published values?
+source_file: data/sources/hand_segment_dynamics.yaml
+patch: finger_dynamics_v1
+change:
+  inertia: mass, centre of mass and inertia tensor of the 12 phalanges of digits 2 to 5
+  damping: flexion-extension of MCP, PIP and DIP in digits 2 to 5 (index measured; digits 3 to 5 take the index value,
+    labelled as an estimate, as in patch passive_stiffness_v1)
+not_changed:
+  - {what: thumb inertia, why: "upstream already has the source's masses and centres of mass (to 0.1 g); its inertias are of the same size"}
+  - {what: carpal bones and metacarpals 2 to 5, why: "they are one rigid block in this model, and the source's frames of metacarpals 4 and 5 differ from the model's"}
+  - {what: "damping of MCP abduction, the thumb, the wrist and the forearm", why: no measured value was retrieved}
+  - {what: "armature (1e-4 kg m2 on every joint)", why: "a numerical setting that keeps the 2 ms step stable, not anatomy; its influence is measured and reported"}
+variants: [old, inertia_only, damping_only, both]
+primary_outcome: >-
+  share of the 400 pinch runs of N3 (data/experiments/uncertainty_v1.yaml, same seed and draws) that meet the task's
+  criteria, compared run by run with the old values
+secondary_outcomes:
+  - criteria and pinch force of the recorded pinch run
+  - time at which each finger joint reaches half of its final angle in hand_closing
+  - criteria of all 8 tasks
+checks:
+  timestep: every task at 1 ms and at 2 ms
+  armature: hand_closing and pinch at 0.5 ms with armature 1e-4 and 1e-5 (reported, no limit)
+adoption_rule:
+  - 1. All 8 tasks finite and without solver warnings, at 2 ms and at 1 ms.
+  - 2. Halving the timestep changes no verdict, and in the tasks without contact no joint angle at any recorded time by
+    more than 2 degrees (or more than it does with the old values, if that is larger).
+  - 3. The result of pinch does not decide, and no value is adjusted to improve it.
+  - 4. If 1 and 2 hold and no task that passed before fails, the patch becomes part of the reference model and all
+    evidence is regenerated. If a task that passed before fails, the patch stays optional until the owner decides.

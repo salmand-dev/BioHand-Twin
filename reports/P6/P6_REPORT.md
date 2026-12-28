@@ -39,7 +39,7 @@
 | Invalid controls / unknown actuators / out-of-range angles rejected | ✔ |
 | **API vs P5 runner** (two independent code paths) | **bitwise identical** joint angles for every frame of the tested tasks |
 | Same configuration run twice (all 8 tasks) | **identical SHA-256** of the full frame stream |
-| Fingerprint | stable across builds; changes with the patch set and with the timestep |
+| Fingerprint | stable across builds; changes with the patch set and with the timestep. Since 0.2.0 its values are rounded to 9 significant digits, so Windows and Linux agree |
 | CSV | metadata header lines; unit-suffixed columns; row count = frames |
 | JSON export | round-trips; metadata validates |
 

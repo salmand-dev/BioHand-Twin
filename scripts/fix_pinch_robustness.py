@@ -28,12 +28,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from simulation.muscles import moment_arm_matrix
-from simulation.patches import DEFAULT_PATCHES
+from simulation.patches import REFERENCE_V1
 from simulation.tasks import (
     PoseTracker,
     build_task_model,
     contact_normal_forces,
-    load_config,
+    load_config_v1,
+    passed_without_posture,
     run_task,
 )
 
@@ -66,7 +67,7 @@ def summary(cfg: dict[str, Any], **kw: Any) -> dict[str, Any]:
     r = run_task(cfg, **kw)
     keys = ("pinch_force_mean_last_0p5s", "pinch_force_min_last_0p5s", "thumb_index_final_distance",
             "max_limit_violation_rad", "final_max_abs_qvel_rad_s")
-    return {"passed": bool(r.success["all_passed"]), **{k: r.metrics.get(k) for k in keys}}
+    return {"passed": passed_without_posture(r.success), **{k: r.metrics.get(k) for k in keys}}
 
 
 def simulate(cfg: dict[str, Any]) -> tuple[mujoco.MjModel, mujoco.MjData, dict[str, Any]]:
@@ -200,14 +201,14 @@ def capacity(cfg: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> None:
-    cfg = load_config("pinch")
+    cfg = load_config_v1("pinch")
     src = yaml.safe_load((ROOT / "data/sources/mirakhorlo2016_thumb.yaml").read_text(encoding="utf-8"))
     tension = src["specific_tension"]
     derivation = json.loads((ROOT / "reports/fixes/thumb_intrinsics_derivation.json").read_text())
     rms_m = derivation["mapping"]["palm_rms_mm"] * 1e-3
     rel = tension["sd_N_per_mm2"] / tension["value_N_per_mm2"]
 
-    base = [p for p in DEFAULT_PATCHES if p not in ("thumb_intrinsics_v1", "passive_stiffness_v1")]
+    base = [p for p in REFERENCE_V1 if p not in ("thumb_intrinsics_v1", "passive_stiffness_v1")]
     factorial = {}
     for label, extra in (("neither", []), ("new muscles only", ["thumb_intrinsics_v1"]),
                          ("stiffness only", ["passive_stiffness_v1"]),

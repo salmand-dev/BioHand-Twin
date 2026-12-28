@@ -1,0 +1,28 @@
+# How the joint angles of the index finger change in time during grasping. Read on 2026-12-28 from the article's PDF.
+source:
+  id: friedman_flash2009
+  citation: "Friedman J, Flash T (2009). Trajectory of the index finger during grasping. Experimental Brain Research 196:497-509."
+  doi: 10.1007/s00221-009-1878-2
+  url: https://refbase.nfshost.com/files/friedman/2009/17_Friedman+Flash2009.pdf
+  retrieved: 2026-12-28
+  licence: "copyright Springer-Verlag 2009; one equation cited as a fact, no text or figure copied"
+people: 4
+task: "reaching for and grasping a cup (two grasps), a jar lid and a teaspoon with the fingertips; joint angles from a CyberGlove"
+equation:
+  number: 12
+  name: minimum angular jerk
+  text: "theta(t) = theta0 + (thetaf - theta0) * (6 tn^5 - 15 tn^4 + 10 tn^3), tn = (t - t0) / (tf - t0), from 0 to 1"
+  coefficients: {x5: 6, x4: -15, x3: 10}
+finding: >-
+  of three models compared (inertia-like cost, torque change, angular jerk), this one described the fingertip path and the joint angles
+  best, also with a weight of 20 g on the middle phalanx
+limits:
+  - "the article used start, end and duration of every movement as given: it says nothing about how long a pinch takes"
+  - "MCP and PIP joint follow the equation; the DIP joint was derived from the PIP joint. This project uses the equation for all joints of the target, the thumb included, which the article did not test"
+  - "movements were part of reaching; the task here starts from a still hand"
+related:
+  id: nataraj2014_pinch_pace
+  citation: "Nataraj R, Evans PJ, Seitz WH, Li ZM (2014). Pathokinematics of precision pinch movement associated with carpal tunnel syndrome. J Orthop Res 32:786."
+  doi: 10.1002/jor.22600
+  url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4010872/
+  fact: "one cycle of pinch opening and closing in 2 s, set by a metronome: a pace chosen by the authors, not a free speed"

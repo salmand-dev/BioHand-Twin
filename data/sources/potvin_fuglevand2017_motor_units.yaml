@@ -1,0 +1,75 @@
+# Motor-unit pool: recruitment, rate coding and force-frequency relation (M3).
+# Values are transcribed from the article's methods ("Motor unit pool", "Force-frequency relation") and
+# equations 1-7. Fatigue and firing-rate adaptation (equations 8-14) are recorded for completeness but are
+# NOT used by BioHand Twin.
+source:
+  citation: "Potvin JR, Fuglevand AJ (2017). A motor unit-based model of muscle fatigue. PLoS Comput Biol 13(6): e1005581"
+  doi: 10.1371/journal.pcbi.1005581
+  url: https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1005581&type=manuscript
+  format: JATS XML (equations as MathML text)
+  md5: 974d50eab3e0dda1826eeba6f2da0da0
+  licence: CC BY 4.0   # article licence statement: Creative Commons Attribution License
+  date_retrieved: 2026-11-07
+  underlying_model: "Fuglevand AJ, Winter DA, Patla AE (1993). J Neurophysiol 70(6): 2470-2488 (reference [19] of the article)"
+  underlying_model_status: >-
+    Not retrieved (journals.physiology.org bot check, not bypassed). The contraction-time formula below is
+    the 1993 form; it was identified by reproducing this article's stated maximum force, see "checks".
+  code: "MATLAB code linked from the article (https://goo.gl/Frmw8w); the short link did not resolve on 2026-11-07"
+  scope_warning: >-
+    The authors describe the parameters as "generally representative, but not definitive, characterizations
+    of any specific skeletal muscle". BioHand Twin applies the same pool to every actuator; it is not a
+    hand-muscle-specific motor-unit model.
+  modifications: none to values; only equations 1-7 are implemented (rested, isometric steady state)
+
+pool:
+  n_units: 120                       # "a pool of 120 MUs"
+  RP: 100.0                          # range of twitch forces, eq 1
+  RR: 50.0                           # range of recruitment threshold excitation, eq 2
+  minR_imp_s: 8.0                    # firing rate at recruitment
+  gain_imp_s_per_unit: 1.0           # g, eq 3
+  maxR_first_imp_s: 35.0             # MU(1)
+  maxR_last_imp_s: 25.0              # MU(120), "decreased uniformly"
+  CT_first_s: 0.090                  # weakest unit
+  CT_last_s: 0.030                   # strongest unit
+  E_max: 67.0                        # = RTE(120) + (maxR(120) - minR)/g
+
+equations:
+  eq1: "P(i) = exp[ln(RP)(i-1)/(n-1)]"
+  eq2: "RTE(i) = exp[ln(RR)(i-1)/(n-1)]"
+  eq3: "R(i,t) = g[E(t) - RTE(i)] + minR, saturating at maxR(i)"
+  eq4: "NR(i,t) = R(i,t) x CT(i)"
+  eq5: "NR <= 0.4: NF = 0.3 NR"
+  eq6: "NR > 0.4: NF = 1 - exp(-2 NR^3)"
+  eq7: "F(i,t) = NF(i,t) P(i); total force = linear sum over units"
+
+reading_of_unstated_details:
+  contraction_time:
+    article_text: "Contraction times were assigned as an inverse function of twitch amplitude (see [19])"
+    implemented: "CT(i) = CT_first (1/P(i))^(1/c), c = ln(RP)/ln(CT_first/CT_last)"
+    evidence: identified by reproduction (checks.max_force_units, see max_firing_rate), not read from the 1993 paper
+  max_firing_rate:
+    article_text: "35 imp/s for MU(1) and decreased uniformly to 25 imp/s for MU(120)"
+    implemented: "maxR(i) = maxR_first - (maxR_first - maxR_last)(RTE(i) - 1)/(RR - 1)"
+    evidence: >-
+      identified by reproduction (2215.98). Of 8 alternative combinations of CT and maxR readings, maxR
+      proportional to RTE/RTE(n) (1993 form) gives 2213.0 and CT and maxR both linear in unit index give
+      2203.0; the rest give 2091.9-2468.5. Close, so to be confirmed against the 1993 paper or the
+      authors' code.
+
+checks:                              # stated in the article; tests/test_m3_neural.py reproduces them
+  max_force_units: 2216              # "total maximum voluntary contraction force of 2,216 units" at E = E_max
+  force_40pct_units: 886.4
+  RTE_60: 6.96
+  R_60_at_E20_imp_s: 21.04
+  last_recruited_fraction_of_Emax: 0.746
+  min_force_at_E1:
+    article_value_units: 1           # "a minimum force of 1 force unit (0.045% MVC) at E(t) = 1"
+    equations_give_units: 0.526      # MU(1): R = 8 imp/s, NR = 0.72, NF = 0.526, P = 1
+    status: >-
+      Discrepancy, not resolved. Equations 1-7 give 0.526 units; the stated value may refer to MU(1)'s
+      twitch amplitude P(1) = 1. Nothing is adjusted to match it.
+
+not_used:
+  - "fatigue (eqs 8-11, 14): MuJoCo's muscle model has no fatigue (docs/MUSCLE_MODEL_EQUATIONS.md, section 9)"
+  - "firing-rate adaptation (eqs 12-13)"
+  - "twitch time course (critically damped 2nd-order impulse response): replaced by MuJoCo activation dynamics"

@@ -12,8 +12,8 @@ import pytest
 import yaml
 
 from simulation.myosim_source import DEFAULT_MYOSIM_DIR, build_myohand
-from simulation.patches import DEFAULT_PATCHES, Patch, PatchError, build_biohand_model
-from simulation.tasks import load_config, run_task
+from simulation.patches import DEFAULT_PATCHES, REFERENCE_V1, Patch, PatchError, build_biohand_model
+from simulation.tasks import load_config, load_config_v1, passed_without_posture, run_task
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXES = ROOT / "reports" / "fixes"
@@ -67,10 +67,10 @@ def test_similarity_recovers_a_known_transform():
 
 
 @needs_model
-def test_upstream_is_untouched_and_default_adds_five_muscles():
+def test_upstream_is_untouched_and_default_adds_muscles():
     assert build_myohand("fragment").model.nu == 39
     m = build_biohand_model().model
-    assert m.nu == 44
+    assert m.nu == 45  # + 5 thumb muscles (thumb_intrinsics_v1) + FDM (hypothenar_v1)
     assert {"APB_r", "FPBs_r", "FPBd_r", "ADPo_r", "ADPt_r"} <= {m.actuator(i).name for i in range(m.nu)}
     assert m.njnt == 23
 
@@ -114,7 +114,7 @@ def test_new_muscle_paths_cross_only_thumb_joints():
 
 @needs_model
 def test_stiffness_values_carry_their_evidence_labels():
-    m = build_biohand_model().model
+    m = build_biohand_model(REFERENCE_V1).model
     p = Patch.load("passive_stiffness_v1")
     labels = {c["joint"]: c["evidence"] for c in p.data["changes"]}
     assert labels["flexion_r"] == "measured"
@@ -206,7 +206,11 @@ def test_contact_softness_explains_the_grip_inertia_effect():
 
 
 @needs_model
-def test_pinch_task_uses_distal_contact_pairs_only_and_passes():
-    cfg = load_config("pinch")
+def test_pinch_task_uses_distal_contact_pairs_only_and_meets_its_force_criteria():
+    cfg = load_config_v1("pinch")
+    assert cfg["contact_pairs"] == load_config("pinch")["contact_pairs"]
     assert not any("midph" in p["geom2"] for p in cfg["contact_pairs"])
-    assert run_task(cfg).success["all_passed"]
+    success = run_task(cfg).success
+    assert passed_without_posture(success)
+    # The posture criterion was added in D3 and shows what the force did not: the index finger is not in its pose.
+    assert [c["metric"] for c in success["checks"] if not c["passed"]] == ["posture_error_last_0p5s"]

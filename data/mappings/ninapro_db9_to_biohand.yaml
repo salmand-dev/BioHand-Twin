@@ -1,0 +1,59 @@
+# Mapping of Ninapro DB9 calibrated CyberGlove angles (Jarque-Bou et al. 2020) to BioHand model joints (M4).
+#
+# Source conventions: Jarque-Bou et al. 2020, Fig. 4 (angle list) and Table 6 (sign criteria).
+# Model conventions: data/anatomy/glossary.yaml (positive_direction of each joint).
+# model_value_rad = sign * radians(db9_value)
+#
+# Units: the data descriptor does not state the unit of "angles". Its gains (e.g. WRIST_F = 0.008 S21^2 - 190.451)
+# and the "below 5 degrees" precision statement imply degrees. units_status records this; the Colab run checks
+# the value ranges before any comparison (realdata/ninapro.py, check_units).
+# Names in the files (variable order_of_angles, e.g. "21:WRIST_F"; seen on Colab 2026-11-07 in
+# CALIBRATED_KINEMATIC_DB_v2.zip!s_10_angles/S10_E2_A1.mat) differ from the article's notation. Each angle has
+# file_name; the "<n>:" prefix is stripped and must equal the column number.
+# Evidence for the less obvious ones:
+#   WRIST_A = wrist deviation: the article's calibration text says "deviation (WRIST_A)".
+#   MCP2_a / MCP4_a / MCP5_a = MCP2-3_A / MCP3-4_A / MCP4-5_A: INFERRED. Three abduction labels for the three
+#     abduction sensors of Table 4; each label names the finger moving away from the middle finger. Check: the
+#     article excluded sensor 11 (MCP2-3_A) for noise, so the MCP2_a column should be constant; the summary
+#     records the spread of every unmapped column (checks.unused_columns_max_std_deg).
+units: deg
+units_status: assumed (not stated in the data descriptor; checked by value range at run time)
+
+# kind: direct    = same anatomical angle, sign from the two conventions
+#       relative  = DB9 measures a difference between two model angles; comparison only, relation assumed
+#       none      = no model counterpart
+angles:
+  WRIST_F:  {kind: direct, joint: flexion_r, sign: 1, db9: "flexion+", model: "flexion (palmar)+", file_name: "WRIST_F"}
+  WRIST_D:  {kind: direct, joint: deviation_r, sign: 1, db9: "radial deviation+", model: "radial deviation+", file_name: "WRIST_A"}
+  MCP1_F:   {kind: direct, joint: mp_flexion_r, sign: -1, db9: "flexion+", model: "extension+ (muscle evidence only)", file_name: "MCP1"}
+  IP1_F:    {kind: direct, joint: ip_flexion_r, sign: -1, db9: "flexion+", model: "extension+ (muscle evidence only)", file_name: "IP1"}
+  MCP2_F:   {kind: direct, joint: mcp2_flexion_r, sign: 1, file_name: "MCP2_f"}
+  PIP2_F:   {kind: direct, joint: pm2_flexion_r, sign: 1, file_name: "PIP2"}
+  DIP2_F:   {kind: direct, joint: md2_flexion_r, sign: 1, caution: "authors: DIP unreliable for small hands", file_name: "DIP2"}
+  MCP3_F:   {kind: direct, joint: mcp3_flexion_r, sign: 1, file_name: "MCP3_f"}
+  PIP3_F:   {kind: direct, joint: pm3_flexion_r, sign: 1, file_name: "PIP3"}
+  DIP3_F:   {kind: direct, joint: md3_flexion_r, sign: 1, caution: "authors: DIP unreliable for small hands", file_name: "DIP3"}
+  MCP4_F:   {kind: direct, joint: mcp4_flexion_r, sign: 1, file_name: "MCP4_f"}
+  PIP4_F:   {kind: direct, joint: pm4_flexion_r, sign: 1, file_name: "PIP4"}
+  DIP4_F:   {kind: direct, joint: md4_flexion_r, sign: 1, caution: "authors: DIP unreliable for small hands", file_name: "DIP4"}
+  MCP5_F:   {kind: direct, joint: mcp5_flexion_r, sign: 1, file_name: "MCP5_f"}
+  PIP5_F:   {kind: direct, joint: pm5_flexion_r, sign: 1, file_name: "PIP5"}
+  DIP5_F:   {kind: direct, joint: md5_flexion_r, sign: 1, caution: "authors: DIP unreliable for small hands", file_name: "DIP5"}
+  MCP3-4_A:
+    file_name: "MCP4_a"
+    kind: relative
+    joints: [mcp3_abduction_r, mcp4_abduction_r]
+    relation: "spread = mcp3_abduction - mcp4_abduction (model: radial deviation +; DB9: fingers separated +)"
+    status: assumed relation; not used to drive the model
+  MCP4-5_A:
+    file_name: "MCP5_a"
+    kind: relative
+    joints: [mcp4_abduction_r, mcp5_abduction_r]
+    relation: "spread = mcp4_abduction - mcp5_abduction"
+    status: assumed relation; not used to drive the model
+  MCP2-3_A: {kind: none, reason: "excluded from the calibrated data by the authors (sensor 11 noise); file label inferred", file_name: "MCP2_a"}
+  CMC1_F:   {kind: none, reason: "DB9 CMC axes (Fig. 5) not compared with the model's MoBL CMC axes; mapping would be a guess", file_name: "CMC1_f"}
+  CMC1_A:   {kind: none, reason: "as CMC1_F", file_name: "CMC1_a"}
+  CMC5_F:   {kind: none, reason: "palmar arch; metacarpals are rigid with the palm in the model", file_name: "CMC5"}
+
+model_joints_not_measured: [pro_sup_r, cmc_flexion_r, cmc_abduction_r, mcp2_abduction_r]

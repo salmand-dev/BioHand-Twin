@@ -88,9 +88,9 @@ def test_ablation_removes_force_and_leaves_original_intact(model):
 
 def test_recorded_isolated_activation_and_ablation():
     out = json.loads((ROOT / "reports" / "P4" / "p4_muscle_audit.json").read_text())
-    assert out["isolated_activation"]["primary_joint_agreement"] == "44/44"
+    assert out["isolated_activation"]["primary_joint_agreement"] == "45/45"
     abl = {r["actuator"]: r for r in out["ablation"]["actuators"]}
-    assert len(abl) == 44
+    assert len(abl) == 45
     # removing a finger flexor in the flexor task changes fingertips; removing an extensor-only wrist
     # muscle (inactive in that task, passive only) changes them less than removing FDP2
     assert abl["FDP2_r"]["finger_flexors_0p5"]["max_tip_shift_mm"] > abl["ECRB_r"]["finger_flexors_0p5"]["max_tip_shift_mm"]
@@ -135,7 +135,7 @@ def test_recorded_state_after_fix():
     assert min(v["fraction_of_sampled_span_inside_specified"] for v in sl.values()) > 0.5
     assert max(v["fraction_samples_outside_active_window"] for v in sl.values()) == 0.0
     assert out["passive_tension_at_qpos0_N"]["RI2_r"] < 0.5
-    assert out["isolated_activation"]["primary_joint_agreement"] == "44/44"
+    assert out["isolated_activation"]["primary_joint_agreement"] == "45/45"
     flex = {r["actuator"]: r["finger_flexors_0p5"]["max_tip_shift_mm"] for r in out["ablation"]["actuators"]}
     fdp = [flex[f"FDP{d}_r"] for d in (2, 3, 4, 5)]
     assert max(fdp) / min(fdp) < 1.5   # every FDP now matters comparably (before: 106 mm vs 1.4 mm)

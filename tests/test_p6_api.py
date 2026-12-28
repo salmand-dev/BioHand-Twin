@@ -16,12 +16,14 @@ from simulation.api import (
     ControlError,
     load_schema,
     model_fingerprint,
+    model_fingerprint_exact,
+    model_fingerprint_v1,
     simulate_task,
 )
 from simulation.kinematics import JointLimitError
 from simulation.myosim_source import DEFAULT_MYOSIM_DIR
 from simulation.patches import build_biohand_model
-from simulation.tasks import load_config, run_task
+from simulation.tasks import build_task_model, load_config, run_task
 
 pytestmark = pytest.mark.skipif(not (DEFAULT_MYOSIM_DIR / "myo_sim").is_dir(),
                                 reason="third_party/myo_sim not cloned")
@@ -81,7 +83,7 @@ def test_reset_and_step_are_deterministic():
 
 
 def test_api_task_frames_equal_runner_bitwise():
-    _, frames = simulate_task("thumb_opposition", every_n_steps=10, include_bodies=False)
+    _, frames = simulate_task("thumb_opposition", include_bodies=False)
     r = run_task(load_config("thumb_opposition"))
     assert len(frames) == len(r.rows)
     for i, f in enumerate(frames):
@@ -129,6 +131,34 @@ def test_fingerprint_stable_and_sensitive():
     assert model_fingerprint(m) != a
 
 
+def test_fingerprint_ignores_the_last_digit_only():
+    m = build_biohand_model().model
+    a, exact = model_fingerprint(m), model_fingerprint_exact(m)
+    value = float(m.body_pos[5, 0])
+    m.body_pos[5, 0] = np.nextafter(value, 1.0)       # what another computer may give
+    assert model_fingerprint(m) == a and model_fingerprint_exact(m) != exact
+    m.body_pos[5, 0] = value * (1 + 1e-7)
+    assert model_fingerprint(m) != a
+    m.body_pos[5, 0] = value
+    assert m.body_quat[5, 1] == 0
+    m.body_quat[5, 1] = -1e-17                        # rounding residue of a zero
+    assert model_fingerprint(m) == a
+
+
+def test_fingerprint_sees_springs_contact_and_friction_and_version_1_did_not():
+    base = build_biohand_model().model
+    a, old = model_fingerprint(base), model_fingerprint_v1(base)
+    for change in ("jnt_stiffness", "pair_solref", "cone", "impratio"):
+        m, _ = build_task_model(load_config("pinch"))
+        before, before_v1 = model_fingerprint(m), model_fingerprint_v1(m)
+        if change in ("cone", "impratio"):
+            setattr(m.opt, change, 0 if change == "cone" else 1.0)
+        else:
+            getattr(m, change)[:] *= 1.5
+        assert model_fingerprint(m) != before and model_fingerprint_v1(m) == before_v1, change
+    assert a != old
+
+
 def test_inventory_exposes_lumped_units_and_names(session):
     inv = session.inventory()
     lumped = [u for u in inv["motion_units"] if u["lumped"] and u["movable"]]
@@ -137,12 +167,12 @@ def test_inventory_exposes_lumped_units_and_names(session):
     assert names["RI2_r"]["name_status"] == "unresolved"
     j = {x["name"]: x for x in inv["joints"]}
     assert np.allclose(np.degrees(j["flexion_r"]["muscle_validity_envelope_rad"]), [-45, 45], atol=1e-4)
-    assert "abductor digiti minimi" in inv["not_represented"]
+    assert "opponens digiti minimi" in inv["not_represented"]
     assert "adductor pollicis" not in inv["not_represented"]  # added by patch thumb_intrinsics_v1
 
 
 def test_task_session_records_contact_for_grip():
-    s, frames = simulate_task("power_grip_proxy", every_n_steps=50, include_bodies=False)
+    s, frames = simulate_task("power_grip_proxy", every_n_steps=200, include_bodies=False)
     assert frames[0]["contact_normal_N"] == 0.0 and frames[-1]["contact_normal_N"] > 1.0
     assert s.metadata()["simulation"]["task"]["id"] == "power_grip_proxy"
     assert mujoco.mj_name2id(s.model, mujoco.mjtObj.mjOBJ_GEOM, "grip_cylinder") >= 0

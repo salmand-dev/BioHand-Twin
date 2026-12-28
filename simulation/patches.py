@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -21,9 +22,12 @@ from simulation.myosim_source import BuiltModel, Variant, build_myohand
 ROOT = Path(__file__).resolve().parents[1]
 PATCH_DIR = ROOT / "data" / "patches"
 REFERENCE_OSIM = ROOT / "data" / "reference_osim_inventory.json"
-#: Patches that define the BioHand reference model (applied in this order).
-DEFAULT_PATCHES: tuple[str, ...] = ("wrist_rom_v1", "muscle_fixes_v1", "limit_stiffness_v1", "thumb_intrinsics_v1",
-                                    "passive_stiffness_v1")
+#: The reference model until 2026-12-26 (step 2 ms; patches apply in this order). D1 to D3, N3 version 1 and the fixes of
+#: November 2026 were made with it.
+REFERENCE_V1: tuple[str, ...] = ("wrist_rom_v1", "muscle_fixes_v1", "limit_stiffness_v1", "thumb_intrinsics_v1",
+                                 "passive_stiffness_v1", "hypothenar_v1")
+#: The reference model since 2026-12-26 (data/experiments/reference_model_v2.yaml): measured finger springs and damping, 0.5 ms step.
+DEFAULT_PATCHES: tuple[str, ...] = (*REFERENCE_V1, "finger_dynamics_v2", "finger_timestep_v1")
 TOL_RAD = 1e-6
 #: Identifier of the only accepted lengthrange derivation (scripts/p4_derive_muscle_fixes.py).
 LENGTHRANGE_METHOD = "geometric_minmax_over_upstream_joint_ranges_v1"
@@ -31,8 +35,28 @@ _TENDON_PROPS = ("width", "rgba", "group", "material", "damping", "stiffness", "
                  "frictionloss", "limited", "range", "margin", "springlength")
 
 
+#: Order of the six tensor elements, as MuJoCo's ``fullinertia`` expects them.
+INERTIA_ORDER = ("xx", "yy", "zz", "xy", "xz", "yz")
+
+
 class PatchError(ValueError):
     """Raised when a patch is inconsistent with its sources or the model."""
+
+
+@lru_cache(maxsize=16)
+def _source(rel: str) -> dict[str, Any]:
+    """A source file, read once: a patch refers to the same file in many changes. Do not modify the result."""
+    return yaml.safe_load((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def _source_mean(values: list[float | None]) -> float:
+    """Mean over people; null marks a value the article does not give."""
+    return float(np.mean([v for v in values if v is not None]))
+
+
+def inertia_matrix(six: list[float]) -> np.ndarray:
+    xx, yy, zz, xy, xz, yz = six
+    return np.array([[xx, xy, xz], [xy, yy, yz], [xz, yz, zz]], dtype=float)
 
 
 def _actuator_id(model: mujoco.MjModel, name: str) -> int:
@@ -130,6 +154,12 @@ class Patch:
                 self._validate_add_muscle(ch, upstream)
             elif field == "joint_stiffness":
                 self._validate_joint_stiffness(ch, upstream)
+            elif field == "body_inertia":
+                self._validate_body_inertia(ch, upstream)
+            elif field == "joint_damping":
+                self._validate_joint_damping(ch, upstream)
+            elif field in ("joint_armature", "timestep", "joint_limit_softness"):
+                self._validate_numerical(ch, upstream)
             else:
                 raise PatchError(f"unsupported field {field!r}")
 
@@ -155,7 +185,7 @@ class Patch:
         name = ch["actuator"]
         if mujoco.mj_name2id(upstream, mujoco.mjtObj.mjOBJ_ACTUATOR, name) >= 0:
             raise PatchError(f"{name}: already exists upstream")
-        src = yaml.safe_load((ROOT / ch["source_file"]).read_text(encoding="utf-8"))
+        src = _source(ch["source_file"])
         rule = src["muscles"][ch["source_muscle"]]["pcsa_mm2"] * src["specific_tension"]["value_N_per_mm2"]
         if not np.isclose(rule, ch["force_N"], atol=1e-6):
             raise PatchError(f"{name}: force {ch['force_N']} != PCSA x specific tension {rule}")
@@ -174,15 +204,79 @@ class Patch:
             raise PatchError(f"unknown joint {ch['joint']!r}")
         if np.any(upstream.jnt_stiffness[j] != 0.0):
             raise PatchError(f"{ch['joint']}: upstream stiffness changed; re-audit before patching")
-        src = yaml.safe_load((ROOT / ch["source_file"]).read_text(encoding="utf-8"))
+        src = _source(ch["source_file"])
         row = src["joints"][ch["joint"]]
-        target = float(np.mean(row["values_Nm_per_rad"]))
+        target = _source_mean(row["values_Nm_per_rad"])
         if not np.isclose(target, ch["target_total_Nm_per_rad"], atol=1e-6):
             raise PatchError(f"{ch['joint']}: target {ch['target_total_Nm_per_rad']} != source {target}")
         if ch["evidence"] != row["evidence"]:
             raise PatchError(f"{ch['joint']}: evidence label differs from the source file")
-        if not 0.0 <= ch["stiffness_Nm_per_rad"] <= target:
+        if not 0.0 <= ch["stiffness_Nm_per_rad"] <= target + 1e-6:   # rounding
             raise PatchError(f"{ch['joint']}: joint spring must lie in [0, target total stiffness]")
+
+    @staticmethod
+    def _validate_body_inertia(ch: dict[str, Any], upstream: mujoco.MjModel) -> None:
+        """Mass, centre of mass and inertia must equal the source row and describe a possible body."""
+        b = mujoco.mj_name2id(upstream, mujoco.mjtObj.mjOBJ_BODY, ch["body"])
+        if b < 0:
+            raise PatchError(f"unknown body {ch['body']!r}")
+        if not (np.isclose(upstream.body_mass[b], ch["upstream_mass_kg"])
+                and np.allclose(upstream.body_inertia[b], ch["upstream_inertia_kgm2"])):
+            raise PatchError(f"{ch['body']}: upstream mass or inertia changed; re-audit before patching")
+        row = _source(ch["source_file"])["segments"][ch["body"]]
+        source = [row["mass"], *row["com"], *(row[k] for k in INERTIA_ORDER)]
+        if not np.allclose([ch["mass_kg"], *ch["com_m"], *ch["inertia_kgm2"]], source, rtol=1e-9, atol=1e-15):
+            raise PatchError(f"{ch['body']}: patched mass properties differ from the source")
+        low, mid, high = np.linalg.eigvalsh(inertia_matrix(ch["inertia_kgm2"]))
+        if ch["mass_kg"] <= 0 or low <= 0 or low + mid < high * (1 - 1e-3):   # sources are rounded to 3 digits
+            raise PatchError(f"{ch['body']}: not the inertia of a possible body")
+
+    @staticmethod
+    def _validate_joint_damping(ch: dict[str, Any], upstream: mujoco.MjModel) -> None:
+        j = mujoco.mj_name2id(upstream, mujoco.mjtObj.mjOBJ_JOINT, ch["joint"])
+        if j < 0:
+            raise PatchError(f"unknown joint {ch['joint']!r}")
+        if not np.isclose(upstream.dof_damping[upstream.jnt_dofadr[j]], ch["upstream_value_Nms_per_rad"]):
+            raise PatchError(f"{ch['joint']}: upstream damping changed; re-audit before patching")
+        source = _source(ch["source_file"])
+        if "joints" in source:     # one measured series per joint
+            row = source["joints"][ch["joint"]]
+            target = _source_mean(row["damping_Nms_per_rad"])
+            if not np.isclose(ch["damping_Nms_per_rad"], target, rtol=0, atol=1e-8) or ch["evidence"] != row["evidence"]:
+                raise PatchError(f"{ch['joint']}: damping or evidence label differs from the source ({target})")
+            return
+        src = source["damping_Nms_per_rad"]
+        if not np.isclose(ch["damping_Nms_per_rad"], src[ch["source_joint"]], rtol=1e-9):
+            raise PatchError(f"{ch['joint']}: damping {ch['damping_Nms_per_rad']} != source {src[ch['source_joint']]}")
+        digit = ch["joint"].removesuffix("_flexion_r")[-1]
+        if ch["evidence"] != ("measured" if digit == "2" else "estimated_by_analogy_with_index"):
+            raise PatchError(f"{ch['joint']}: only the index finger was measured")
+
+    @staticmethod
+    def _validate_numerical(ch: dict[str, Any], upstream: mujoco.MjModel) -> None:
+        """Numerical settings: armature and timestep may only get smaller, joint limits only stiffer."""
+        if ch["field"] == "joint_limit_softness":
+            j = mujoco.mj_name2id(upstream, mujoco.mjtObj.mjOBJ_JOINT, ch["joint"])
+            if j < 0:
+                raise PatchError(f"unknown joint {ch['joint']!r}")
+            if not np.allclose(upstream.jnt_solimp[j], ch["upstream_solimp"]):
+                raise PatchError(f"{ch['joint']}: upstream limit impedance changed; re-audit before patching")
+            if ch["evidence"] != "numerical_setting" or not ch["upstream_solimp"][1] <= ch["solimp"][0] <= ch["solimp"][1] < 1:
+                raise PatchError(f"{ch['joint']}: a limit may only become stiffer, and must be labelled a numerical setting")
+            return
+        if ch["field"] == "timestep":
+            now, new = float(upstream.opt.timestep), ch["patched_value_s"]
+            expected = ch["upstream_value_s"]
+        else:
+            j = mujoco.mj_name2id(upstream, mujoco.mjtObj.mjOBJ_JOINT, ch["joint"])
+            if j < 0:
+                raise PatchError(f"unknown joint {ch['joint']!r}")
+            now, new = float(upstream.dof_armature[upstream.jnt_dofadr[j]]), ch["armature_kgm2"]
+            expected = ch["upstream_value_kgm2"]
+        if not np.isclose(now, expected, rtol=1e-6):
+            raise PatchError(f"{ch['field']}: upstream value changed; re-audit before patching")
+        if ch["evidence"] != "numerical_setting" or not 0 < new <= now:
+            raise PatchError(f"{ch['field']}: a numerical setting must be labelled as one and lie in (0, upstream]")
 
     @staticmethod
     def _apply_add_muscle(ch: dict[str, Any], spec: mujoco.MjSpec) -> None:
@@ -218,6 +312,27 @@ class Patch:
             if field == "joint_stiffness":
                 joint = spec.joint(ch["joint"])
                 joint.stiffness[0] = ch["stiffness_Nm_per_rad"]
+                continue
+            if field == "body_inertia":
+                body = spec.body(ch["body"])
+                body.explicitinertial = True
+                body.mass = ch["mass_kg"]
+                body.ipos = list(ch["com_m"])
+                # the compiler takes the principal axes from the full tensor
+                body.fullinertia = list(ch["inertia_kgm2"])
+                continue
+            if field == "joint_armature":
+                spec.joint(ch["joint"]).armature = ch["armature_kgm2"]
+                continue
+            if field == "joint_limit_softness":
+                joint = spec.joint(ch["joint"])
+                joint.solref_limit, joint.solimp_limit = list(ch["solref"]), list(ch["solimp"])
+                continue
+            if field == "timestep":
+                spec.option.timestep = ch["patched_value_s"]
+                continue
+            if field == "joint_damping":
+                spec.joint(ch["joint"]).damping[0] = ch["damping_Nms_per_rad"]
                 continue
             if field == "range":
                 joint = spec.joint(ch["joint"])

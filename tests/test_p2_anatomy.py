@@ -37,7 +37,7 @@ def names(m, obj, n):
 def test_glossary_loads_and_validates(glossary):
     assert len(glossary.entries("bodies")) == 38
     assert len(glossary.entries("joints")) == 23
-    assert len(glossary.entries("actuators")) == 44  # 39 upstream + 5 from patch thumb_intrinsics_v1
+    assert len(glossary.entries("actuators")) == 45  # 39 upstream + 5 thumb_intrinsics_v1 + 1 hypothenar_v1
 
 
 def test_glossary_rejects_duplicate_alias():
@@ -63,8 +63,9 @@ def test_every_model_element_has_exactly_one_glossary_entry(model, glossary):
                             ("actuators", mujoco.mjtObj.mjOBJ_ACTUATOR, model.nu)]:
         expected = names(model, obj, n)
         if section == "actuators":
-            source = Path(__file__).resolve().parents[1] / "data" / "sources" / "mirakhorlo2016_thumb.yaml"
-            expected = expected + list(yaml.safe_load(source.read_text(encoding="utf-8"))["muscles"])
+            sources = Path(__file__).resolve().parents[1] / "data" / "sources"
+            expected = expected + list(yaml.safe_load((sources / "mirakhorlo2016_thumb.yaml").read_text(encoding="utf-8"))["muscles"])
+            expected = expected + ["FDM_r"]  # hypothenar_v1
         assert sorted(e["model_name"] for e in glossary.entries(section)) == sorted(expected)
 
 

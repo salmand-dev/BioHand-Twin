@@ -60,6 +60,14 @@ def mujoco_to_godot_pos(p_mj: np.ndarray) -> np.ndarray:
     return MJ_TO_GODOT @ validate_vector3(p_mj)
 
 
+def mujoco_to_godot_points(points_mj: np.ndarray) -> np.ndarray:
+    """``mujoco_to_godot_pos`` for an array of positions, shape (n, 3)."""
+    arr = np.asarray(points_mj, dtype=np.float64)
+    if arr.ndim != 2 or arr.shape[1] != 3 or not np.isfinite(arr).all():
+        raise ValueError("Expected finite positions of shape (n, 3)")
+    return arr @ MJ_TO_GODOT.T
+
+
 def godot_to_mujoco_pos(p_g: np.ndarray) -> np.ndarray:
     """Convert a Godot position (m) to MuJoCo coordinates (m)."""
     return MJ_TO_GODOT.T @ validate_vector3(p_g)
@@ -75,6 +83,19 @@ def mujoco_to_godot_quat(q_mj_wxyz: np.ndarray) -> np.ndarray:
     w, x, y, z = quat_multiply_wxyz(quat_multiply_wxyz(_C_QUAT_WXYZ, q), c_conj)
     out = np.array([x, y, z, w])
     return out if out[3] >= 0 else -out  # canonical sign (q and -q are the same rotation)
+
+
+def mujoco_to_godot_quats(quats_mj_wxyz: np.ndarray) -> np.ndarray:
+    """``mujoco_to_godot_quat`` for an array of orientations, shape (n, 4). C only permutes the vector part."""
+    q = np.asarray(quats_mj_wxyz, dtype=np.float64)
+    if q.ndim != 2 or q.shape[1] != 4 or not np.isfinite(q).all():
+        raise ValueError("Expected finite quaternions of shape (n, 4)")
+    norm = np.linalg.norm(q, axis=1, keepdims=True)
+    if not np.isclose(norm, 1.0, atol=1e-6).all():
+        raise ValueError("Quaternion is not unit length")
+    q = q / norm
+    out = np.column_stack([q[:, 1:] @ MJ_TO_GODOT.T, q[:, 0]])
+    return np.where(out[:, 3:] >= 0, out, -out)
 
 
 def godot_to_mujoco_quat(q_g_xyzw: np.ndarray) -> np.ndarray:

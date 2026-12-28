@@ -173,8 +173,9 @@ Evidence: `reports/P8/P8_REPORT.md`.
 | ID | Status | Note |
 |---|---|---|
 | M1 | **Partly addressed** by `thumb_intrinsics_v1` | One specimen, mapped by rule, generic curves. Raises force capacity; not validated |
-| J3, J3′ | **Partly addressed** by `passive_stiffness_v1` | Measured for wrist, forearm, index MCP; assumed for the thumb; estimated for MCP 3–5 |
-| P1 | **Claim corrected** | The cause given in 3.10 was wrong. Joint stiffness decided contact. Pinch force stays small and fragile |
+| J3, J3′ | **Addressed except for the thumb** by `passive_stiffness_v1` and `finger_dynamics_v2` (D2; part of the reference model since 2026-12-26) | Measured for wrist, forearm and all joints of digits 2–5 (23 people); assumed for the thumb |
+| I1 | **Addressed for the phalanges of digits 2–5** by `finger_dynamics_v2` (part of the reference model since 2026-12-26) | Published phalanx inertias, measured stiffness and damping. Thumb, metacarpals and carpals keep the floors. `pinch` needed another controller and stricter friction (D3, D4) |
+| P1 | **Claim corrected** | The cause given in 3.10 was wrong. Joint stiffness decided contact. Since D4 the task holds force and posture, with a friction setting that has no measured source |
 | New: G1 | Open | Grip force depends on effective mass through MuJoCo's default contact softness; numerical, not physiological |
 | New: J6 | Open | Model passive muscle gives about 0 stiffness at the wrist near neutral, while Formica et al. attribute measured stiffness mostly to muscle |
 | Moment arms (3.11) | **Unchanged** in the reference model | An optional tuned patch exists; it is a fit to the same data |

@@ -5,6 +5,7 @@
                                                (default: godot_app/local_assets/runs/<id>, gitignored)
   biohand.py export-godot-inventory            write godot_app/data/biohand_inventory.json
   biohand.py list-tasks                        list configured tasks
+  biohand.py live [--port 8765]                live link for the Godot viewer (loopback only, docs/LIVE_LINK.md)
 
 Usage: .venv/Scripts/python.exe scripts/biohand.py <command> ...
 """
@@ -30,10 +31,12 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("inventory")
     sub.add_parser("list-tasks")
     sub.add_parser("export-godot-inventory")
+    lv = sub.add_parser("live")
+    lv.add_argument("--port", type=int, default=8765)
     rt = sub.add_parser("run-task")
     rt.add_argument("task_id")
     rt.add_argument("--out", type=Path, default=ROOT / "godot_app" / "local_assets" / "runs")
-    rt.add_argument("--every", type=int, default=10, help="record every N simulation steps")
+    rt.add_argument("--every", type=int, default=None, help="record every N simulation steps (default: every 20 ms)")
     args = ap.parse_args(argv)
     if args.cmd == "inventory":
         print(json.dumps(BioHandSession().inventory(), indent=1))
@@ -42,6 +45,9 @@ def main(argv: list[str] | None = None) -> int:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(godot_inventory(), indent=1, sort_keys=True) + "\n", encoding="utf-8")
         print("wrote", path)
+    elif args.cmd == "live":
+        from livelink.server import main as live_main
+        live_main(port=args.port)
     elif args.cmd == "list-tasks":
         for p in sorted(TASK_DIR.glob("*.yaml")):
             print(p.stem)
@@ -75,7 +81,32 @@ def godot_inventory() -> dict:
     return {"schema_version": SCHEMA_VERSION, "model_fingerprint_sha256": meta["model"]["fingerprint_sha256"],
             "licence_notice": meta["model"]["licence_notice"], "disclaimer": meta["disclaimer"],
             "bodies": bodies, "joints": inv["joints"], "actuators": inv["actuators"],
-            "motion_units": inv["motion_units"], "not_represented": inv["not_represented"]}
+            "motion_units": inv["motion_units"], "not_represented": inv["not_represented"],
+            "anatomy": anatomy_for_viewer()}
+
+
+def anatomy_for_viewer() -> dict:
+    """Muscle catalog and nerve supply for the anatomy explorer (M6). Text and pages from the M1 files."""
+    from simulation.anatomy_catalog import Catalog
+    cat = Catalog.load()
+    cat.validate(BioHandSession()._act_names)
+    inn = cat.innervation
+    muscles = [{"id": m["id"], "name": m["ta2"]["en"], "ta2_id": m["ta2"]["id"], "region": m["region"],
+                "gray1918": m["gray1918"], "origin": m["origin"], "insertion": m["insertion"],
+                "parts": [{"id": pt["id"], "actuators": pt.get("actuators", []), "mapping": pt["mapping"],
+                           "note": str(pt.get("note", pt.get("not_simulated_reason", "")))} for pt in m["parts"]]}
+               for m in cat.data["muscles"]]
+    nerves = [{"id": n["id"], "name": n["ta2"]["en"], "ta2_id": n["ta2"]["id"],
+               "branches": [{"id": b["id"], "name": b["ta2"]["en"]} for b in n.get("branches", [])]}
+              for n in inn["nerves"]]
+    links = [{k: link.get(k) for k in ("muscles", "parts", "nerve", "branch", "roots", "page", "shared_with", "extract", "note")
+              if link.get(k) is not None} for link in inn["links"]]
+    return {"sources": {"names": "Terminologia Anatomica 2 (FIPAT, v2.07)",
+                        "origin_insertion_nerves": "Gray's Anatomy, 20th edition (1918), page per entry",
+                        "modern_crosscheck": inn["modern_crosscheck"],
+                        "nerve_paths": "none in the model; nerve shapes in the viewer, where built, are illustrative"},
+            "regions": cat.data["regions"], "muscles": muscles, "nerves": nerves, "links": links,
+            "variations": inn.get("variations", [])}
 
 
 if __name__ == "__main__":

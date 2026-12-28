@@ -24,7 +24,7 @@ from scipy.optimize import minimize
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from simulation.tasks import build_task_model, contact_normal_forces, load_config
+from simulation.tasks import build_task_model, contact_normal_forces, load_config_v1
 
 MUSCLES = ["FPL_r", "OP_r", "EPL_r", "EPB_r", "APL_r", "APB_r", "FPBs_r", "FPBd_r", "ADPo_r", "ADPt_r",
            "FDS2_r", "FDP2_r", "EDC2_r", "EIP_r", "RI2_r", "LU_RB2_r", "UI_UB2_r"]
@@ -35,7 +35,7 @@ WARM_START = [0.0024, 0.153, 0.3552, 0.071, 0.1257, 0.597, 0.0325, 0.0147, 0.292
 
 
 def main() -> None:
-    cfg = load_config("pinch")
+    cfg = load_config_v1("pinch")
     model, _ = build_task_model(cfg)
     ids = [model.actuator(n).id for n in MUSCLES]
     pairs = [(model.geom(p["geom1"]).id, model.geom(p["geom2"]).id) for p in cfg["contact_pairs"]]

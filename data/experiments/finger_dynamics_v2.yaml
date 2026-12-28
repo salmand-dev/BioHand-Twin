@@ -1,0 +1,67 @@
+# Finger dynamics, second study (D2): rules fixed on 2026-12-26, before the first pinch run with these values.
+id: finger_dynamics_v2
+question: >-
+  D1 found that pinch and the resting hand pass partly because of values without a source. Do they pass when every
+  finger joint has measured stiffness and damping, and the fingertips the measured stiffness of the pulp?
+source_files: [data/sources/finger_passive_dynamics.yaml, data/sources/hand_segment_dynamics.yaml, data/sources/fingertip_pulp.yaml]
+patch: finger_dynamics_v2
+change:
+  inertia: as in finger_dynamics_v1 (12 phalanges of digits 2 to 5)
+  stiffness_and_damping: >-
+    MCP flexion, MCP abduction, PIP and DIP of digits 2 to 5: means of tsakonas2023, from one experiment for all four
+    fingers. The spring is the measured stiffness minus that of the model's relaxed muscles at neutral (rule of
+    passive_stiffness_v1), never below zero. This replaces the MCP springs of passive_stiffness_v1
+  armature: 1e-6 instead of 1e-4 kg m2 on these 16 joints
+  timestep: 0.001 instead of 0.002 s
+  fingertip_contact: thumb and index pulps in series (simulation/contact.py), in the task pinch only
+why_this_source: >-
+  Chosen before any pinch run. It covers all four fingers, DIP and abduction, has 23 people, gives stiffness and
+  damping of the same movement, and agrees with separate slow measurements of the MCP and PIP joints. kamper2001 has 6
+  people, one finger, and small fast steps; its stiffness is 10 times that of the slow measurements
+why_the_armature: >-
+  Chosen on tasks without contact. 1e-4 is 2 to 440 times the inertia of the finger joints themselves. 1e-6 at 1 ms
+  stays within 2.2 degrees of the same model at 0.25 ms in the five tasks tried; 1e-7 is unstable at 2 ms
+not_changed:
+  - {what: "thumb, wrist and forearm: stiffness, damping, armature", why: no measured damping was found}
+  - {what: neutral angles of the springs (0 deg), why: "the main source does not print them; kamper2001 gives 16 deg (MCP) and 5 deg (PIP) for the index"}
+  - {what: contact of the hand with the cylinder in power_grip_proxy, why: "the map of Perez-Gonzalez et al. 2013 could not be read"}
+  - {what: "the pinch controller, its target angles and the criteria", why: "nothing is tuned to improve the result"}
+changed_after_the_first_results:   # 2026-12-26; the first results are kept in reports/D2/D2_REPORT.md, section 6
+  - what: muscle part of the springs = what the relaxed muscles give in every posture of the finger (0, 30, 60 deg), not the slope at 0
+    why: >-
+      the relaxed muscles of the little finger resist only up to 10 deg. The slope at 0 used up the whole measured
+      stiffness, so nothing held the finger beyond 10 deg and it folded to 82 deg at rest, while rest_neutral passed.
+      A mean over the joint's own range was tried first; then the PIP joint of the little finger folded to 54 deg, because
+      its muscle goes slack when the MCP joint bends
+  - what: "limits of the 16 joints: time constant 2 x timestep (rule of limit_stiffness_v1), impedance 0.9975"
+    why: >-
+      MuJoCo's limits get softer with the inertia, like its contacts: joints went up to 17 deg (hand_closing) and 22 deg
+      (power_grip_proxy) beyond their range. 0.9975 gives the DIP limit the stiffness it has in the reference model
+  - neither change was chosen by looking at pinch, and pinch was run again with both
+variants:
+  old: reference model
+  joints: patch, default contact
+  pulp: old joints, measured pulp contact
+  new: patch and measured pulp contact
+  kamper: >-
+    as new, but with kamper2001: damping, stiffness at the neutral angle and neutral angles of MCP, PIP and DIP
+    (index values for all four fingers); sensitivity only
+primary_outcome: share of the 400 pinch runs of N3 (same seed and draws) that meet the task's criteria, new against old
+secondary_outcomes:
+  - 100 of these runs for joints, pulp and kamper
+  - criteria of all 8 tasks, old and new
+  - final angles of rest_neutral, half-way times of hand_closing
+  - >-
+    natural frequency and damping ratio of each finger joint (other joints held), calculated from the model with its own
+    inertia, next to the values measured in 23 people. Reported, no limit
+checks:
+  timestep: every task with the new values at 1 ms and at 0.5 ms
+  armature: every task without contact with 1e-6 and 1e-7 at 0.25 ms (reported)
+result_rule:
+  - 1. All 8 tasks finite and without solver warnings, at both timesteps.
+  - 2. Halving the timestep changes no verdict, and in the tasks without contact no joint angle at any recorded time by
+    more than 2 degrees (as in D1).
+  - 3. The result of pinch does not decide, and no value is adjusted to improve it.
+  - >-
+    4. If 1 and 2 hold and no task that passed before fails, the patch is recommended; otherwise it is not. In both cases
+    it stays optional until the owner decides, because it changes every recorded result and doubles the computing time.
